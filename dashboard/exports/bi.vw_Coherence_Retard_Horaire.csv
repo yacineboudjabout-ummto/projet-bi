@@ -1,0 +1,3 @@
+﻿ordre;perimetre;nb_releves;nb_concordants;nb_divergents;nb_non_comparables;ecart_hr_hp_min;ecart_hr_hp_max
+1;Fichier brut (100 relevés);100;5;93;2;10;10
+2;Relevés chargés dans dw.FaitPonctualite;92;4;88;0;10;10

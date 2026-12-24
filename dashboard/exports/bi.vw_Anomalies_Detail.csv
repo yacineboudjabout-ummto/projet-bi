@@ -1,0 +1,14 @@
+﻿num_ligne_csv;ref_releve_brut;champ;valeur_brute;code_regle;regle;decision_regle;decision_finale_releve;valeur_corrigee;commentaire;id_lot
+11;PON-010;Ref_Trajet;TRJ-999;DQ03;Référence de trajet absente du référentiel OLTP (hors TRJ-001..TRJ-060);REJETE;REJETE;;Hors référentiel TRJ-001..TRJ-060;2
+18;PON-017;Code_Ligne;LIG-999;DQ05;Code ligne absent du référentiel OLTP (hors LIG-001..LIG-012);QUARANTAINE;QUARANTAINE;;Hors référentiel LIG-001..LIG-012 (ligne attendue pour le trajet : LIG-006);2
+23;PON-022;Ref_Releve;PON-022;DQ01;Clé métier Ref_Releve en conflit (plusieurs relevés distincts portent la même référence);QUARANTAINE;QUARANTAINE;;Référence portée par 2 relevés distincts (trajet TRJ-023);2
+24;PON-022;Ref_Releve;PON-022;DQ01;Clé métier Ref_Releve en conflit (plusieurs relevés distincts portent la même référence);QUARANTAINE;QUARANTAINE;;Référence portée par 2 relevés distincts (trajet TRJ-024);2
+30;PON-029;Date_Releve;31/02/2026;DQ08;Date impossible ou non interprétable;REJETE;REJETE;;Date calendaire impossible (format JJ/MM/AAAA);2
+35;PON-034;Date_Releve;04/05/2026;DQ07;Date valide dans un format non ISO (AAAA/MM/JJ, JJ-MM-AAAA, JJ/MM/AAAA) : convertie en AAAA-MM-JJ;CORRIGE;CORRIGE;2026-05-04;"Format JJ/MM/AAAA converti ; ambiguïté JJ/MM vs MM/JJ (2026-04-05) : hypothèse JJ/MM/AAAA retenue (convention française)";2
+42;PON-041;Ref_Trajet; trj-042 ;DQ02;Référence de trajet non normalisée (espaces et/ou casse) : TRIM + UPPER;CORRIGE;CORRIGE;TRJ-042;Espaces et/ou casse corrigés (LTRIM/RTRIM + UPPER);2
+49;PON-048;Arret;;DQ10;Arrêt manquant ou absent du référentiel OLTP;QUARANTAINE;QUARANTAINE;;Arrêt manquant;2
+55;PON-054;Heure_Reelle;-10;DQ11;Heure prévue ou réelle invalide (format HH:MM attendu);QUARANTAINE;QUARANTAINE;;Heure réelle invalide (HH:MM attendu);2
+63;PON-062;Date_Releve;2026/04/17;DQ07;Date valide dans un format non ISO (AAAA/MM/JJ, JJ-MM-AAAA, JJ/MM/AAAA) : convertie en AAAA-MM-JJ;CORRIGE;CORRIGE;2026-04-17;Format AAAA/MM/JJ converti;2
+71;PON-070;Retard_Minutes; ;DQ12;Retard manquant, non numérique ou négatif;QUARANTAINE;QUARANTAINE;;Retard manquant;2
+77;PON-076;Code_Ligne;;DQ04;Code ligne vide alors que le trajet est valide : déduit de oltp.Trajet;CORRIGE;CORRIGE;LIG-005;Déduit de oltp.Trajet (TRJ-017);2
+83;PON-082;Date_Releve;15-06-2026;DQ07;Date valide dans un format non ISO (AAAA/MM/JJ, JJ-MM-AAAA, JJ/MM/AAAA) : convertie en AAAA-MM-JJ;CORRIGE;CORRIGE;2026-06-15;Format JJ-MM-AAAA converti;2

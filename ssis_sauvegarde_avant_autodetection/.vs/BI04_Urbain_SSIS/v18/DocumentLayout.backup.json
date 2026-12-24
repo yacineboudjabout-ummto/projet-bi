@@ -1,0 +1,88 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\djafi.DESKTOP-6U93SOA\\Downloads\\BI04-Transport-Urbain-Groupe4-UMMTO (1)\\BI04-Transport-Urbain-Groupe4-UMMTO\\ssis\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{3E61008A-973C-5F1F-A505-BBED87B3F6AB}|BI04_Urbain_SSIS\\BI04_Urbain_SSIS.dtproj|C:\\Users\\djafi.DESKTOP-6U93SOA\\Downloads\\BI04-Transport-Urbain-Groupe4-UMMTO (1)\\BI04-Transport-Urbain-Groupe4-UMMTO\\ssis\\BI04_Urbain_SSIS\\Pkg_00_Master.dtsx||{CC84AFBD-DA02-46F4-8623-9F07E5569EDB}|Design",
+      "RelativeMoniker": "D:0:0:{3E61008A-973C-5F1F-A505-BBED87B3F6AB}|BI04_Urbain_SSIS\\BI04_Urbain_SSIS.dtproj|solutionrelative:BI04_Urbain_SSIS\\Pkg_00_Master.dtsx||{CC84AFBD-DA02-46F4-8623-9F07E5569EDB}|Design"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E61008A-973C-5F1F-A505-BBED87B3F6AB}|BI04_Urbain_SSIS\\BI04_Urbain_SSIS.dtproj|C:\\Users\\djafi.DESKTOP-6U93SOA\\Downloads\\BI04-Transport-Urbain-Groupe4-UMMTO (1)\\BI04-Transport-Urbain-Groupe4-UMMTO\\ssis\\BI04_Urbain_SSIS\\Pkg_01_OLTP_CSV_to_ODS.dtsx||{CC84AFBD-DA02-46F4-8623-9F07E5569EDB}|Design",
+      "RelativeMoniker": "D:0:0:{3E61008A-973C-5F1F-A505-BBED87B3F6AB}|BI04_Urbain_SSIS\\BI04_Urbain_SSIS.dtproj|solutionrelative:BI04_Urbain_SSIS\\Pkg_01_OLTP_CSV_to_ODS.dtsx||{CC84AFBD-DA02-46F4-8623-9F07E5569EDB}|Design"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E61008A-973C-5F1F-A505-BBED87B3F6AB}|BI04_Urbain_SSIS\\BI04_Urbain_SSIS.dtproj|C:\\Users\\djafi.DESKTOP-6U93SOA\\Downloads\\BI04-Transport-Urbain-Groupe4-UMMTO (1)\\BI04-Transport-Urbain-Groupe4-UMMTO\\ssis\\BI04_Urbain_SSIS\\Pkg_03_STG_to_DWH.dtsx||{CC84AFBD-DA02-46F4-8623-9F07E5569EDB}|Design",
+      "RelativeMoniker": "D:0:0:{3E61008A-973C-5F1F-A505-BBED87B3F6AB}|BI04_Urbain_SSIS\\BI04_Urbain_SSIS.dtproj|solutionrelative:BI04_Urbain_SSIS\\Pkg_03_STG_to_DWH.dtsx||{CC84AFBD-DA02-46F4-8623-9F07E5569EDB}|Design"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E61008A-973C-5F1F-A505-BBED87B3F6AB}|BI04_Urbain_SSIS\\BI04_Urbain_SSIS.dtproj|C:\\Users\\djafi.DESKTOP-6U93SOA\\Downloads\\BI04-Transport-Urbain-Groupe4-UMMTO (1)\\BI04-Transport-Urbain-Groupe4-UMMTO\\ssis\\BI04_Urbain_SSIS\\Pkg_02_ODS_to_STG.dtsx||{CC84AFBD-DA02-46F4-8623-9F07E5569EDB}|Design",
+      "RelativeMoniker": "D:0:0:{3E61008A-973C-5F1F-A505-BBED87B3F6AB}|BI04_Urbain_SSIS\\BI04_Urbain_SSIS.dtproj|solutionrelative:BI04_Urbain_SSIS\\Pkg_02_ODS_to_STG.dtsx||{CC84AFBD-DA02-46F4-8623-9F07E5569EDB}|Design"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Pkg_03_STG_to_DWH.dtsx [Conception]",
+              "DocumentMoniker": "C:\\Users\\djafi.DESKTOP-6U93SOA\\Downloads\\BI04-Transport-Urbain-Groupe4-UMMTO (1)\\BI04-Transport-Urbain-Groupe4-UMMTO\\ssis\\BI04_Urbain_SSIS\\Pkg_03_STG_to_DWH.dtsx",
+              "RelativeDocumentMoniker": "BI04_Urbain_SSIS\\Pkg_03_STG_to_DWH.dtsx",
+              "ToolTip": "C:\\Users\\djafi.DESKTOP-6U93SOA\\Downloads\\BI04-Transport-Urbain-Groupe4-UMMTO (1)\\BI04-Transport-Urbain-Groupe4-UMMTO\\ssis\\BI04_Urbain_SSIS\\Pkg_03_STG_to_DWH.dtsx [Conception]",
+              "RelativeToolTip": "BI04_Urbain_SSIS\\Pkg_03_STG_to_DWH.dtsx [Conception]",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFkSURBVDhPjVO/S8NAGH2RtvSPaPeSwUVchS6CexYRJCBYUJC6SEFBBIXiIigKEYRSCC4unQTXDsVipkpbUJHSRTQ2/oimNCTnkOTMXdrqg4Pv\u002B\u002B69ly933wkAoFaqBGPQezdx9/CYO9xZOWU2CPF0aqVKXMcZuY7Kl2R6bomsbZ8sMwYAJvjCKOxtraNW1xTe5N8Gm7sHAIBaXVPC9Vg4KZSaNC7KIs0/jQQW5yUAQPn8gnIwrAM7nYGdzjB5cnIGqwuzDC9AxCDebSPebUdyc8DQWPx1Cx\u002BWQzrG722EtZEOeJgDwOgDukUQSyT5bdagUGrSBU6sW4A7ZNwiHQSHGBa/fANvFuDafZ4eNQgOLSx\u002B/gK06xa6dgpZKY\u002BNswbBlELAz0FRFumXjT7Bq\u002BXFpu31XpRFdJ5M3N73sO9rqMGxehWEI5Ci4puWTqsx\u002BK\u002BNnzAeWSlPxWEDgWGNg//PDLSc8AOMxO8cPcnGpQAAAABJRU5ErkJggg==",
+              "WhenOpened": "2026-12-22T17:44:43.08Z",
+              "EditorCaption": " [Conception]",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Pkg_00_Master.dtsx [Conception]",
+              "DocumentMoniker": "C:\\Users\\djafi.DESKTOP-6U93SOA\\Downloads\\BI04-Transport-Urbain-Groupe4-UMMTO (1)\\BI04-Transport-Urbain-Groupe4-UMMTO\\ssis\\BI04_Urbain_SSIS\\Pkg_00_Master.dtsx",
+              "RelativeDocumentMoniker": "BI04_Urbain_SSIS\\Pkg_00_Master.dtsx",
+              "ToolTip": "C:\\Users\\djafi.DESKTOP-6U93SOA\\Downloads\\BI04-Transport-Urbain-Groupe4-UMMTO (1)\\BI04-Transport-Urbain-Groupe4-UMMTO\\ssis\\BI04_Urbain_SSIS\\Pkg_00_Master.dtsx [Conception]",
+              "RelativeToolTip": "BI04_Urbain_SSIS\\Pkg_00_Master.dtsx [Conception]",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFkSURBVDhPjVO/S8NAGH2RtvSPaPeSwUVchS6CexYRJCBYUJC6SEFBBIXiIigKEYRSCC4unQTXDsVipkpbUJHSRTQ2/oimNCTnkOTMXdrqg4Pv\u002B\u002B69ly933wkAoFaqBGPQezdx9/CYO9xZOWU2CPF0aqVKXMcZuY7Kl2R6bomsbZ8sMwYAJvjCKOxtraNW1xTe5N8Gm7sHAIBaXVPC9Vg4KZSaNC7KIs0/jQQW5yUAQPn8gnIwrAM7nYGdzjB5cnIGqwuzDC9AxCDebSPebUdyc8DQWPx1Cx\u002BWQzrG722EtZEOeJgDwOgDukUQSyT5bdagUGrSBU6sW4A7ZNwiHQSHGBa/fANvFuDafZ4eNQgOLSx\u002B/gK06xa6dgpZKY\u002BNswbBlELAz0FRFumXjT7Bq\u002BXFpu31XpRFdJ5M3N73sO9rqMGxehWEI5Ci4puWTqsx\u002BK\u002BNnzAeWSlPxWEDgWGNg//PDLSc8AOMxO8cPcnGpQAAAABJRU5ErkJggg==",
+              "WhenOpened": "2026-12-22T17:39:50.023Z",
+              "EditorCaption": " [Conception]",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Pkg_01_OLTP_CSV_to_ODS.dtsx [Conception]",
+              "DocumentMoniker": "C:\\Users\\djafi.DESKTOP-6U93SOA\\Downloads\\BI04-Transport-Urbain-Groupe4-UMMTO (1)\\BI04-Transport-Urbain-Groupe4-UMMTO\\ssis\\BI04_Urbain_SSIS\\Pkg_01_OLTP_CSV_to_ODS.dtsx",
+              "RelativeDocumentMoniker": "BI04_Urbain_SSIS\\Pkg_01_OLTP_CSV_to_ODS.dtsx",
+              "ToolTip": "C:\\Users\\djafi.DESKTOP-6U93SOA\\Downloads\\BI04-Transport-Urbain-Groupe4-UMMTO (1)\\BI04-Transport-Urbain-Groupe4-UMMTO\\ssis\\BI04_Urbain_SSIS\\Pkg_01_OLTP_CSV_to_ODS.dtsx [Conception]",
+              "RelativeToolTip": "BI04_Urbain_SSIS\\Pkg_01_OLTP_CSV_to_ODS.dtsx [Conception]",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFkSURBVDhPjVO/S8NAGH2RtvSPaPeSwUVchS6CexYRJCBYUJC6SEFBBIXiIigKEYRSCC4unQTXDsVipkpbUJHSRTQ2/oimNCTnkOTMXdrqg4Pv\u002B\u002B69ly933wkAoFaqBGPQezdx9/CYO9xZOWU2CPF0aqVKXMcZuY7Kl2R6bomsbZ8sMwYAJvjCKOxtraNW1xTe5N8Gm7sHAIBaXVPC9Vg4KZSaNC7KIs0/jQQW5yUAQPn8gnIwrAM7nYGdzjB5cnIGqwuzDC9AxCDebSPebUdyc8DQWPx1Cx\u002BWQzrG722EtZEOeJgDwOgDukUQSyT5bdagUGrSBU6sW4A7ZNwiHQSHGBa/fANvFuDafZ4eNQgOLSx\u002B/gK06xa6dgpZKY\u002BNswbBlELAz0FRFumXjT7Bq\u002BXFpu31XpRFdJ5M3N73sO9rqMGxehWEI5Ci4puWTqsx\u002BK\u002BNnzAeWSlPxWEDgWGNg//PDLSc8AOMxO8cPcnGpQAAAABJRU5ErkJggg==",
+              "WhenOpened": "2026-12-22T17:41:08.243Z",
+              "EditorCaption": " [Conception]",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Pkg_02_ODS_to_STG.dtsx [Conception]",
+              "DocumentMoniker": "C:\\Users\\djafi.DESKTOP-6U93SOA\\Downloads\\BI04-Transport-Urbain-Groupe4-UMMTO (1)\\BI04-Transport-Urbain-Groupe4-UMMTO\\ssis\\BI04_Urbain_SSIS\\Pkg_02_ODS_to_STG.dtsx",
+              "RelativeDocumentMoniker": "BI04_Urbain_SSIS\\Pkg_02_ODS_to_STG.dtsx",
+              "ToolTip": "C:\\Users\\djafi.DESKTOP-6U93SOA\\Downloads\\BI04-Transport-Urbain-Groupe4-UMMTO (1)\\BI04-Transport-Urbain-Groupe4-UMMTO\\ssis\\BI04_Urbain_SSIS\\Pkg_02_ODS_to_STG.dtsx [Conception]",
+              "RelativeToolTip": "BI04_Urbain_SSIS\\Pkg_02_ODS_to_STG.dtsx [Conception]",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFkSURBVDhPjVO/S8NAGH2RtvSPaPeSwUVchS6CexYRJCBYUJC6SEFBBIXiIigKEYRSCC4unQTXDsVipkpbUJHSRTQ2/oimNCTnkOTMXdrqg4Pv\u002B\u002B69ly933wkAoFaqBGPQezdx9/CYO9xZOWU2CPF0aqVKXMcZuY7Kl2R6bomsbZ8sMwYAJvjCKOxtraNW1xTe5N8Gm7sHAIBaXVPC9Vg4KZSaNC7KIs0/jQQW5yUAQPn8gnIwrAM7nYGdzjB5cnIGqwuzDC9AxCDebSPebUdyc8DQWPx1Cx\u002BWQzrG722EtZEOeJgDwOgDukUQSyT5bdagUGrSBU6sW4A7ZNwiHQSHGBa/fANvFuDafZ4eNQgOLSx\u002B/gK06xa6dgpZKY\u002BNswbBlELAz0FRFumXjT7Bq\u002BXFpu31XpRFdJ5M3N73sO9rqMGxehWEI5Ci4puWTqsx\u002BK\u002BNnzAeWSlPxWEDgWGNg//PDLSc8AOMxO8cPcnGpQAAAABJRU5ErkJggg==",
+              "WhenOpened": "2026-12-22T17:42:04.398Z",
+              "EditorCaption": " [Conception]",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

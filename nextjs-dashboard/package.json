@@ -1,0 +1,27 @@
+{
+  "name": "bi04-nextjs-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "ouvrir": "node scripts/ouvrir.mjs",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.96.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.3",
+    "typescript": "^5"
+  }
+}

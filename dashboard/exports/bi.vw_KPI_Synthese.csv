@@ -1,0 +1,5 @@
+﻿code_kpi;kpi;valeur;unite;cible;statut;commentaire
+KPI1;Taux d'occupation moyen pondéré;72,14;%;60 % à 85 %;Conforme;100 x SUM(passagers) / SUM(capacité réalisée) sur 10833 courses réalisées (OLTP simulé)
+KPI2;Taux de ponctualité à 5 min;29,35;%;>= 80 %;Hors cible;"Sur n = 92 relevés ; sensibilité 10 min : 52.17 % ; calcul sur HR-HP à 5 min : 0.00 %"
+KPI3;Retard moyen déclaré;9,92;min;<= 5 min (P90 <= 10 min);Hors cible;"Médiane 10.00 min ; P90 18.00 min ; écart HR-HP moyen 10.00 min"
+KPI4;Indice de priorité d'ajustement (maximum par ligne);95,20;/100;< 40 pour toutes les lignes;Hors cible;4 ligne(s) prioritaire(s), 4 à surveiller

@@ -1,0 +1,211 @@
+<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Vehicule</ID>
+  <Name>Vehicule</Name>
+  <Description>Parc de véhicules : dimension propre à la fréquentation</Description>
+  <Source xsi:type="DataSourceViewBinding">
+    <DataSourceViewID>BI04_Urbain_DWH</DataSourceViewID>
+  </Source>
+  <ErrorConfiguration>
+    <KeyNotFound>ReportAndStop</KeyNotFound>
+    <KeyDuplicate>ReportAndStop</KeyDuplicate>
+    <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+  </ErrorConfiguration>
+  <Attributes>
+    <Attribute>
+      <ID>Code_vehicule</ID>
+      <Name>Code vehicule</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dw_DimVehicule</TableID>
+            <ColumnID>sk_vehicule</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>7</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dw_DimVehicule</TableID>
+          <ColumnID>bk_code_vehicule</ColumnID>
+        </Source>
+      </NameColumn>
+      <Usage>Key</Usage>
+      <AttributeRelationships>
+        <AttributeRelationship>
+          <AttributeID>Type_dans_le_parc</AttributeID>
+          <Name>Type dans le parc</Name>
+        </AttributeRelationship>
+        <AttributeRelationship>
+          <AttributeID>Type_de_vehicule</AttributeID>
+          <Name>Type de vehicule</Name>
+        </AttributeRelationship>
+        <AttributeRelationship>
+          <AttributeID>Classe_age</AttributeID>
+          <Name>Classe age</Name>
+        </AttributeRelationship>
+        <AttributeRelationship>
+          <AttributeID>Energie</AttributeID>
+          <Name>Energie</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    <Attribute>
+      <ID>Type_dans_le_parc</ID>
+      <Name>Type dans le parc</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>20</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dw_DimVehicule</TableID>
+            <ColumnID>statut_parc</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>5</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dw_DimVehicule</TableID>
+            <ColumnID>code_type</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>40</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dw_DimVehicule</TableID>
+          <ColumnID>libelle_type</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeRelationships>
+        <AttributeRelationship>
+          <AttributeID>Statut_du_parc</AttributeID>
+          <Name>Statut du parc</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Key</OrderBy>
+      <AttributeHierarchyVisible>false</AttributeHierarchyVisible>
+    </Attribute>
+    <Attribute>
+      <ID>Statut_du_parc</ID>
+      <Name>Statut du parc</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>20</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dw_DimVehicule</TableID>
+            <ColumnID>statut_parc</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>20</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dw_DimVehicule</TableID>
+          <ColumnID>statut_parc</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    <Attribute>
+      <ID>Type_de_vehicule</ID>
+      <Name>Type de vehicule</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>5</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dw_DimVehicule</TableID>
+            <ColumnID>code_type</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>40</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dw_DimVehicule</TableID>
+          <ColumnID>libelle_type</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    <Attribute>
+      <ID>Classe_age</ID>
+      <Name>Classe age</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>20</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dw_DimVehicule</TableID>
+            <ColumnID>classe_age</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>20</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dw_DimVehicule</TableID>
+          <ColumnID>classe_age</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    <Attribute>
+      <ID>Energie</ID>
+      <Name>Energie</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>20</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dw_DimVehicule</TableID>
+            <ColumnID>energie</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>20</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dw_DimVehicule</TableID>
+          <ColumnID>energie</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+  </Attributes>
+  <AttributeAllMemberName>Tous</AttributeAllMemberName>
+  <Hierarchies>
+    <Hierarchy>
+      <ID>Parc</ID>
+      <Name>Parc</Name>
+      <AllMemberName>Tous</AllMemberName>
+      <Levels>
+        <Level>
+          <ID>Parc</ID>
+          <Name>Parc</Name>
+          <SourceAttributeID>Statut_du_parc</SourceAttributeID>
+        </Level>
+        <Level>
+          <ID>Type de véhicule</ID>
+          <Name>Type de véhicule</Name>
+          <SourceAttributeID>Type_dans_le_parc</SourceAttributeID>
+        </Level>
+        <Level>
+          <ID>Véhicule</ID>
+          <Name>Véhicule</Name>
+          <SourceAttributeID>Code_vehicule</SourceAttributeID>
+        </Level>
+      </Levels>
+    </Hierarchy>
+  </Hierarchies>
+</Dimension>

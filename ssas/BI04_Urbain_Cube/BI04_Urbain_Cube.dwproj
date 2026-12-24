@@ -1,0 +1,85 @@
+<Project xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ProductVersion>17.0.39.18</ProductVersion>
+  <SchemaVersion>9.0.1.0</SchemaVersion>
+  <State>$base64$PFNvdXJjZUNvbnRyb2xJbmZvIHhtbG5zOnhzZD0iaHR0cDovL3d3dy53My5vcmcvMjAwMS9YTUxTY2hlbWEiIHhtbG5zOnhzaT0iaHR0cDovL3d3dy53My5vcmcvMjAwMS9YTUxTY2hlbWEtaW5zdGFuY2UiPg0KICA8RW5hYmxlZD5mYWxzZTwvRW5hYmxlZD4NCiAgPFByb2plY3ROYW1lPjwvUHJvamVjdE5hbWU+DQogIDxBdXhQYXRoPjwvQXV4UGF0aD4NCiAgPExvY2FsUGF0aD48L0xvY2FsUGF0aD4NCiAgPFByb3ZpZGVyPjwvUHJvdmlkZXI+DQo8L1NvdXJjZUNvbnRyb2xJbmZvPg==</State>
+  <Database>
+    <Name>BI04_Urbain_Cube.database</Name>
+    <FullPath>BI04_Urbain_Cube.database</FullPath>
+  </Database>
+  <DataSources>
+    <ProjectItem>
+      <Name>BI04_Urbain_DWH.ds</Name>
+      <FullPath>BI04_Urbain_DWH.ds</FullPath>
+    </ProjectItem>
+  </DataSources>
+  <DataSourceViews>
+    <ProjectItem>
+      <Name>BI04_Urbain_DWH.dsv</Name>
+      <FullPath>BI04_Urbain_DWH.dsv</FullPath>
+    </ProjectItem>
+  </DataSourceViews>
+  <Cubes>
+    <ProjectItem>
+      <Name>BI04_Transport_Urbain.cube</Name>
+      <FullPath>BI04_Transport_Urbain.cube</FullPath>
+      <Dependencies>
+        <ProjectItem>
+          <Name>BI04_Transport_Urbain.partitions</Name>
+          <FullPath>BI04_Transport_Urbain.partitions</FullPath>
+        </ProjectItem>
+      </Dependencies>
+    </ProjectItem>
+  </Cubes>
+  <Dimensions>
+    <ProjectItem>
+      <Name>Date.dim</Name>
+      <FullPath>Date.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Ligne.dim</Name>
+      <FullPath>Ligne.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Trajet.dim</Name>
+      <FullPath>Trajet.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Tranche horaire.dim</Name>
+      <FullPath>Tranche horaire.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Vehicule.dim</Name>
+      <FullPath>Vehicule.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Arret.dim</Name>
+      <FullPath>Arret.dim</FullPath>
+    </ProjectItem>
+  </Dimensions>
+  <MiningModels />
+  <Roles>
+    <ProjectItem>
+      <Name>Lecture.role</Name>
+      <FullPath>Lecture.role</FullPath>
+    </ProjectItem>
+  </Roles>
+  <Assemblies />
+  <Miscellaneous />
+  <Configurations>
+    <Configuration>
+      <Name>Development</Name>
+      <Options>
+        <ProcessingOption>Full</ProcessingOption>
+        <TransactionalDeployment>true</TransactionalDeployment>
+        <DeploymentMode>DeployAll</DeploymentMode>
+        <ConnectionMappings />
+        <ConnectionProviderMappings />
+        <ConnectionSecurityMappings />
+        <DatabaseStorageLocations />
+        <OutputPath>bin</OutputPath>
+        <TargetServer>localhost</TargetServer>
+        <TargetDatabase>BI04_Urbain_Cube</TargetDatabase>
+      </Options>
+    </Configuration>
+  </Configurations>
+</Project>

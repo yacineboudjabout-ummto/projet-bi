@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="CM_OLTP"
+  DTS:DTSID="{47A21E5C-3D8A-4342-B7B8-19DA9729498C}"
+  DTS:Description="Base BI04_Urbain_OLTP (OLE DB, MSOLEDBSQL19, authentification Windows)"
+  DTS:CreationName="OLEDB">
+  <DTS:PropertyExpression
+    DTS:Name="ServerName">@[$Project::ServeurSQL]</DTS:PropertyExpression>
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=localhost;Initial Catalog=BI04_Urbain_OLTP;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Persist Security Info=False;Auto Translate=False;Trust Server Certificate=True;Application Name=SSIS-BI04_Urbain_SSIS-CM_OLTP;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

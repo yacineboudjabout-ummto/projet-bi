@@ -1,0 +1,5 @@
+﻿ordre;niveau_analyse;variable_x;variable_y;taille_echantillon_n;coefficient_pearson_r;intensite_lien
+1;Course (trajet x date);Taux d'occupation de la course (%);Retard déclaré (min);92;0,0241;Négligeable
+2;Course (trajet x date);Nombre de passagers de la course;Retard déclaré (min);92;0,0361;Négligeable
+3;Course (trajet x date);Taux d'occupation de la course (%);Écart HR-HP (min);92;;Non défini (variance nulle de Y)
+4;Ligne;Taux d'occupation pondéré de la ligne (%);Retard moyen déclaré de la ligne (min);12;0,0865;Négligeable

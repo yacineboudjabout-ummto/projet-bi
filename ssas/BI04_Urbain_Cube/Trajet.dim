@@ -1,0 +1,146 @@
+<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Trajet</ID>
+  <Name>Trajet</Name>
+  <Description>Trajets récurrents : dimension conforme</Description>
+  <Source xsi:type="DataSourceViewBinding">
+    <DataSourceViewID>BI04_Urbain_DWH</DataSourceViewID>
+  </Source>
+  <ErrorConfiguration>
+    <KeyNotFound>ReportAndStop</KeyNotFound>
+    <KeyDuplicate>ReportAndStop</KeyDuplicate>
+    <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+  </ErrorConfiguration>
+  <Attributes>
+    <Attribute>
+      <ID>Code_trajet</ID>
+      <Name>Code trajet</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dw_DimTrajet</TableID>
+            <ColumnID>sk_trajet</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>7</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dw_DimTrajet</TableID>
+          <ColumnID>bk_code_trajet</ColumnID>
+        </Source>
+      </NameColumn>
+      <Usage>Key</Usage>
+      <AttributeRelationships>
+        <AttributeRelationship>
+          <AttributeID>Ligne_du_trajet</AttributeID>
+          <Name>Ligne du trajet</Name>
+        </AttributeRelationship>
+        <AttributeRelationship>
+          <AttributeID>Rang_de_service</AttributeID>
+          <Name>Rang de service</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    <Attribute>
+      <ID>Ligne_du_trajet</ID>
+      <Name>Ligne du trajet</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>7</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dw_DimTrajet</TableID>
+            <ColumnID>code_ligne</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>7</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dw_DimTrajet</TableID>
+          <ColumnID>code_ligne</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeRelationships>
+        <AttributeRelationship>
+          <AttributeID>Categorie_du_trajet</AttributeID>
+          <Name>Categorie du trajet</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    <Attribute>
+      <ID>Categorie_du_trajet</ID>
+      <Name>Categorie du trajet</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>30</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dw_DimTrajet</TableID>
+            <ColumnID>categorie_ligne</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>30</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dw_DimTrajet</TableID>
+          <ColumnID>categorie_ligne</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    <Attribute>
+      <ID>Rang_de_service</ID>
+      <Name>Rang de service</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>UnsignedTinyInt</DataType>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dw_DimTrajet</TableID>
+            <ColumnID>rang_service</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dw_DimTrajet</TableID>
+          <ColumnID>rang_service</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+  </Attributes>
+  <AttributeAllMemberName>Tous</AttributeAllMemberName>
+  <Hierarchies>
+    <Hierarchy>
+      <ID>Service</ID>
+      <Name>Service</Name>
+      <AllMemberName>Tous</AllMemberName>
+      <Levels>
+        <Level>
+          <ID>Catégorie</ID>
+          <Name>Catégorie</Name>
+          <SourceAttributeID>Categorie_du_trajet</SourceAttributeID>
+        </Level>
+        <Level>
+          <ID>Ligne</ID>
+          <Name>Ligne</Name>
+          <SourceAttributeID>Ligne_du_trajet</SourceAttributeID>
+        </Level>
+        <Level>
+          <ID>Trajet</ID>
+          <Name>Trajet</Name>
+          <SourceAttributeID>Code_trajet</SourceAttributeID>
+        </Level>
+      </Levels>
+    </Hierarchy>
+  </Hierarchies>
+</Dimension>

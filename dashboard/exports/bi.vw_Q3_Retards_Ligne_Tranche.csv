@@ -1,0 +1,13 @@
+﻿code_ligne;code_tranche;libelle_tranche;periode;nb_releves;retard_moyen_min;retard_median_min;retard_p90_min;retard_min;retard_max;pct_retard_sup_5min;pct_retard_sup_10min;ecart_hr_hp_moyen_min;nb_incoherences_retard_horaire
+LIG-001;TH02;Pointe matin (06:00-08:59);Pointe;7;9,86;12,00;16,20;0;18;71,43;57,14;10,00;7
+LIG-002;TH02;Pointe matin (06:00-08:59);Pointe;9;9,33;10,00;16,60;1;19;66,67;44,44;10,00;8
+LIG-003;TH03;Matinée (09:00-11:59);Creuse;9;10,33;11,00;17,60;2;20;66,67;55,56;10,00;9
+LIG-004;TH03;Matinée (09:00-11:59);Creuse;9;9,00;9,00;15,60;0;18;66,67;44,44;10,00;9
+LIG-005;TH03;Matinée (09:00-11:59);Creuse;9;10,00;10,00;16,60;1;19;66,67;44,44;10,00;8
+LIG-006;TH04;Mi-journée (12:00-15:59);Creuse;6;9,50;8,00;17,00;2;20;50,00;50,00;10,00;6
+LIG-007;TH04;Mi-journée (12:00-15:59);Creuse;7;8,14;6,00;16,20;0;18;71,43;28,57;10,00;7
+LIG-008;TH04;Mi-journée (12:00-15:59);Creuse;8;9,63;8,50;16,90;1;19;75,00;37,50;10,00;7
+LIG-009;TH04;Mi-journée (12:00-15:59);Creuse;8;10,63;9,50;17,90;2;20;75,00;50,00;10,00;8
+LIG-010;TH05;Pointe soir (16:00-18:59);Pointe;8;9,00;9,00;15,90;0;18;75,00;37,50;10,00;8
+LIG-011;TH05;Pointe soir (16:00-18:59);Pointe;5;12,40;13,00;17,80;4;19;80,00;60,00;10,00;4
+LIG-012;TH05;Pointe soir (16:00-18:59);Pointe;7;12,29;11,00;18,20;5;20;85,71;71,43;10,00;7

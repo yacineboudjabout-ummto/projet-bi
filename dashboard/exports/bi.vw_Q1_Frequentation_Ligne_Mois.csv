@@ -1,0 +1,92 @@
+﻿niveau_total_reseau;niveau_total_periode;code_ligne;nom_ligne;periode;num_mois;nb_passagers;nb_courses_realisees;passagers_moyens_par_course;nb_passagers_mois_precedent;variation_mensuelle_pct
+0;0;LIG-001;Ligne 01 : Terminus Nord - Centre - Terminus Sud;Janvier;1;17205;155;111,00;;
+0;0;LIG-001;Ligne 01 : Terminus Nord - Centre - Terminus Sud;Février;2;16646;139;119,76;17205;-3,25
+0;0;LIG-001;Ligne 01 : Terminus Nord - Centre - Terminus Sud;Mars;3;17605;155;113,58;16646;5,76
+0;0;LIG-001;Ligne 01 : Terminus Nord - Centre - Terminus Sud;Avril;4;17826;150;118,84;17605;1,26
+0;0;LIG-001;Ligne 01 : Terminus Nord - Centre - Terminus Sud;Mai;5;18194;154;118,14;17826;2,06
+0;0;LIG-001;Ligne 01 : Terminus Nord - Centre - Terminus Sud;Juin;6;16083;150;107,22;18194;-11,60
+0;1;LIG-001;Ligne 01 : Terminus Nord - Centre - Terminus Sud;Total S1 2026;99;103559;903;114,68;;
+0;0;LIG-002;Ligne 02 : Terminus Sud - Université - Terminus Est;Janvier;1;18163;154;117,94;;
+0;0;LIG-002;Ligne 02 : Terminus Sud - Université - Terminus Est;Février;2;17942;140;128,16;18163;-1,22
+0;0;LIG-002;Ligne 02 : Terminus Sud - Université - Terminus Est;Mars;3;19105;155;123,26;17942;6,48
+0;0;LIG-002;Ligne 02 : Terminus Sud - Université - Terminus Est;Avril;4;18910;149;126,91;19105;-1,02
+0;0;LIG-002;Ligne 02 : Terminus Sud - Université - Terminus Est;Mai;5;19729;155;127,28;18910;4,33
+0;0;LIG-002;Ligne 02 : Terminus Sud - Université - Terminus Est;Juin;6;13517;150;90,11;19729;-31,49
+0;1;LIG-002;Ligne 02 : Terminus Sud - Université - Terminus Est;Total S1 2026;99;107366;903;118,90;;
+0;0;LIG-003;Ligne 03 : Terminus Est - Gare - Terminus Ouest;Janvier;1;9803;155;63,25;;
+0;0;LIG-003;Ligne 03 : Terminus Est - Gare - Terminus Ouest;Février;2;9440;140;67,43;9803;-3,70
+0;0;LIG-003;Ligne 03 : Terminus Est - Gare - Terminus Ouest;Mars;3;10013;154;65,02;9440;6,07
+0;0;LIG-003;Ligne 03 : Terminus Est - Gare - Terminus Ouest;Avril;4;10101;150;67,34;10013;0,88
+0;0;LIG-003;Ligne 03 : Terminus Est - Gare - Terminus Ouest;Mai;5;10847;154;70,44;10101;7,39
+0;0;LIG-003;Ligne 03 : Terminus Est - Gare - Terminus Ouest;Juin;6;9463;150;63,09;10847;-12,76
+0;1;LIG-003;Ligne 03 : Terminus Est - Gare - Terminus Ouest;Total S1 2026;99;59667;903;66,08;;
+0;0;LIG-004;Ligne 04 : Terminus Ouest - Hôpital - Terminus Nord;Janvier;1;11169;155;72,06;;
+0;0;LIG-004;Ligne 04 : Terminus Ouest - Hôpital - Terminus Nord;Février;2;10725;139;77,16;11169;-3,98
+0;0;LIG-004;Ligne 04 : Terminus Ouest - Hôpital - Terminus Nord;Mars;3;11615;155;74,94;10725;8,30
+0;0;LIG-004;Ligne 04 : Terminus Ouest - Hôpital - Terminus Nord;Avril;4;11605;150;77,37;11615;-0,09
+0;0;LIG-004;Ligne 04 : Terminus Ouest - Hôpital - Terminus Nord;Mai;5;11962;154;77,68;11605;3,08
+0;0;LIG-004;Ligne 04 : Terminus Ouest - Hôpital - Terminus Nord;Juin;6;10503;150;70,02;11962;-12,20
+0;1;LIG-004;Ligne 04 : Terminus Ouest - Hôpital - Terminus Nord;Total S1 2026;99;67579;903;74,84;;
+0;0;LIG-005;Ligne 05 : Terminus Nord - Centre - Terminus Sud;Janvier;1;8950;154;58,12;;
+0;0;LIG-005;Ligne 05 : Terminus Nord - Centre - Terminus Sud;Février;2;8617;140;61,55;8950;-3,72
+0;0;LIG-005;Ligne 05 : Terminus Nord - Centre - Terminus Sud;Mars;3;9093;154;59,05;8617;5,52
+0;0;LIG-005;Ligne 05 : Terminus Nord - Centre - Terminus Sud;Avril;4;9223;150;61,49;9093;1,43
+0;0;LIG-005;Ligne 05 : Terminus Nord - Centre - Terminus Sud;Mai;5;9578;155;61,79;9223;3,85
+0;0;LIG-005;Ligne 05 : Terminus Nord - Centre - Terminus Sud;Juin;6;8239;149;55,30;9578;-13,98
+0;1;LIG-005;Ligne 05 : Terminus Nord - Centre - Terminus Sud;Total S1 2026;99;53700;902;59,53;;
+0;0;LIG-006;Ligne 06 : Terminus Sud - Université - Terminus Est;Janvier;1;11658;155;75,21;;
+0;0;LIG-006;Ligne 06 : Terminus Sud - Université - Terminus Est;Février;2;11297;139;81,27;11658;-3,10
+0;0;LIG-006;Ligne 06 : Terminus Sud - Université - Terminus Est;Mars;3;12182;155;78,59;11297;7,83
+0;0;LIG-006;Ligne 06 : Terminus Sud - Université - Terminus Est;Avril;4;12141;150;80,94;12182;-0,34
+0;0;LIG-006;Ligne 06 : Terminus Sud - Université - Terminus Est;Mai;5;12341;154;80,14;12141;1,65
+0;0;LIG-006;Ligne 06 : Terminus Sud - Université - Terminus Est;Juin;6;8563;150;57,09;12341;-30,61
+0;1;LIG-006;Ligne 06 : Terminus Sud - Université - Terminus Est;Total S1 2026;99;68182;903;75,51;;
+0;0;LIG-007;Ligne 07 : Terminus Est - Gare - Terminus Ouest;Janvier;1;6514;154;42,30;;
+0;0;LIG-007;Ligne 07 : Terminus Est - Gare - Terminus Ouest;Février;2;6431;140;45,94;6514;-1,27
+0;0;LIG-007;Ligne 07 : Terminus Est - Gare - Terminus Ouest;Mars;3;6821;155;44,01;6431;6,06
+0;0;LIG-007;Ligne 07 : Terminus Est - Gare - Terminus Ouest;Avril;4;6775;149;45,47;6821;-0,67
+0;0;LIG-007;Ligne 07 : Terminus Est - Gare - Terminus Ouest;Mai;5;7095;155;45,77;6775;4,72
+0;0;LIG-007;Ligne 07 : Terminus Est - Gare - Terminus Ouest;Juin;6;6072;149;40,75;7095;-14,42
+0;1;LIG-007;Ligne 07 : Terminus Est - Gare - Terminus Ouest;Total S1 2026;99;39708;902;44,02;;
+0;0;LIG-008;Ligne 08 : Terminus Ouest - Hôpital - Terminus Nord;Janvier;1;9209;155;59,41;;
+0;0;LIG-008;Ligne 08 : Terminus Ouest - Hôpital - Terminus Nord;Février;2;9126;140;65,19;9209;-0,90
+0;0;LIG-008;Ligne 08 : Terminus Ouest - Hôpital - Terminus Nord;Mars;3;9740;154;63,25;9126;6,73
+0;0;LIG-008;Ligne 08 : Terminus Ouest - Hôpital - Terminus Nord;Avril;4;9957;150;66,38;9740;2,23
+0;0;LIG-008;Ligne 08 : Terminus Ouest - Hôpital - Terminus Nord;Mai;5;9838;154;63,88;9957;-1,20
+0;0;LIG-008;Ligne 08 : Terminus Ouest - Hôpital - Terminus Nord;Juin;6;8704;150;58,03;9838;-11,53
+0;1;LIG-008;Ligne 08 : Terminus Ouest - Hôpital - Terminus Nord;Total S1 2026;99;56574;903;62,65;;
+0;0;LIG-009;Ligne 09 : Terminus Nord - Centre - Terminus Sud;Janvier;1;8943;154;58,07;;
+0;0;LIG-009;Ligne 09 : Terminus Nord - Centre - Terminus Sud;Février;2;8755;140;62,54;8943;-2,10
+0;0;LIG-009;Ligne 09 : Terminus Nord - Centre - Terminus Sud;Mars;3;9434;155;60,86;8755;7,76
+0;0;LIG-009;Ligne 09 : Terminus Nord - Centre - Terminus Sud;Avril;4;9299;149;62,41;9434;-1,43
+0;0;LIG-009;Ligne 09 : Terminus Nord - Centre - Terminus Sud;Mai;5;9670;155;62,39;9299;3,99
+0;0;LIG-009;Ligne 09 : Terminus Nord - Centre - Terminus Sud;Juin;6;8454;150;56,36;9670;-12,57
+0;1;LIG-009;Ligne 09 : Terminus Nord - Centre - Terminus Sud;Total S1 2026;99;54555;903;60,42;;
+0;0;LIG-010;Ligne 10 : Terminus Sud - Université - Terminus Est;Janvier;1;16477;155;106,30;;
+0;0;LIG-010;Ligne 10 : Terminus Sud - Université - Terminus Est;Février;2;16144;140;115,31;16477;-2,02
+0;0;LIG-010;Ligne 10 : Terminus Sud - Université - Terminus Est;Mars;3;16889;154;109,67;16144;4,61
+0;0;LIG-010;Ligne 10 : Terminus Sud - Université - Terminus Est;Avril;4;17184;150;114,56;16889;1,75
+0;0;LIG-010;Ligne 10 : Terminus Sud - Université - Terminus Est;Mai;5;17780;155;114,71;17184;3,47
+0;0;LIG-010;Ligne 10 : Terminus Sud - Université - Terminus Est;Juin;6;11923;149;80,02;17780;-32,94
+0;1;LIG-010;Ligne 10 : Terminus Sud - Université - Terminus Est;Total S1 2026;99;96397;903;106,75;;
+0;0;LIG-011;Ligne 11 : Terminus Est - Gare - Terminus Ouest;Janvier;1;17948;155;115,79;;
+0;0;LIG-011;Ligne 11 : Terminus Est - Gare - Terminus Ouest;Février;2;17253;139;124,12;17948;-3,87
+0;0;LIG-011;Ligne 11 : Terminus Est - Gare - Terminus Ouest;Mars;3;18646;155;120,30;17253;8,07
+0;0;LIG-011;Ligne 11 : Terminus Est - Gare - Terminus Ouest;Avril;4;18858;149;126,56;18646;1,14
+0;0;LIG-011;Ligne 11 : Terminus Est - Gare - Terminus Ouest;Mai;5;19419;155;125,28;18858;2,97
+0;0;LIG-011;Ligne 11 : Terminus Est - Gare - Terminus Ouest;Juin;6;16744;150;111,63;19419;-13,78
+0;1;LIG-011;Ligne 11 : Terminus Est - Gare - Terminus Ouest;Total S1 2026;99;108868;903;120,56;;
+0;0;LIG-012;Ligne 12 : Terminus Ouest - Hôpital - Terminus Nord;Janvier;1;10866;154;70,56;;
+0;0;LIG-012;Ligne 12 : Terminus Ouest - Hôpital - Terminus Nord;Février;2;10587;140;75,62;10866;-2,57
+0;0;LIG-012;Ligne 12 : Terminus Ouest - Hôpital - Terminus Nord;Mars;3;11293;155;72,86;10587;6,67
+0;0;LIG-012;Ligne 12 : Terminus Ouest - Hôpital - Terminus Nord;Avril;4;11256;149;75,54;11293;-0,33
+0;0;LIG-012;Ligne 12 : Terminus Ouest - Hôpital - Terminus Nord;Mai;5;11762;155;75,88;11256;4,50
+0;0;LIG-012;Ligne 12 : Terminus Ouest - Hôpital - Terminus Nord;Juin;6;10188;149;68,38;11762;-13,38
+0;1;LIG-012;Ligne 12 : Terminus Ouest - Hôpital - Terminus Nord;Total S1 2026;99;65952;902;73,12;;
+1;0;RÉSEAU;Toutes lignes;Janvier;1;146905;1855;79,19;;
+1;0;RÉSEAU;Toutes lignes;Février;2;142963;1676;85,30;146905;-2,68
+1;0;RÉSEAU;Toutes lignes;Mars;3;152436;1856;82,13;142963;6,63
+1;0;RÉSEAU;Toutes lignes;Avril;4;153135;1795;85,31;152436;0,46
+1;0;RÉSEAU;Toutes lignes;Mai;5;158215;1855;85,29;153135;3,32
+1;0;RÉSEAU;Toutes lignes;Juin;6;128453;1796;71,52;158215;-18,81
+1;1;RÉSEAU;Toutes lignes;Total S1 2026;99;882107;10833;81,43;;

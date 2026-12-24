@@ -1,0 +1,1392 @@
+<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>BI04_Transport_Urbain</ID>
+  <Name>BI04_Transport_Urbain</Name>
+  <Description>Fréquentation et ponctualité du réseau urbain, janvier à juin 2026</Description>
+  <Language>1036</Language>
+  <Collation>French_CI_AS</Collation>
+  <Dimensions>
+    <Dimension>
+      <ID>Date</ID>
+      <Name>Date</Name>
+      <DimensionID>Date</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Jour</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Mois</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Trimestre</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Semestre</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Semaine</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Annee</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Type_de_jour</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Week-end</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Ferie</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Jour_de_semaine</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy>
+          <HierarchyID>Calendrier</HierarchyID>
+        </Hierarchy>
+        <Hierarchy>
+          <HierarchyID>Semaine_ISO</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension>
+      <ID>Ligne</ID>
+      <Name>Ligne</Name>
+      <DimensionID>Ligne</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Code_ligne</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Categorie</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Nom_du_reseau</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Nom_de_ligne</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy>
+          <HierarchyID>Réseau</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension>
+      <ID>Trajet</ID>
+      <Name>Trajet</Name>
+      <DimensionID>Trajet</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Code_trajet</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Ligne_du_trajet</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Categorie_du_trajet</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Rang_de_service</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy>
+          <HierarchyID>Service</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension>
+      <ID>Tranche horaire</ID>
+      <Name>Tranche horaire</Name>
+      <DimensionID>Tranche horaire</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Tranche</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Periode_de_la_demi-journee</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Demi-journee</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Type_de_periode</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy>
+          <HierarchyID>Période</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension>
+      <ID>Vehicule</ID>
+      <Name>Vehicule</Name>
+      <DimensionID>Vehicule</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Code_vehicule</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Type_dans_le_parc</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Statut_du_parc</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Type_de_vehicule</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Classe_age</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Energie</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy>
+          <HierarchyID>Parc</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension>
+      <ID>Arret</ID>
+      <Name>Arret</Name>
+      <DimensionID>Arret</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Code_arret</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Zone_tarifaire</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Reseau_arret</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Type_arret</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Point_de_controle</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy>
+          <HierarchyID>Zone</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+  </Dimensions>
+  <CubePermissions>
+    <CubePermission>
+      <ID>Lecture</ID>
+      <Name>Lecture</Name>
+      <RoleID>Lecture</RoleID>
+      <Read>Allowed</Read>
+      <ReadSourceData>None</ReadSourceData>
+    </CubePermission>
+  </CubePermissions>
+  <MeasureGroups>
+    <MeasureGroup>
+      <ID>Fait_Frequentation</ID>
+      <Name>Fait Frequentation</Name>
+      <Description>Grain : 1 trajet x 1 date (10 860 lignes)</Description>
+      <Measures>
+        <Measure>
+          <ID>nb_passagers</ID>
+          <Name>nb_passagers</Name>
+          <Description>Voyageurs transportés</Description>
+          <DataType>BigInt</DataType>
+          <Source>
+            <DataType>BigInt</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dw_FaitFrequentation</TableID>
+              <ColumnID>nb_passagers</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure>
+          <ID>capacite_realisee</ID>
+          <Name>capacite_realisee</Name>
+          <Description>Places offertes sur les courses réalisées</Description>
+          <DataType>BigInt</DataType>
+          <Source>
+            <DataType>BigInt</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dw_FaitFrequentation</TableID>
+              <ColumnID>capacite_realisee</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure>
+          <ID>capacite_vehicule</ID>
+          <Name>capacite_vehicule</Name>
+          <Description>Capacité du véhicule affecté</Description>
+          <DataType>BigInt</DataType>
+          <Source>
+            <DataType>BigInt</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dw_FaitFrequentation</TableID>
+              <ColumnID>capacite_vehicule</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure>
+          <ID>nb_trajets_planifies</ID>
+          <Name>nb_trajets_planifies</Name>
+          <Description>Courses planifiées</Description>
+          <DataType>BigInt</DataType>
+          <Source>
+            <DataType>BigInt</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dw_FaitFrequentation</TableID>
+              <ColumnID>nb_trajets_planifies</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure>
+          <ID>nb_trajets_realises</ID>
+          <Name>nb_trajets_realises</Name>
+          <Description>Courses réalisées</Description>
+          <DataType>BigInt</DataType>
+          <Source>
+            <DataType>BigInt</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dw_FaitFrequentation</TableID>
+              <ColumnID>nb_trajets_realises</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure>
+          <ID>nb_trajets_annules</ID>
+          <Name>nb_trajets_annules</Name>
+          <Description>Courses annulées</Description>
+          <DataType>BigInt</DataType>
+          <Source>
+            <DataType>BigInt</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dw_FaitFrequentation</TableID>
+              <ColumnID>nb_trajets_annules</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure>
+          <ID>flag_surcharge_85</ID>
+          <Name>flag_surcharge_85</Name>
+          <Description>Courses chargées à 85 % ou plus</Description>
+          <DataType>BigInt</DataType>
+          <Source>
+            <DataType>BigInt</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dw_FaitFrequentation</TableID>
+              <ColumnID>flag_surcharge_85_n</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure>
+          <ID>flag_surcharge_100</ID>
+          <Name>flag_surcharge_100</Name>
+          <Description>Courses chargées à 100 % ou plus</Description>
+          <DataType>BigInt</DataType>
+          <Source>
+            <DataType>BigInt</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dw_FaitFrequentation</TableID>
+              <ColumnID>flag_surcharge_100_n</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <IgnoreUnrelatedDimensions>false</IgnoreUnrelatedDimensions>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Date</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Jour</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_FaitFrequentation</TableID>
+                    <ColumnID>sk_date</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Mois</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>SmallInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>annee</ColumnID>
+                  </Source>
+                </KeyColumn>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>num_mois</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Trimestre</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>SmallInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>annee</ColumnID>
+                  </Source>
+                </KeyColumn>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>trimestre</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Semestre</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>SmallInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>annee</ColumnID>
+                  </Source>
+                </KeyColumn>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>semestre</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Semaine</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>SmallInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>annee</ColumnID>
+                  </Source>
+                </KeyColumn>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>semaine_iso</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Annee</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>SmallInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>annee</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type_de_jour</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>12</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>type_jour</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Week-end</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Boolean</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>est_weekend</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Ferie</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Boolean</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>est_ferie</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Jour_de_semaine</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>jour_semaine_iso</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Ligne</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Code_ligne</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_FaitFrequentation</TableID>
+                    <ColumnID>sk_ligne</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Categorie</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimLigne</TableID>
+                    <ColumnID>categorie_ligne</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Nom_du_reseau</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimLigne</TableID>
+                    <ColumnID>reseau</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Nom_de_ligne</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>80</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimLigne</TableID>
+                    <ColumnID>nom_ligne</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Trajet</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Code_trajet</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_FaitFrequentation</TableID>
+                    <ColumnID>sk_trajet</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Ligne_du_trajet</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>7</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimTrajet</TableID>
+                    <ColumnID>code_ligne</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Categorie_du_trajet</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimTrajet</TableID>
+                    <ColumnID>categorie_ligne</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Rang_de_service</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimTrajet</TableID>
+                    <ColumnID>rang_service</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Tranche horaire</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Tranche</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_FaitFrequentation</TableID>
+                    <ColumnID>sk_tranche</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Periode_de_la_demi-journee</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>12</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimTrancheHoraire</TableID>
+                    <ColumnID>demi_journee</ColumnID>
+                  </Source>
+                </KeyColumn>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>10</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimTrancheHoraire</TableID>
+                    <ColumnID>periode</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Demi-journee</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>12</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimTrancheHoraire</TableID>
+                    <ColumnID>demi_journee</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type_de_periode</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>10</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimTrancheHoraire</TableID>
+                    <ColumnID>periode</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Vehicule</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Code_vehicule</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_FaitFrequentation</TableID>
+                    <ColumnID>sk_vehicule</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type_dans_le_parc</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>20</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimVehicule</TableID>
+                    <ColumnID>statut_parc</ColumnID>
+                  </Source>
+                </KeyColumn>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>5</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimVehicule</TableID>
+                    <ColumnID>code_type</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Statut_du_parc</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>20</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimVehicule</TableID>
+                    <ColumnID>statut_parc</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type_de_vehicule</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>5</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimVehicule</TableID>
+                    <ColumnID>code_type</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Classe_age</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>20</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimVehicule</TableID>
+                    <ColumnID>classe_age</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Energie</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>20</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimVehicule</TableID>
+                    <ColumnID>energie</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Fait_Ponctualite</ID>
+      <Name>Fait Ponctualite</Name>
+      <Description>Grain : 1 relevé valide ou corrigé (92 lignes)</Description>
+      <Measures>
+        <Measure>
+          <ID>nb_releves</ID>
+          <Name>nb_releves</Name>
+          <Description>Relevés</Description>
+          <DataType>BigInt</DataType>
+          <Source>
+            <DataType>BigInt</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dw_FaitPonctualite</TableID>
+              <ColumnID>nb_releves</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure>
+          <ID>retard_declare_min</ID>
+          <Name>retard_declare_min</Name>
+          <Description>Somme des retards déclarés (min)</Description>
+          <DataType>BigInt</DataType>
+          <Source>
+            <DataType>BigInt</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dw_FaitPonctualite</TableID>
+              <ColumnID>retard_declare_min</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure>
+          <ID>ecart_horaire_calcule_min</ID>
+          <Name>ecart_horaire_calcule_min</Name>
+          <Description>Somme des écarts heure réelle - heure prévue (min)</Description>
+          <DataType>BigInt</DataType>
+          <Source>
+            <DataType>BigInt</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dw_FaitPonctualite</TableID>
+              <ColumnID>ecart_horaire_calcule_min</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure>
+          <ID>flag_ponctuel_5</ID>
+          <Name>flag_ponctuel_5</Name>
+          <Description>Relevés à 5 min au plus</Description>
+          <DataType>BigInt</DataType>
+          <Source>
+            <DataType>BigInt</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dw_FaitPonctualite</TableID>
+              <ColumnID>flag_ponctuel_5_n</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure>
+          <ID>flag_ponctuel_10</ID>
+          <Name>flag_ponctuel_10</Name>
+          <Description>Relevés à 10 min au plus</Description>
+          <DataType>BigInt</DataType>
+          <Source>
+            <DataType>BigInt</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dw_FaitPonctualite</TableID>
+              <ColumnID>flag_ponctuel_10_n</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure>
+          <ID>flag_ponctuel_15</ID>
+          <Name>flag_ponctuel_15</Name>
+          <Description>Relevés à 15 min au plus</Description>
+          <DataType>BigInt</DataType>
+          <Source>
+            <DataType>BigInt</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dw_FaitPonctualite</TableID>
+              <ColumnID>flag_ponctuel_15_n</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure>
+          <ID>flag_incoherence_retard_horaire</ID>
+          <Name>flag_incoherence_retard_horaire</Name>
+          <Description>Relevés dont le retard contredit les horaires</Description>
+          <DataType>BigInt</DataType>
+          <Source>
+            <DataType>BigInt</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dw_FaitPonctualite</TableID>
+              <ColumnID>flag_incoherence_n</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure>
+          <ID>flag_donnee_corrigee</ID>
+          <Name>flag_donnee_corrigee</Name>
+          <Description>Relevés corrigés par l'ETL</Description>
+          <DataType>BigInt</DataType>
+          <Source>
+            <DataType>BigInt</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dw_FaitPonctualite</TableID>
+              <ColumnID>flag_corrigee_n</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <IgnoreUnrelatedDimensions>false</IgnoreUnrelatedDimensions>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Date</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Jour</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_FaitPonctualite</TableID>
+                    <ColumnID>sk_date</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Mois</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>SmallInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>annee</ColumnID>
+                  </Source>
+                </KeyColumn>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>num_mois</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Trimestre</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>SmallInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>annee</ColumnID>
+                  </Source>
+                </KeyColumn>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>trimestre</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Semestre</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>SmallInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>annee</ColumnID>
+                  </Source>
+                </KeyColumn>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>semestre</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Semaine</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>SmallInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>annee</ColumnID>
+                  </Source>
+                </KeyColumn>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>semaine_iso</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Annee</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>SmallInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>annee</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type_de_jour</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>12</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>type_jour</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Week-end</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Boolean</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>est_weekend</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Ferie</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Boolean</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>est_ferie</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Jour_de_semaine</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>jour_semaine_iso</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Ligne</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Code_ligne</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_FaitPonctualite</TableID>
+                    <ColumnID>sk_ligne</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Categorie</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimLigne</TableID>
+                    <ColumnID>categorie_ligne</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Nom_du_reseau</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimLigne</TableID>
+                    <ColumnID>reseau</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Nom_de_ligne</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>80</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimLigne</TableID>
+                    <ColumnID>nom_ligne</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Trajet</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Code_trajet</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_FaitPonctualite</TableID>
+                    <ColumnID>sk_trajet</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Ligne_du_trajet</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>7</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimTrajet</TableID>
+                    <ColumnID>code_ligne</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Categorie_du_trajet</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimTrajet</TableID>
+                    <ColumnID>categorie_ligne</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Rang_de_service</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimTrajet</TableID>
+                    <ColumnID>rang_service</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Tranche horaire</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Tranche</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_FaitPonctualite</TableID>
+                    <ColumnID>sk_tranche</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Periode_de_la_demi-journee</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>12</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimTrancheHoraire</TableID>
+                    <ColumnID>demi_journee</ColumnID>
+                  </Source>
+                </KeyColumn>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>10</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimTrancheHoraire</TableID>
+                    <ColumnID>periode</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Demi-journee</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>12</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimTrancheHoraire</TableID>
+                    <ColumnID>demi_journee</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type_de_periode</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>10</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimTrancheHoraire</TableID>
+                    <ColumnID>periode</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Arret</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Code_arret</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_FaitPonctualite</TableID>
+                    <ColumnID>sk_arret</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Zone_tarifaire</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimArret</TableID>
+                    <ColumnID>zone_tarifaire</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Reseau_arret</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimArret</TableID>
+                    <ColumnID>reseau</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type_arret</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimArret</TableID>
+                    <ColumnID>type_arret</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Point_de_controle</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Boolean</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimArret</TableID>
+                    <ColumnID>est_point_controle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+    </MeasureGroup>
+  </MeasureGroups>
+  <Source>
+    <DataSourceViewID>BI04_Urbain_DWH</DataSourceViewID>
+  </Source>
+  <MdxScripts>
+    <MdxScript>
+      <ID>MdxScript</ID>
+      <Name>MdxScript</Name>
+      <Commands>
+        <Command>
+          <Text>/* Projet BI 04, Groupe 4 : mesures calculées. Un taux est toujours un rapport de sommes, jamais une somme de taux. */
+CALCULATE;
+
+/* ---------------------------------------------------------------- KPI 1 : occupation */
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Occupation %] AS
+    IIF([Measures].[capacite_realisee] = 0, NULL, 100 * [Measures].[nb_passagers] / [Measures].[capacite_realisee]),
+    FORMAT_STRING = "0.00", NON_EMPTY_BEHAVIOR = { [nb_passagers] }, DISPLAY_FOLDER = 'KPI 1 Occupation', ASSOCIATED_MEASURE_GROUP = 'Fait Frequentation', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Part Courses Surcharge 85 %] AS
+    IIF([Measures].[nb_trajets_realises] = 0, NULL, 100 * [Measures].[flag_surcharge_85] / [Measures].[nb_trajets_realises]),
+    FORMAT_STRING = "0.00", DISPLAY_FOLDER = 'KPI 1 Occupation', ASSOCIATED_MEASURE_GROUP = 'Fait Frequentation', VISIBLE = 1;
+
+/* ---------------------------------------------------------------- KPI 2 : ponctualité */
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Ponctualite 5 min %] AS
+    IIF([Measures].[nb_releves] = 0, NULL, 100 * [Measures].[flag_ponctuel_5] / [Measures].[nb_releves]),
+    FORMAT_STRING = "0.00", DISPLAY_FOLDER = 'KPI 2 Ponctualite', ASSOCIATED_MEASURE_GROUP = 'Fait Ponctualite', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Ponctualite 10 min %] AS
+    IIF([Measures].[nb_releves] = 0, NULL, 100 * [Measures].[flag_ponctuel_10] / [Measures].[nb_releves]),
+    FORMAT_STRING = "0.00", DISPLAY_FOLDER = 'KPI 2 Ponctualite', ASSOCIATED_MEASURE_GROUP = 'Fait Ponctualite', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Ponctualite 15 min %] AS
+    IIF([Measures].[nb_releves] = 0, NULL, 100 * [Measures].[flag_ponctuel_15] / [Measures].[nb_releves]),
+    FORMAT_STRING = "0.00", DISPLAY_FOLDER = 'KPI 2 Ponctualite', ASSOCIATED_MEASURE_GROUP = 'Fait Ponctualite', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Part Retards Plus 5 min %] AS
+    IIF([Measures].[nb_releves] = 0, NULL, 100 - [Measures].[Taux Ponctualite 5 min %]),
+    FORMAT_STRING = "0.00", DISPLAY_FOLDER = 'KPI 2 Ponctualite', ASSOCIATED_MEASURE_GROUP = 'Fait Ponctualite', VISIBLE = 1;
+
+/* ---------------------------------------------------------------- KPI 3 : retard moyen */
+CREATE MEMBER CURRENTCUBE.[Measures].[Retard Moyen Declare min] AS
+    IIF([Measures].[nb_releves] = 0, NULL, [Measures].[retard_declare_min] / [Measures].[nb_releves]),
+    FORMAT_STRING = "0.00", DISPLAY_FOLDER = 'KPI 3 Retard', ASSOCIATED_MEASURE_GROUP = 'Fait Ponctualite', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Ecart Horaire Moyen HR-HP min] AS
+    IIF([Measures].[nb_releves] = 0, NULL, [Measures].[ecart_horaire_calcule_min] / [Measures].[nb_releves]),
+    FORMAT_STRING = "0.00", DISPLAY_FOLDER = 'KPI 3 Retard', ASSOCIATED_MEASURE_GROUP = 'Fait Ponctualite', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Incoherence HR-HP %] AS
+    IIF([Measures].[nb_releves] = 0, NULL, 100 * [Measures].[flag_incoherence_retard_horaire] / [Measures].[nb_releves]),
+    FORMAT_STRING = "0.00", DISPLAY_FOLDER = 'KPI 3 Retard', ASSOCIATED_MEASURE_GROUP = 'Fait Ponctualite', VISIBLE = 1;
+
+/* ---------------------------------------------------------------- KPI 4 : indice de priorité
+   Chaque critère est ramené entre 0 et 1 sur les 12 lignes (minimum et maximum du réseau), puis pondéré 30 / 20 / 30 / 20.
+   Au-dessus du niveau ligne (catégorie, réseau, total), la mesure renvoie l'indice le plus élevé des lignes concernées. */
+CREATE SET CURRENTCUBE.[Lignes du reseau] AS
+    EXCEPT([Ligne].[Code ligne].[Code ligne].MEMBERS, { [Ligne].[Code ligne].&amp;[-1] });
+CREATE MEMBER CURRENTCUBE.[Measures].[_n charge] AS
+    IIF(MAX([Lignes du reseau], [Measures].[Taux Occupation %]) = MIN([Lignes du reseau], [Measures].[Taux Occupation %]), 0,
+        ([Measures].[Taux Occupation %] - MIN([Lignes du reseau], [Measures].[Taux Occupation %]))
+        / (MAX([Lignes du reseau], [Measures].[Taux Occupation %]) - MIN([Lignes du reseau], [Measures].[Taux Occupation %]))), VISIBLE = 0;
+CREATE MEMBER CURRENTCUBE.[Measures].[_n surcharge] AS
+    IIF(MAX([Lignes du reseau], [Measures].[Part Courses Surcharge 85 %]) = MIN([Lignes du reseau], [Measures].[Part Courses Surcharge 85 %]), 0,
+        ([Measures].[Part Courses Surcharge 85 %] - MIN([Lignes du reseau], [Measures].[Part Courses Surcharge 85 %]))
+        / (MAX([Lignes du reseau], [Measures].[Part Courses Surcharge 85 %]) - MIN([Lignes du reseau], [Measures].[Part Courses Surcharge 85 %]))), VISIBLE = 0;
+CREATE MEMBER CURRENTCUBE.[Measures].[_n retards] AS
+    IIF(MAX([Lignes du reseau], [Measures].[Part Retards Plus 5 min %]) = MIN([Lignes du reseau], [Measures].[Part Retards Plus 5 min %]), 0,
+        ([Measures].[Part Retards Plus 5 min %] - MIN([Lignes du reseau], [Measures].[Part Retards Plus 5 min %]))
+        / (MAX([Lignes du reseau], [Measures].[Part Retards Plus 5 min %]) - MIN([Lignes du reseau], [Measures].[Part Retards Plus 5 min %]))), VISIBLE = 0;
+CREATE MEMBER CURRENTCUBE.[Measures].[_n retard moyen] AS
+    IIF(MAX([Lignes du reseau], [Measures].[Retard Moyen Declare min]) = MIN([Lignes du reseau], [Measures].[Retard Moyen Declare min]), 0,
+        ([Measures].[Retard Moyen Declare min] - MIN([Lignes du reseau], [Measures].[Retard Moyen Declare min]))
+        / (MAX([Lignes du reseau], [Measures].[Retard Moyen Declare min]) - MIN([Lignes du reseau], [Measures].[Retard Moyen Declare min]))), VISIBLE = 0;
+CREATE MEMBER CURRENTCUBE.[Measures].[_indice ligne] AS
+    100 * (0.30 * [Measures].[_n charge] + 0.20 * [Measures].[_n surcharge] + 0.30 * [Measures].[_n retards] + 0.20 * [Measures].[_n retard moyen]), VISIBLE = 0;
+CREATE MEMBER CURRENTCUBE.[Measures].[Indice Priorite Ajustement] AS
+    MAX(EXISTING [Lignes du reseau], [Measures].[_indice ligne]),
+    FORMAT_STRING = "0.00", DISPLAY_FOLDER = 'KPI 4 Priorite', VISIBLE = 1;
+
+/* ---------------------------------------------------------------- Q4 : lien occupation / retard, au grain de la course */
+CREATE MEMBER CURRENTCUBE.[Measures].[Correlation Occupation Retard] AS
+    CORRELATION(NONEMPTY(EXISTING [Trajet].[Code trajet].[Code trajet].MEMBERS * [Date].[Jour].[Jour].MEMBERS, [Measures].[nb_releves]),
+                [Measures].[Taux Occupation %], [Measures].[Retard Moyen Declare min]),
+    FORMAT_STRING = "0.0000", DISPLAY_FOLDER = 'Q4 Correlation', VISIBLE = 1;
+</Text>
+        </Command>
+      </Commands>
+    </MdxScript>
+  </MdxScripts>
+  <Kpis>
+    <Kpi>
+      <ID>KPI_1_Occupation</ID>
+      <Name>KPI 1 Occupation</Name>
+      <Description>Cible : de 60 à 85 %</Description>
+      <AssociatedMeasureGroupID>Fait_Frequentation</AssociatedMeasureGroupID>
+      <Value>[Measures].[Taux Occupation %]</Value>
+      <Goal>60</Goal>
+      <Status>CASE WHEN [Measures].[Taux Occupation %] &gt;= 60 AND [Measures].[Taux Occupation %] &lt;= 85 THEN 1 ELSE -1 END</Status>
+      <StatusGraphic>Traffic Light</StatusGraphic>
+    </Kpi>
+    <Kpi>
+      <ID>KPI_2_Ponctualite</ID>
+      <Name>KPI 2 Ponctualite</Name>
+      <Description>Cible : 80 % ou plus</Description>
+      <AssociatedMeasureGroupID>Fait_Ponctualite</AssociatedMeasureGroupID>
+      <Value>[Measures].[Taux Ponctualite 5 min %]</Value>
+      <Goal>80</Goal>
+      <Status>CASE WHEN [Measures].[Taux Ponctualite 5 min %] &gt;= 80 THEN 1 ELSE -1 END</Status>
+      <StatusGraphic>Traffic Light</StatusGraphic>
+    </Kpi>
+    <Kpi>
+      <ID>KPI_3_Retard_moyen</ID>
+      <Name>KPI 3 Retard moyen</Name>
+      <Description>Cible : 5 min au plus</Description>
+      <AssociatedMeasureGroupID>Fait_Ponctualite</AssociatedMeasureGroupID>
+      <Value>[Measures].[Retard Moyen Declare min]</Value>
+      <Goal>5</Goal>
+      <Status>CASE WHEN [Measures].[Retard Moyen Declare min] &lt;= 5 THEN 1 ELSE -1 END</Status>
+      <StatusGraphic>Traffic Light</StatusGraphic>
+    </Kpi>
+    <Kpi>
+      <ID>KPI_4_Priorite</ID>
+      <Name>KPI 4 Priorite</Name>
+      <Description>Cible : moins de 40 pour chaque ligne</Description>
+      <AssociatedMeasureGroupID>Fait_Ponctualite</AssociatedMeasureGroupID>
+      <Value>[Measures].[Indice Priorite Ajustement]</Value>
+      <Goal>40</Goal>
+      <Status>CASE WHEN [Measures].[Indice Priorite Ajustement] &lt; 40 THEN 1 WHEN [Measures].[Indice Priorite Ajustement] &lt; 60 THEN 0 ELSE -1 END</Status>
+      <StatusGraphic>Traffic Light</StatusGraphic>
+    </Kpi>
+  </Kpis>
+</Cube>

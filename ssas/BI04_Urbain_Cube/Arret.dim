@@ -1,0 +1,174 @@
+<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Arret</ID>
+  <Name>Arret</Name>
+  <Description>Arrêts : dimension propre à la ponctualité</Description>
+  <Source xsi:type="DataSourceViewBinding">
+    <DataSourceViewID>BI04_Urbain_DWH</DataSourceViewID>
+  </Source>
+  <ErrorConfiguration>
+    <KeyNotFound>ReportAndStop</KeyNotFound>
+    <KeyDuplicate>ReportAndStop</KeyDuplicate>
+    <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+  </ErrorConfiguration>
+  <Attributes>
+    <Attribute>
+      <ID>Code_arret</ID>
+      <Name>Code arret</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dw_DimArret</TableID>
+            <ColumnID>sk_arret</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>60</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dw_DimArret</TableID>
+          <ColumnID>nom_arret</ColumnID>
+        </Source>
+      </NameColumn>
+      <Usage>Key</Usage>
+      <AttributeRelationships>
+        <AttributeRelationship>
+          <AttributeID>Zone_tarifaire</AttributeID>
+          <Name>Zone tarifaire</Name>
+        </AttributeRelationship>
+        <AttributeRelationship>
+          <AttributeID>Type_arret</AttributeID>
+          <Name>Type arret</Name>
+        </AttributeRelationship>
+        <AttributeRelationship>
+          <AttributeID>Point_de_controle</AttributeID>
+          <Name>Point de controle</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    <Attribute>
+      <ID>Zone_tarifaire</ID>
+      <Name>Zone tarifaire</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>30</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dw_DimArret</TableID>
+            <ColumnID>zone_tarifaire</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>30</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dw_DimArret</TableID>
+          <ColumnID>zone_tarifaire</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeRelationships>
+        <AttributeRelationship>
+          <AttributeID>Reseau_arret</AttributeID>
+          <Name>Reseau arret</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    <Attribute>
+      <ID>Reseau_arret</ID>
+      <Name>Reseau arret</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>30</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dw_DimArret</TableID>
+            <ColumnID>reseau</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>30</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dw_DimArret</TableID>
+          <ColumnID>reseau</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    <Attribute>
+      <ID>Type_arret</ID>
+      <Name>Type arret</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>30</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dw_DimArret</TableID>
+            <ColumnID>type_arret</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>30</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dw_DimArret</TableID>
+          <ColumnID>type_arret</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    <Attribute>
+      <ID>Point_de_controle</ID>
+      <Name>Point de controle</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>Boolean</DataType>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dw_DimArret</TableID>
+            <ColumnID>est_point_controle</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>80</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dw_DimArret</TableID>
+          <ColumnID>lib_controle</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+  </Attributes>
+  <AttributeAllMemberName>Tous</AttributeAllMemberName>
+  <Hierarchies>
+    <Hierarchy>
+      <ID>Zone</ID>
+      <Name>Zone</Name>
+      <AllMemberName>Tous</AllMemberName>
+      <Levels>
+        <Level>
+          <ID>Réseau</ID>
+          <Name>Réseau</Name>
+          <SourceAttributeID>Reseau_arret</SourceAttributeID>
+        </Level>
+        <Level>
+          <ID>Zone tarifaire</ID>
+          <Name>Zone tarifaire</Name>
+          <SourceAttributeID>Zone_tarifaire</SourceAttributeID>
+        </Level>
+        <Level>
+          <ID>Arrêt</ID>
+          <Name>Arrêt</Name>
+          <SourceAttributeID>Code_arret</SourceAttributeID>
+        </Level>
+      </Levels>
+    </Hierarchy>
+  </Hierarchies>
+</Dimension>

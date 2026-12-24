@@ -1,0 +1,13 @@
+﻿code_ligne;nom_ligne;categorie_ligne;kpi1_taux_occupation_pct;nb_releves;kpi2_ponctualite_5min_pct;kpi2_sensibilite_10min_pct;kpi3_retard_moyen_min;kpi3_retard_median_min;kpi3_retard_p90_min;kpi4_indice_priorite;classe_priorite;rang_priorite;kpi4_indice_priorite_hrhp
+LIG-011;Ligne 11 : Terminus Est - Gare - Terminus Ouest;Structurante;81,34;5;20,00;40,00;12,40;13,00;17,80;95,20;Prioritaire;1;50,00
+LIG-012;Ligne 12 : Terminus Ouest - Hôpital - Terminus Nord;Principale;73,12;7;14,29;28,57;12,29;11,00;18,20;79,69;Prioritaire;2;30,22
+LIG-002;Ligne 02 : Terminus Sud - Université - Terminus Est;Structurante;80,21;9;33,33;55,56;9,33;10,00;16,60;66,95;Prioritaire;3;47,36
+LIG-001;Ligne 01 : Terminus Nord - Centre - Terminus Sud;Structurante;77,37;7;28,57;42,86;9,86;12,00;16,20;66,76;Prioritaire;4;40,70
+LIG-010;Ligne 10 : Terminus Sud - Université - Terminus Est;Structurante;71,99;8;25,00;62,50;9,00;9,00;15,90;53,98;À surveiller;5;28,96
+LIG-004;Ligne 04 : Terminus Ouest - Hôpital - Terminus Nord;Principale;74,84;9;33,33;55,56;9,00;9,00;15,60;52,93;À surveiller;6;34,90
+LIG-007;Ligne 07 : Terminus Est - Gare - Terminus Ouest;Desserte;71,73;7;28,57;71,43;8,14;6,00;16,20;46,61;À surveiller;7;28,61
+LIG-006;Ligne 06 : Terminus Sud - Université - Terminus Est;Principale;75,51;6;50,00;50,00;9,50;8,00;17,00;44,43;À surveiller;8;38,05
+LIG-003;Ligne 03 : Terminus Est - Gare - Terminus Ouest;Principale;66,08;9;33,33;44,44;10,33;11,00;17,60;37,68;Satisfaisant;9;13,39
+LIG-009;Ligne 09 : Terminus Nord - Centre - Terminus Sud;Principale;60,42;8;25,00;50,00;10,63;9,50;17,90;34,17;Satisfaisant;10;1,51
+LIG-008;Ligne 08 : Terminus Ouest - Hôpital - Terminus Nord;Principale;62,65;8;25,00;62,50;9,63;8,50;16,90;33,56;Satisfaisant;11;5,60
+LIG-005;Ligne 05 : Terminus Nord - Centre - Terminus Sud;Principale;59,53;9;33,33;55,56;10,00;10,00;16,60;22,72;Satisfaisant;12;0,00

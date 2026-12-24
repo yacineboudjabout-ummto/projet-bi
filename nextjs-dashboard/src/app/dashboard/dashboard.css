@@ -1,0 +1,93 @@
+/* Additions to public/assets/style.css for /dashboard: top bar, motion, hover, right-to-left. Everything is scoped by .dash. */
+
+/* ---- top bar ---- */
+.dash .colonne { min-width: 0; }
+.dash .barre-haut { position: sticky; top: 0; z-index: 8; display: flex; align-items: center; gap: 4px; padding: 8px 32px; border-bottom: 1px solid var(--bord); background: color-mix(in srgb, var(--fond) 88%, transparent); backdrop-filter: blur(10px); color: var(--encre); }
+.dash .barre-haut a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 12px; border-radius: 6px; color: var(--encre2); font-weight: 500; text-decoration: none; transition: background-color .2s, color .2s; }
+.dash .barre-haut a:first-child { margin-inline-start: -12px; }
+.dash .barre-haut a:hover { background: var(--creux); color: var(--encre); }
+.dash .barre-haut a svg { transition: translate .2s; }
+.dash .barre-haut a:hover svg { translate: 0 -2px; }
+.dash .barre-haut > div { margin-inline-start: auto; }
+
+/* ---- sidebar: a bus runs along the line to the open view ---- */
+.dash .app { transition: grid-template-columns .28s cubic-bezier(.22, .8, .3, 1); }
+.dash .ligne { overflow: hidden auto; z-index: 9; }
+.dash .plan { position: relative; }
+.dash .ligne .bus { position: absolute; inset-inline-start: 28px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--ligne-trait); pointer-events: none; }
+.dash .arret { transition: color .2s; }
+.dash .arret i { transition: background-color .3s, border-color .3s, box-shadow .3s; }
+.dash .arret:hover i { border-color: var(--ligne-actif); }
+.dash .btn-lateral { transition: background-color .2s, color .2s; white-space: nowrap; }
+.dash #btn-replier svg { transition: transform .28s; }
+
+/* ---- cards and controls ---- */
+.dash .carte { transition: border-color .25s, box-shadow .25s; }
+.dash .carte:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--bord)); box-shadow: 0 10px 26px rgb(10 20 40 / .09); }
+[data-theme="dark"] .dash .carte:hover { box-shadow: 0 10px 26px rgb(0 0 0 / .4); }
+.dash .carte:empty { min-height: 330px; background: linear-gradient(100deg, var(--surface) 35%, var(--creux) 50%, var(--surface) 65%) 100% 0 / 300% 100%; }
+.dash .kpis:empty { min-height: 196px; }
+.dash :is(.btn, .btn-fin, select, input[type="search"]) { transition: background-color .2s, border-color .2s, color .2s; }
+.dash :is(.btn, .btn-fin, select, input[type="search"]):hover { border-color: var(--accent); }
+.dash .segment button { transition: background-color .2s, color .2s, box-shadow .2s; }
+.dash .tableau tbody tr { transition: background-color .15s; }
+.dash .tableau tbody tr:hover { background: var(--creux); }
+.dash .ctl summary { transition: color .2s; }
+.dash .ctl summary:hover { color: var(--accent); }
+.dash .station > i { transition: box-shadow .25s; }
+.dash .station:hover > i { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 22%, transparent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dash .carte:empty { animation: attente 1.6s linear infinite; }
+  .dash .jauge .curseur { animation: glisse .9s cubic-bezier(.22, .8, .3, 1) .25s backwards; }
+  .dash .prioritaires .barre > i { animation: pousse .8s cubic-bezier(.22, .8, .3, 1) .3s backwards; }
+  .dash .ctl[open] .defile { animation: deplie .25s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dash *, .dash *::before { transition: none !important; }
+}
+@keyframes attente { to { background-position: 0 0; } }
+@keyframes glisse { from { left: 0; } }
+@keyframes pousse { from { width: 0; } }
+@keyframes deplie { from { opacity: 0; transform: translateY(-6px); } }
+
+/* ---- longer labels in some languages ---- */
+.dash .ligne-tete span { overflow-wrap: anywhere; }
+html:not([lang="fr"]) .dash .segment { flex-wrap: wrap; }
+
+/* ---- right to left: mirrors the physical properties of style.css. Charts and gauges keep their left-to-right axis. ---- */
+[dir="rtl"] .dash :is(.graphe, .jauge, .jauge-ech) { direction: ltr; }
+[dir="rtl"] .dash h1 { letter-spacing: 0; line-height: 1.35; }
+[dir="rtl"] .dash .ligne-tete { padding: 0 24px 24px 20px; }
+[dir="rtl"] .dash .arret { padding: 6px 24px 6px 16px; }
+[dir="rtl"] .dash .arret::before { left: auto; right: 32px; }
+[dir="rtl"] .dash .btn-lateral { text-align: right; }
+[dir="rtl"] .dash #btn-replier svg { transform: rotate(180deg); }
+[dir="rtl"] .dash .replie #btn-replier svg { transform: none; }
+[dir="rtl"] .dash select { margin-left: 0; margin-right: 6px; }
+[dir="rtl"] .dash .kpi-val small { margin-left: 0; margin-right: 4px; }
+[dir="rtl"] .dash .barre > i { border-radius: 3px 0 0 3px; }
+[dir="rtl"] .dash .tableau th { text-align: right; }
+[dir="rtl"] .dash .tableau .n { text-align: left; }
+[dir="rtl"] .dash .mouv { margin-left: 0; margin-right: 4px; }
+[dir="rtl"] .dash .station { padding: 30px 0 0 22px; }
+[dir="rtl"] .dash .station > i { left: auto; right: 0; }
+[dir="rtl"] .dash .troncon { left: 12px; right: 30px; direction: ltr; }
+[dir="rtl"] .dash .balance > div:first-child { border-radius: 0 5px 5px 0; }
+[dir="rtl"] .dash .balance > div:last-child { border-radius: 5px 0 0 5px; }
+[dir="rtl"] .dash .ctl summary span:first-of-type { margin-right: 0; margin-left: auto; }
+[dir="rtl"] .dash .tableau code { direction: ltr; unicode-bidi: isolate; }
+
+@media (max-width: 1280px) { .dash .barre-haut { padding-inline: 22px; } }
+@media (max-width: 760px) {
+  .dash .ligne { overflow: visible; }
+  .dash .ligne .bus { display: none; }
+  .dash .barre-haut { padding: 6px 14px; }
+  [dir="rtl"] .dash .ligne-tete { padding: 0 16px 6px; }
+  [dir="rtl"] .dash .arret { padding: 8px 3px; }
+  [dir="rtl"] .dash .arret::before { left: 0; right: 0; }
+  [dir="rtl"] .dash .arret:first-child::before { left: 0; right: 50%; }
+  [dir="rtl"] .dash .arret:last-child::before { left: 50%; right: 0; }
+  [dir="rtl"] .dash select { margin-right: 0; }
+}
+@media print { .dash .barre-haut { display: none; } }

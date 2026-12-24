@@ -1,0 +1,504 @@
+<DataSourceView xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>BI04_Urbain_DWH</ID>
+  <Name>BI04_Urbain_DWH</Name>
+  <DataSourceID>BI04_Urbain_DWH</DataSourceID>
+  <Schema>
+    <xs:schema id="BI04_Urbain_DWH" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+      <xs:element name="BI04_Urbain_DWH" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+        <xs:complexType>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="dw_DimDate" msprop:DbTableName="DimDate" msprop:FriendlyName="DimDate" msprop:TableType="Table" msprop:DbSchemaName="dw">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="sk_date" msprop:FriendlyName="sk_date" msprop:DbColumnName="sk_date" type="xs:int" />
+                  <xs:element name="date_complete" msprop:FriendlyName="date_complete" msprop:DbColumnName="date_complete" type="xs:dateTime" />
+                  <xs:element name="jour_du_mois" msprop:FriendlyName="jour_du_mois" msprop:DbColumnName="jour_du_mois" type="xs:unsignedByte" />
+                  <xs:element name="jour_semaine_iso" msprop:FriendlyName="jour_semaine_iso" msprop:DbColumnName="jour_semaine_iso" type="xs:unsignedByte" />
+                  <xs:element name="nom_jour" msprop:FriendlyName="nom_jour" msprop:DbColumnName="nom_jour">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="semaine_iso" msprop:FriendlyName="semaine_iso" msprop:DbColumnName="semaine_iso" type="xs:unsignedByte" />
+                  <xs:element name="num_mois" msprop:FriendlyName="num_mois" msprop:DbColumnName="num_mois" type="xs:unsignedByte" />
+                  <xs:element name="nom_mois" msprop:FriendlyName="nom_mois" msprop:DbColumnName="nom_mois">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="annee_mois" msprop:FriendlyName="annee_mois" msprop:DbColumnName="annee_mois">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="7" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="trimestre" msprop:FriendlyName="trimestre" msprop:DbColumnName="trimestre" type="xs:unsignedByte" />
+                  <xs:element name="semestre" msprop:FriendlyName="semestre" msprop:DbColumnName="semestre" type="xs:unsignedByte" />
+                  <xs:element name="annee" msprop:FriendlyName="annee" msprop:DbColumnName="annee" type="xs:short" />
+                  <xs:element name="est_weekend" msprop:FriendlyName="est_weekend" msprop:DbColumnName="est_weekend" type="xs:boolean" />
+                  <xs:element name="est_ferie" msprop:FriendlyName="est_ferie" msprop:DbColumnName="est_ferie" type="xs:boolean" />
+                  <xs:element name="libelle_ferie" msprop:FriendlyName="libelle_ferie" msprop:DbColumnName="libelle_ferie" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="40" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="type_jour" msprop:FriendlyName="type_jour" msprop:DbColumnName="type_jour">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="12" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="lib_jour" msprop:FriendlyName="lib_jour" msprop:IsLogical="True" msprop:DbColumnName="lib_jour" msprop:ComputedColumnExpression="CASE WHEN sk_date = -1 THEN N'Inconnu' ELSE CONVERT(NVARCHAR(10), date_complete, 103) END" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="lib_mois" msprop:FriendlyName="lib_mois" msprop:IsLogical="True" msprop:DbColumnName="lib_mois" msprop:ComputedColumnExpression="CASE WHEN sk_date = -1 THEN N'Inconnu' ELSE nom_mois + N' ' + CAST(annee AS NVARCHAR(4)) END" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="lib_trimestre" msprop:FriendlyName="lib_trimestre" msprop:IsLogical="True" msprop:DbColumnName="lib_trimestre" msprop:ComputedColumnExpression="CASE WHEN sk_date = -1 THEN N'Inconnu' ELSE N'T' + CAST(trimestre AS NVARCHAR(1)) + N' ' + CAST(annee AS NVARCHAR(4)) END" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="lib_semestre" msprop:FriendlyName="lib_semestre" msprop:IsLogical="True" msprop:DbColumnName="lib_semestre" msprop:ComputedColumnExpression="CASE WHEN sk_date = -1 THEN N'Inconnu' ELSE N'S' + CAST(semestre AS NVARCHAR(1)) + N' ' + CAST(annee AS NVARCHAR(4)) END" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="lib_annee" msprop:FriendlyName="lib_annee" msprop:IsLogical="True" msprop:DbColumnName="lib_annee" msprop:ComputedColumnExpression="CASE WHEN sk_date = -1 THEN N'Inconnu' ELSE CAST(annee AS NVARCHAR(4)) END" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="lib_semaine" msprop:FriendlyName="lib_semaine" msprop:IsLogical="True" msprop:DbColumnName="lib_semaine" msprop:ComputedColumnExpression="CASE WHEN sk_date = -1 THEN N'Inconnu' ELSE N'Semaine ' + RIGHT(N'0' + CAST(semaine_iso AS NVARCHAR(2)), 2) END" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="lib_weekend" msprop:FriendlyName="lib_weekend" msprop:IsLogical="True" msprop:DbColumnName="lib_weekend" msprop:ComputedColumnExpression="CASE WHEN est_weekend = 1 THEN N'Week-end' ELSE N'Hors week-end' END" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="lib_ferie" msprop:FriendlyName="lib_ferie" msprop:IsLogical="True" msprop:DbColumnName="lib_ferie" msprop:ComputedColumnExpression="CASE WHEN est_ferie = 1 THEN N'Férié' ELSE N'Non férié' END" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dw_DimLigne" msprop:DbTableName="DimLigne" msprop:FriendlyName="DimLigne" msprop:TableType="Table" msprop:DbSchemaName="dw">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="sk_ligne" msprop:FriendlyName="sk_ligne" msprop:DbColumnName="sk_ligne" type="xs:int" />
+                  <xs:element name="bk_code_ligne" msprop:FriendlyName="bk_code_ligne" msprop:DbColumnName="bk_code_ligne">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="7" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="nom_ligne" msprop:FriendlyName="nom_ligne" msprop:DbColumnName="nom_ligne">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="categorie_ligne" msprop:FriendlyName="categorie_ligne" msprop:DbColumnName="categorie_ligne">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="reseau" msprop:FriendlyName="reseau" msprop:DbColumnName="reseau">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="longueur_km" msprop:FriendlyName="longueur_km" msprop:DbColumnName="longueur_km" type="xs:decimal" minOccurs="0" />
+                  <xs:element name="arret_controle" msprop:FriendlyName="arret_controle" msprop:DbColumnName="arret_controle" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="60" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="heure_controle" msdata:DataType="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" msprop:FriendlyName="heure_controle" msprop:DbColumnName="heure_controle" type="xs:anyType" minOccurs="0" />
+                  <xs:element name="nb_services_planifies" msprop:FriendlyName="nb_services_planifies" msprop:DbColumnName="nb_services_planifies" type="xs:unsignedByte" minOccurs="0" />
+                  <xs:element name="date_maj_etl" msprop:FriendlyName="date_maj_etl" msprop:DbColumnName="date_maj_etl" type="xs:dateTime" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dw_DimTrajet" msprop:DbTableName="DimTrajet" msprop:FriendlyName="DimTrajet" msprop:TableType="Table" msprop:DbSchemaName="dw">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="sk_trajet" msprop:FriendlyName="sk_trajet" msprop:DbColumnName="sk_trajet" type="xs:int" />
+                  <xs:element name="bk_code_trajet" msprop:FriendlyName="bk_code_trajet" msprop:DbColumnName="bk_code_trajet">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="7" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="code_ligne" msprop:FriendlyName="code_ligne" msprop:DbColumnName="code_ligne">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="7" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="nom_ligne" msprop:FriendlyName="nom_ligne" msprop:DbColumnName="nom_ligne">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="categorie_ligne" msprop:FriendlyName="categorie_ligne" msprop:DbColumnName="categorie_ligne">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="reseau" msprop:FriendlyName="reseau" msprop:DbColumnName="reseau">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="rang_service" msprop:FriendlyName="rang_service" msprop:DbColumnName="rang_service" type="xs:unsignedByte" minOccurs="0" />
+                  <xs:element name="heure_depart" msdata:DataType="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" msprop:FriendlyName="heure_depart" msprop:DbColumnName="heure_depart" type="xs:anyType" minOccurs="0" />
+                  <xs:element name="heure_passage_controle" msdata:DataType="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" msprop:FriendlyName="heure_passage_controle" msprop:DbColumnName="heure_passage_controle" type="xs:anyType" minOccurs="0" />
+                  <xs:element name="arret_controle" msprop:FriendlyName="arret_controle" msprop:DbColumnName="arret_controle" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="60" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="code_vehicule_titulaire" msprop:FriendlyName="code_vehicule_titulaire" msprop:DbColumnName="code_vehicule_titulaire" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="7" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="date_maj_etl" msprop:FriendlyName="date_maj_etl" msprop:DbColumnName="date_maj_etl" type="xs:dateTime" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dw_DimTrancheHoraire" msprop:DbTableName="DimTrancheHoraire" msprop:FriendlyName="DimTrancheHoraire" msprop:TableType="Table" msprop:DbSchemaName="dw">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="sk_tranche" msprop:FriendlyName="sk_tranche" msprop:DbColumnName="sk_tranche" type="xs:int" />
+                  <xs:element name="code_tranche" msprop:FriendlyName="code_tranche" msprop:DbColumnName="code_tranche">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="4" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="libelle_tranche" msprop:FriendlyName="libelle_tranche" msprop:DbColumnName="libelle_tranche">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="40" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="heure_debut" msdata:DataType="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" msprop:FriendlyName="heure_debut" msprop:DbColumnName="heure_debut" type="xs:anyType" />
+                  <xs:element name="heure_fin" msdata:DataType="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" msprop:FriendlyName="heure_fin" msprop:DbColumnName="heure_fin" type="xs:anyType" />
+                  <xs:element name="periode" msprop:FriendlyName="periode" msprop:DbColumnName="periode">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="demi_journee" msprop:FriendlyName="demi_journee" msprop:DbColumnName="demi_journee">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="12" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="ordre_affichage" msprop:FriendlyName="ordre_affichage" msprop:DbColumnName="ordre_affichage" type="xs:unsignedByte" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dw_DimVehicule" msprop:DbTableName="DimVehicule" msprop:FriendlyName="DimVehicule" msprop:TableType="Table" msprop:DbSchemaName="dw">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="sk_vehicule" msprop:FriendlyName="sk_vehicule" msprop:DbColumnName="sk_vehicule" type="xs:int" />
+                  <xs:element name="bk_code_vehicule" msprop:FriendlyName="bk_code_vehicule" msprop:DbColumnName="bk_code_vehicule">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="7" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="code_type" msprop:FriendlyName="code_type" msprop:DbColumnName="code_type">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="5" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="libelle_type" msprop:FriendlyName="libelle_type" msprop:DbColumnName="libelle_type">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="40" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="capacite_totale" msprop:FriendlyName="capacite_totale" msprop:DbColumnName="capacite_totale" type="xs:short" />
+                  <xs:element name="places_assises" msprop:FriendlyName="places_assises" msprop:DbColumnName="places_assises" type="xs:short" />
+                  <xs:element name="energie" msprop:FriendlyName="energie" msprop:DbColumnName="energie">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="annee_mise_service" msprop:FriendlyName="annee_mise_service" msprop:DbColumnName="annee_mise_service" type="xs:short" minOccurs="0" />
+                  <xs:element name="classe_age" msprop:FriendlyName="classe_age" msprop:DbColumnName="classe_age">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="statut_parc" msprop:FriendlyName="statut_parc" msprop:DbColumnName="statut_parc">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="date_maj_etl" msprop:FriendlyName="date_maj_etl" msprop:DbColumnName="date_maj_etl" type="xs:dateTime" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dw_DimArret" msprop:DbTableName="DimArret" msprop:FriendlyName="DimArret" msprop:TableType="Table" msprop:DbSchemaName="dw">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="sk_arret" msprop:FriendlyName="sk_arret" msprop:DbColumnName="sk_arret" type="xs:int" />
+                  <xs:element name="bk_code_arret" msprop:FriendlyName="bk_code_arret" msprop:DbColumnName="bk_code_arret">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="7" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="nom_arret" msprop:FriendlyName="nom_arret" msprop:DbColumnName="nom_arret">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="60" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="zone_tarifaire" msprop:FriendlyName="zone_tarifaire" msprop:DbColumnName="zone_tarifaire">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="type_arret" msprop:FriendlyName="type_arret" msprop:DbColumnName="type_arret">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="reseau" msprop:FriendlyName="reseau" msprop:DbColumnName="reseau">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="est_point_controle" msprop:FriendlyName="est_point_controle" msprop:DbColumnName="est_point_controle" type="xs:boolean" />
+                  <xs:element name="date_maj_etl" msprop:FriendlyName="date_maj_etl" msprop:DbColumnName="date_maj_etl" type="xs:dateTime" />
+                  <xs:element name="lib_controle" msprop:FriendlyName="lib_controle" msprop:IsLogical="True" msprop:DbColumnName="lib_controle" msprop:ComputedColumnExpression="CASE WHEN est_point_controle = 1 THEN N'Point de contrôle' ELSE N'Arrêt simple' END" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dw_FaitFrequentation" msprop:DbTableName="FaitFrequentation" msprop:FriendlyName="FaitFrequentation" msprop:TableType="Table" msprop:DbSchemaName="dw">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="id_fait_frequentation" msprop:FriendlyName="id_fait_frequentation" msprop:DbColumnName="id_fait_frequentation" type="xs:long" />
+                  <xs:element name="sk_date" msprop:FriendlyName="sk_date" msprop:DbColumnName="sk_date" type="xs:int" />
+                  <xs:element name="sk_ligne" msprop:FriendlyName="sk_ligne" msprop:DbColumnName="sk_ligne" type="xs:int" />
+                  <xs:element name="sk_trajet" msprop:FriendlyName="sk_trajet" msprop:DbColumnName="sk_trajet" type="xs:int" />
+                  <xs:element name="sk_vehicule" msprop:FriendlyName="sk_vehicule" msprop:DbColumnName="sk_vehicule" type="xs:int" />
+                  <xs:element name="sk_tranche" msprop:FriendlyName="sk_tranche" msprop:DbColumnName="sk_tranche" type="xs:int" />
+                  <xs:element name="bk_id_frequentation" msprop:FriendlyName="bk_id_frequentation" msprop:DbColumnName="bk_id_frequentation" type="xs:int" />
+                  <xs:element name="nb_passagers" msprop:FriendlyName="nb_passagers" msprop:DbColumnName="nb_passagers" type="xs:int" />
+                  <xs:element name="capacite_vehicule" msprop:FriendlyName="capacite_vehicule" msprop:DbColumnName="capacite_vehicule" type="xs:int" />
+                  <xs:element name="capacite_realisee" msprop:FriendlyName="capacite_realisee" msprop:DbColumnName="capacite_realisee" type="xs:int" />
+                  <xs:element name="nb_trajets_planifies" msprop:FriendlyName="nb_trajets_planifies" msprop:DbColumnName="nb_trajets_planifies" type="xs:unsignedByte" />
+                  <xs:element name="nb_trajets_realises" msprop:FriendlyName="nb_trajets_realises" msprop:DbColumnName="nb_trajets_realises" type="xs:unsignedByte" />
+                  <xs:element name="nb_trajets_annules" msprop:FriendlyName="nb_trajets_annules" msprop:DbColumnName="nb_trajets_annules" type="xs:unsignedByte" />
+                  <xs:element name="flag_surcharge_85" msprop:FriendlyName="flag_surcharge_85" msprop:DbColumnName="flag_surcharge_85" type="xs:boolean" />
+                  <xs:element name="flag_surcharge_100" msprop:FriendlyName="flag_surcharge_100" msprop:DbColumnName="flag_surcharge_100" type="xs:boolean" />
+                  <xs:element name="id_lot_etl" msprop:FriendlyName="id_lot_etl" msprop:DbColumnName="id_lot_etl" type="xs:int" />
+                  <xs:element name="flag_surcharge_85_n" msprop:FriendlyName="flag_surcharge_85_n" msprop:IsLogical="True" msprop:DbColumnName="flag_surcharge_85_n" msprop:ComputedColumnExpression="CAST(flag_surcharge_85 AS INT)" type="xs:int" minOccurs="0" />
+                  <xs:element name="flag_surcharge_100_n" msprop:FriendlyName="flag_surcharge_100_n" msprop:IsLogical="True" msprop:DbColumnName="flag_surcharge_100_n" msprop:ComputedColumnExpression="CAST(flag_surcharge_100 AS INT)" type="xs:int" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dw_FaitPonctualite" msprop:DbTableName="FaitPonctualite" msprop:FriendlyName="FaitPonctualite" msprop:TableType="Table" msprop:DbSchemaName="dw">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="id_fait_ponctualite" msprop:FriendlyName="id_fait_ponctualite" msprop:DbColumnName="id_fait_ponctualite" type="xs:long" />
+                  <xs:element name="bk_ref_releve" msprop:FriendlyName="bk_ref_releve" msprop:DbColumnName="bk_ref_releve">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="sk_date" msprop:FriendlyName="sk_date" msprop:DbColumnName="sk_date" type="xs:int" />
+                  <xs:element name="sk_ligne" msprop:FriendlyName="sk_ligne" msprop:DbColumnName="sk_ligne" type="xs:int" />
+                  <xs:element name="sk_trajet" msprop:FriendlyName="sk_trajet" msprop:DbColumnName="sk_trajet" type="xs:int" />
+                  <xs:element name="sk_arret" msprop:FriendlyName="sk_arret" msprop:DbColumnName="sk_arret" type="xs:int" />
+                  <xs:element name="sk_tranche" msprop:FriendlyName="sk_tranche" msprop:DbColumnName="sk_tranche" type="xs:int" />
+                  <xs:element name="num_ligne_csv" msprop:FriendlyName="num_ligne_csv" msprop:DbColumnName="num_ligne_csv" type="xs:short" />
+                  <xs:element name="heure_prevue" msdata:DataType="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" msprop:FriendlyName="heure_prevue" msprop:DbColumnName="heure_prevue" type="xs:anyType" />
+                  <xs:element name="heure_reelle" msdata:DataType="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" msprop:FriendlyName="heure_reelle" msprop:DbColumnName="heure_reelle" type="xs:anyType" />
+                  <xs:element name="nb_releves" msprop:FriendlyName="nb_releves" msprop:DbColumnName="nb_releves" type="xs:unsignedByte" />
+                  <xs:element name="retard_declare_min" msprop:FriendlyName="retard_declare_min" msprop:DbColumnName="retard_declare_min" type="xs:short" />
+                  <xs:element name="ecart_horaire_calcule_min" msprop:FriendlyName="ecart_horaire_calcule_min" msprop:DbColumnName="ecart_horaire_calcule_min" type="xs:short" />
+                  <xs:element name="flag_ponctuel_5min" msprop:FriendlyName="flag_ponctuel_5min" msprop:DbColumnName="flag_ponctuel_5min" type="xs:boolean" />
+                  <xs:element name="flag_ponctuel_10min" msprop:FriendlyName="flag_ponctuel_10min" msprop:DbColumnName="flag_ponctuel_10min" type="xs:boolean" />
+                  <xs:element name="flag_ponctuel_15min" msprop:FriendlyName="flag_ponctuel_15min" msprop:DbColumnName="flag_ponctuel_15min" type="xs:boolean" />
+                  <xs:element name="flag_incoherence_retard_horaire" msprop:FriendlyName="flag_incoherence_retard_horaire" msprop:DbColumnName="flag_incoherence_retard_horaire" type="xs:boolean" />
+                  <xs:element name="flag_donnee_corrigee" msprop:FriendlyName="flag_donnee_corrigee" msprop:DbColumnName="flag_donnee_corrigee" type="xs:boolean" />
+                  <xs:element name="id_lot_etl" msprop:FriendlyName="id_lot_etl" msprop:DbColumnName="id_lot_etl" type="xs:int" />
+                  <xs:element name="flag_ponctuel_5_n" msprop:FriendlyName="flag_ponctuel_5_n" msprop:IsLogical="True" msprop:DbColumnName="flag_ponctuel_5_n" msprop:ComputedColumnExpression="CAST(flag_ponctuel_5min AS INT)" type="xs:int" minOccurs="0" />
+                  <xs:element name="flag_ponctuel_10_n" msprop:FriendlyName="flag_ponctuel_10_n" msprop:IsLogical="True" msprop:DbColumnName="flag_ponctuel_10_n" msprop:ComputedColumnExpression="CAST(flag_ponctuel_10min AS INT)" type="xs:int" minOccurs="0" />
+                  <xs:element name="flag_ponctuel_15_n" msprop:FriendlyName="flag_ponctuel_15_n" msprop:IsLogical="True" msprop:DbColumnName="flag_ponctuel_15_n" msprop:ComputedColumnExpression="CAST(flag_ponctuel_15min AS INT)" type="xs:int" minOccurs="0" />
+                  <xs:element name="flag_incoherence_n" msprop:FriendlyName="flag_incoherence_n" msprop:IsLogical="True" msprop:DbColumnName="flag_incoherence_n" msprop:ComputedColumnExpression="CAST(flag_incoherence_retard_horaire AS INT)" type="xs:int" minOccurs="0" />
+                  <xs:element name="flag_corrigee_n" msprop:FriendlyName="flag_corrigee_n" msprop:IsLogical="True" msprop:DbColumnName="flag_corrigee_n" msprop:ComputedColumnExpression="CAST(flag_donnee_corrigee AS INT)" type="xs:int" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:choice>
+        </xs:complexType>
+        <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dw_DimDate" />
+          <xs:field xpath="sk_date" />
+        </xs:unique>
+        <xs:unique name="dw_DimLigne_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dw_DimLigne" />
+          <xs:field xpath="sk_ligne" />
+        </xs:unique>
+        <xs:unique name="dw_DimTrajet_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dw_DimTrajet" />
+          <xs:field xpath="sk_trajet" />
+        </xs:unique>
+        <xs:unique name="dw_DimTrancheHoraire_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dw_DimTrancheHoraire" />
+          <xs:field xpath="sk_tranche" />
+        </xs:unique>
+        <xs:unique name="dw_DimVehicule_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dw_DimVehicule" />
+          <xs:field xpath="sk_vehicule" />
+        </xs:unique>
+        <xs:unique name="dw_DimArret_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dw_DimArret" />
+          <xs:field xpath="sk_arret" />
+        </xs:unique>
+        <xs:unique name="dw_FaitFrequentation_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dw_FaitFrequentation" />
+          <xs:field xpath="id_fait_frequentation" />
+        </xs:unique>
+        <xs:unique name="dw_FaitPonctualite_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dw_FaitPonctualite" />
+          <xs:field xpath="id_fait_ponctualite" />
+        </xs:unique>
+        <xs:keyref name="FK_FaitPonctualite_DimArret" refer="dw_DimArret_Constraint1">
+          <xs:selector xpath=".//dw_FaitPonctualite" />
+          <xs:field xpath="sk_arret" />
+        </xs:keyref>
+        <xs:keyref name="FK_FaitPonctualite_DimTrancheHoraire" refer="dw_DimTrancheHoraire_Constraint1">
+          <xs:selector xpath=".//dw_FaitPonctualite" />
+          <xs:field xpath="sk_tranche" />
+        </xs:keyref>
+        <xs:keyref name="FK_FaitPonctualite_DimTrajet" refer="dw_DimTrajet_Constraint1">
+          <xs:selector xpath=".//dw_FaitPonctualite" />
+          <xs:field xpath="sk_trajet" />
+        </xs:keyref>
+        <xs:keyref name="FK_FaitPonctualite_DimLigne" refer="dw_DimLigne_Constraint1">
+          <xs:selector xpath=".//dw_FaitPonctualite" />
+          <xs:field xpath="sk_ligne" />
+        </xs:keyref>
+        <xs:keyref name="FK_FaitPonctualite_DimDate" refer="Constraint1">
+          <xs:selector xpath=".//dw_FaitPonctualite" />
+          <xs:field xpath="sk_date" />
+        </xs:keyref>
+        <xs:keyref name="FK_FaitFrequentation_DimVehicule" refer="dw_DimVehicule_Constraint1">
+          <xs:selector xpath=".//dw_FaitFrequentation" />
+          <xs:field xpath="sk_vehicule" />
+        </xs:keyref>
+        <xs:keyref name="FK_FaitFrequentation_DimTrancheHoraire" refer="dw_DimTrancheHoraire_Constraint1">
+          <xs:selector xpath=".//dw_FaitFrequentation" />
+          <xs:field xpath="sk_tranche" />
+        </xs:keyref>
+        <xs:keyref name="FK_FaitFrequentation_DimTrajet" refer="dw_DimTrajet_Constraint1">
+          <xs:selector xpath=".//dw_FaitFrequentation" />
+          <xs:field xpath="sk_trajet" />
+        </xs:keyref>
+        <xs:keyref name="FK_FaitFrequentation_DimLigne" refer="dw_DimLigne_Constraint1">
+          <xs:selector xpath=".//dw_FaitFrequentation" />
+          <xs:field xpath="sk_ligne" />
+        </xs:keyref>
+        <xs:keyref name="FK_FaitFrequentation_DimDate" refer="Constraint1">
+          <xs:selector xpath=".//dw_FaitFrequentation" />
+          <xs:field xpath="sk_date" />
+        </xs:keyref>
+      </xs:element>
+    </xs:schema>
+    <BI04_Urbain_DWH xmlns="" />
+  </Schema>
+</DataSourceView>

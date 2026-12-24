@@ -1,0 +1,21 @@
+/* Only what public/assets/style.css does not cover: fonts per language, first paint, anchors.
+   Barlow has no Arabic and no Kabyle letters (ɣ, ɛ, ḍ, ṭ), hence one complete font for each. */
+
+html[lang="ar"] body { font-family: var(--font-ar), Barlow, "Segoe UI", sans-serif; }
+html[lang="kab"] body { font-family: var(--font-kab), Barlow, "Segoe UI", sans-serif; font-stretch: 88%; }
+
+/* The skip link waits off screen at left: -999px, which is scrollable space once the page runs right to left. */
+[dir="rtl"] .evitement { left: auto; right: -999px; }
+[dir="rtl"] .evitement:focus { right: 10px; }
+
+/* Saved language other than French: hold the first paint until React has rendered it. Shown anyway after 3 s. */
+html[data-boot] body { visibility: hidden; animation: montre 0s 3s forwards; }
+@keyframes montre { to { visibility: visible; } }
+
+html:has(.site) { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.site) { scroll-behavior: auto; }
+}

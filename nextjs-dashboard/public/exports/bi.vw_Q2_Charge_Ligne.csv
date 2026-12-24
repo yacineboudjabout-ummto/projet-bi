@@ -1,0 +1,13 @@
+﻿rang_charge;code_ligne;nom_ligne;categorie_ligne;nb_courses_realisees;nb_courses_annulees;nb_passagers;capacite_offerte;passagers_moyens_par_course;taux_charge_pondere_pct;taux_charge_jours_ouvrables_pct;pct_courses_charge_85;pct_courses_charge_100
+1;LIG-011;Ligne 11 : Terminus Est - Gare - Terminus Ouest;Structurante;903;2;108868;133850;120,56;81,34;93,23;53,82;20,38
+2;LIG-002;Ligne 02 : Terminus Sud - Université - Terminus Est;Structurante;903;2;107366;133850;118,90;80,21;91,84;50,94;23,15
+3;LIG-001;Ligne 01 : Terminus Nord - Centre - Terminus Sud;Structurante;903;2;103559;133850;114,68;77,37;88,68;43,74;11,63
+4;LIG-006;Ligne 06 : Terminus Sud - Université - Terminus Est;Principale;903;2;68182;90300;75,51;75,51;86,62;43,52;13,62
+5;LIG-004;Ligne 04 : Terminus Ouest - Hôpital - Terminus Nord;Principale;903;2;67579;90300;74,84;74,84;85,78;37,65;5,32
+6;LIG-012;Ligne 12 : Terminus Ouest - Hôpital - Terminus Nord;Principale;902;3;65952;90200;73,12;73,12;83,88;31,60;3,88
+7;LIG-010;Ligne 10 : Terminus Sud - Université - Terminus Est;Structurante;903;2;96397;133900;106,75;71,99;82,43;32,34;7,20
+8;LIG-007;Ligne 07 : Terminus Est - Gare - Terminus Ouest;Desserte;902;3;39708;55360;44,02;71,73;82,53;32,37;4,88
+9;LIG-003;Ligne 03 : Terminus Est - Gare - Terminus Ouest;Principale;903;2;59667;90300;66,08;66,08;75,91;12,85;0,00
+10;LIG-008;Ligne 08 : Terminus Ouest - Hôpital - Terminus Nord;Principale;903;2;56574;90300;62,65;62,65;71,80;4,76;0,00
+11;LIG-009;Ligne 09 : Terminus Nord - Centre - Terminus Sud;Principale;903;2;54555;90300;60,42;60,42;69,48;2,10;0,00
+12;LIG-005;Ligne 05 : Terminus Nord - Centre - Terminus Sud;Principale;902;3;53700;90200;59,53;59,53;68,32;1,33;0,00

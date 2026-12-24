@@ -1,0 +1,157 @@
+<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Tranche horaire</ID>
+  <Name>Tranche horaire</Name>
+  <Description>Tranches horaires : dimension conforme</Description>
+  <Source xsi:type="DataSourceViewBinding">
+    <DataSourceViewID>BI04_Urbain_DWH</DataSourceViewID>
+  </Source>
+  <ErrorConfiguration>
+    <KeyNotFound>ReportAndStop</KeyNotFound>
+    <KeyDuplicate>ReportAndStop</KeyDuplicate>
+    <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+  </ErrorConfiguration>
+  <Attributes>
+    <Attribute>
+      <ID>Tranche</ID>
+      <Name>Tranche</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dw_DimTrancheHoraire</TableID>
+            <ColumnID>sk_tranche</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>40</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dw_DimTrancheHoraire</TableID>
+          <ColumnID>libelle_tranche</ColumnID>
+        </Source>
+      </NameColumn>
+      <Usage>Key</Usage>
+      <AttributeRelationships>
+        <AttributeRelationship>
+          <AttributeID>Periode_de_la_demi-journee</AttributeID>
+          <Name>Periode de la demi-journee</Name>
+        </AttributeRelationship>
+        <AttributeRelationship>
+          <AttributeID>Type_de_periode</AttributeID>
+          <Name>Type de periode</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    <Attribute>
+      <ID>Periode_de_la_demi-journee</ID>
+      <Name>Periode de la demi-journee</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>12</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dw_DimTrancheHoraire</TableID>
+            <ColumnID>demi_journee</ColumnID>
+          </Source>
+        </KeyColumn>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>10</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dw_DimTrancheHoraire</TableID>
+            <ColumnID>periode</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>10</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dw_DimTrancheHoraire</TableID>
+          <ColumnID>periode</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeRelationships>
+        <AttributeRelationship>
+          <AttributeID>Demi-journee</AttributeID>
+          <Name>Demi-journee</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Key</OrderBy>
+      <AttributeHierarchyVisible>false</AttributeHierarchyVisible>
+    </Attribute>
+    <Attribute>
+      <ID>Demi-journee</ID>
+      <Name>Demi-journee</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>12</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dw_DimTrancheHoraire</TableID>
+            <ColumnID>demi_journee</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>12</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dw_DimTrancheHoraire</TableID>
+          <ColumnID>demi_journee</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    <Attribute>
+      <ID>Type_de_periode</ID>
+      <Name>Type de periode</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>10</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dw_DimTrancheHoraire</TableID>
+            <ColumnID>periode</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>10</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dw_DimTrancheHoraire</TableID>
+          <ColumnID>periode</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+  </Attributes>
+  <AttributeAllMemberName>Tous</AttributeAllMemberName>
+  <Hierarchies>
+    <Hierarchy>
+      <ID>Période</ID>
+      <Name>Période</Name>
+      <AllMemberName>Tous</AllMemberName>
+      <Levels>
+        <Level>
+          <ID>Demi-journée</ID>
+          <Name>Demi-journée</Name>
+          <SourceAttributeID>Demi-journee</SourceAttributeID>
+        </Level>
+        <Level>
+          <ID>Période</ID>
+          <Name>Période</Name>
+          <SourceAttributeID>Periode_de_la_demi-journee</SourceAttributeID>
+        </Level>
+        <Level>
+          <ID>Tranche</ID>
+          <Name>Tranche</Name>
+          <SourceAttributeID>Tranche</SourceAttributeID>
+        </Level>
+      </Levels>
+    </Hierarchy>
+  </Hierarchies>
+</Dimension>

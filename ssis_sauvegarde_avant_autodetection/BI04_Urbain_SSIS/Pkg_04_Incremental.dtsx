@@ -1,0 +1,1252 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/22/2026 4:20:35 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="BI04"
+  DTS:CreatorName="Groupe 4"
+  DTS:Description="Chargement incrémental : second fichier de relevés vers ODS, détection du delta par empreinte, contrôle qualité, MERGE dans dw.FaitPonctualite"
+  DTS:DTSID="{944F91B9-EA4A-4BDA-AAC8-F705954307D3}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="Pkg_04_Incremental"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{B10DA47E-C7F9-4D65-B612-D63118D676F0}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_CSV_Ponctualite]"
+      DTS:CreationName="FLATFILE"
+      DTS:DelayValidation="True"
+      DTS:Description="Fichier externe du prestataire : UTF-8 avec BOM, séparateur ;, fins de ligne CRLF, 1 en-tête + relevés nouveaux ou modifiés"
+      DTS:DTSID="{3E4B3C06-1D45-4A3A-83FA-4AFBD7DD51DC}"
+      DTS:ObjectName="CM_CSV_Ponctualite">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::CheminCSVResolu]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1036"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier=""
+          DTS:CodePage="65001"
+          DTS:ConnectionString="data\incremental\releves_ponctualite_externes_lot2.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="130"
+              DTS:ObjectName="Ref_Releve"
+              DTS:DTSID="{1ADB641B-1EA3-4831-A794-B53F05114DCE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="130"
+              DTS:ObjectName="Ref_Trajet"
+              DTS:DTSID="{8388FE4B-C805-4D41-A791-EEE349885CF4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="130"
+              DTS:ObjectName="Code_Ligne"
+              DTS:DTSID="{A6501A54-AF0B-4BEC-9432-E5D888EB6DF4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="130"
+              DTS:ObjectName="Date_Releve"
+              DTS:DTSID="{FA1DA03C-23FB-465B-9CC2-871331469780}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="130"
+              DTS:ObjectName="Arret"
+              DTS:DTSID="{D275C978-30BC-411F-8286-677D566A54A5}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="130"
+              DTS:ObjectName="Heure_Prevue"
+              DTS:DTSID="{69E27C2A-B13E-48E5-9987-3CCB6D29F26B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="130"
+              DTS:ObjectName="Heure_Reelle"
+              DTS:DTSID="{ACA3BEAA-2366-4089-BE85-8C080A99C197}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="130"
+              DTS:ObjectName="Retard_Minutes"
+              DTS:DTSID="{0F00C292-A229-4715-B757-8442E89E6896}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:PackageParameters>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:Description="Second fichier de relevés : chemin absolu ; vide = data\incremental\releves_ponctualite_externes_lot2.csv du dossier du projet"
+      DTS:DTSID="{DF9B7A6E-1B22-49CE-A5B1-0EB383A62A81}"
+      DTS:ObjectName="CheminIncrement">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue"
+        xml:space="preserve"></DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:Description="Chemin absolu du CSV, calculé par « SQL - Résoudre chemin CSV »"
+      DTS:DTSID="{5501A9E1-9C76-431A-AB0E-72B12E0F3971}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="CheminCSVResolu">
+      <DTS:VariableValue
+        DTS:DataType="8">data\incremental\releves_ponctualite_externes_lot2.csv</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:Description="Numéro du lot ETL (etl.ExecutionLog)"
+      DTS:DTSID="{39111D7A-E1C0-473E-BB59-D1CAF8A8CCBD}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="IdLot">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Extraire CSV incrément"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:Description="Extraction verbatim du second fichier dans ods.PonctualiteExterne (aucune transformation des valeurs)"
+      DTS:DTSID="{B70513F1-7EC9-41B6-97CF-F18C4B1369EA}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Extraire CSV incrément"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Extraire CSV incrément\DER - Estampiller relevés"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="DER - Estampiller relevés"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Extraire CSV incrément\DER - Estampiller relevés.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Extraire CSV incrément\DER - Estampiller relevés.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\DFT - Extraire CSV incrément\DER - Estampiller relevés.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Extraire CSV incrément\DER - Estampiller relevés.Outputs[Sortie de colonne dérivée].Columns[e_id_lot]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Extraire CSV incrément\DER - Estampiller relevés.Outputs[Sortie de colonne dérivée].Columns[e_id_lot]"
+                      name="e_id_lot"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          name="Expression">@[User::IdLot]</property>
+                        <property
+                          dataType="System.String"
+                          expressionType="Notify"
+                          name="FriendlyExpression">@[User::IdLot]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Extraire CSV incrément\DER - Estampiller relevés.Outputs[Sortie de colonne dérivée].Columns[e_source]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="60"
+                      lineageId="Package\DFT - Extraire CSV incrément\DER - Estampiller relevés.Outputs[Sortie de colonne dérivée].Columns[e_source]"
+                      name="e_source"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          name="Expression">"Prestataire externe"</property>
+                        <property
+                          dataType="System.String"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"Prestataire externe"</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Extraire CSV incrément\DER - Estampiller relevés.Outputs[Sortie de colonne dérivée].Columns[e_fichier]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="260"
+                      lineageId="Package\DFT - Extraire CSV incrément\DER - Estampiller relevés.Outputs[Sortie de colonne dérivée].Columns[e_fichier]"
+                      name="e_fichier"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          name="Expression">"releves_ponctualite_externes_lot2.csv"</property>
+                        <property
+                          dataType="System.String"
+                          expressionType="Notify"
+                          name="FriendlyExpression">"releves_ponctualite_externes_lot2.csv"</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Extraire CSV incrément\DER - Estampiller relevés.Outputs[Sortie de colonne dérivée].Columns[e_date]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Extraire CSV incrément\DER - Estampiller relevés.Outputs[Sortie de colonne dérivée].Columns[e_date]"
+                      name="e_date"
+                      scale="3"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          name="Expression">(DT_DBTIMESTAMP2,3)@[System::ContainerStartTime]</property>
+                        <property
+                          dataType="System.String"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DBTIMESTAMP2,3)@[System::ContainerStartTime]</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Extraire CSV incrément\DER - Estampiller relevés.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\DFT - Extraire CSV incrément\DER - Estampiller relevés.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Extraire CSV incrément\DER - Estampiller relevés.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraire CSV incrément\DER - Estampiller relevés.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Extraire CSV incrément\DER - Estampiller relevés.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraire CSV incrément\DER - Estampiller relevés.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="DST - ods PonctualiteExterne"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[ods].[PonctualiteExterne]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Connections[OleDbConnection]"
+                  connectionManagerID="{896E873C-987C-4DCA-8381-50CD34AAF634}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_ODS]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].Columns[e_id_lot]"
+                      cachedDataType="i4"
+                      cachedName="e_id_lot"
+                      externalMetadataColumnId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[id_lot]"
+                      lineageId="Package\DFT - Extraire CSV incrément\DER - Estampiller relevés.Outputs[Sortie de colonne dérivée].Columns[e_id_lot]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].Columns[Ref_Releve]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Ref_Releve"
+                      externalMetadataColumnId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[Ref_Releve]"
+                      lineageId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].Columns[Ref_Releve]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].Columns[Ref_Trajet]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Ref_Trajet"
+                      externalMetadataColumnId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[Ref_Trajet]"
+                      lineageId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].Columns[Ref_Trajet]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].Columns[Code_Ligne]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Code_Ligne"
+                      externalMetadataColumnId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[Code_Ligne]"
+                      lineageId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].Columns[Code_Ligne]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].Columns[Date_Releve]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Date_Releve"
+                      externalMetadataColumnId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Releve]"
+                      lineageId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].Columns[Date_Releve]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].Columns[Arret]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Arret"
+                      externalMetadataColumnId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[Arret]"
+                      lineageId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].Columns[Arret]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].Columns[Heure_Prevue]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Heure_Prevue"
+                      externalMetadataColumnId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[Heure_Prevue]"
+                      lineageId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].Columns[Heure_Prevue]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].Columns[Heure_Reelle]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Heure_Reelle"
+                      externalMetadataColumnId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[Heure_Reelle]"
+                      lineageId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].Columns[Heure_Reelle]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].Columns[Retard_Minutes]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Retard_Minutes"
+                      externalMetadataColumnId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[Retard_Minutes]"
+                      lineageId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].Columns[Retard_Minutes]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].Columns[e_source]"
+                      cachedDataType="wstr"
+                      cachedLength="60"
+                      cachedName="e_source"
+                      externalMetadataColumnId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[source_systeme]"
+                      lineageId="Package\DFT - Extraire CSV incrément\DER - Estampiller relevés.Outputs[Sortie de colonne dérivée].Columns[e_source]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].Columns[e_fichier]"
+                      cachedDataType="wstr"
+                      cachedLength="260"
+                      cachedName="e_fichier"
+                      externalMetadataColumnId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[nom_fichier_source]"
+                      lineageId="Package\DFT - Extraire CSV incrément\DER - Estampiller relevés.Outputs[Sortie de colonne dérivée].Columns[e_fichier]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].Columns[e_date]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="e_date"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[date_extraction]"
+                      lineageId="Package\DFT - Extraire CSV incrément\DER - Estampiller relevés.Outputs[Sortie de colonne dérivée].Columns[e_date]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[id_extraction]"
+                      dataType="i8"
+                      name="id_extraction" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[id_lot]"
+                      dataType="i4"
+                      name="id_lot" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[num_ligne_csv]"
+                      dataType="i2"
+                      name="num_ligne_csv" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[Ref_Releve]"
+                      dataType="wstr"
+                      length="100"
+                      name="Ref_Releve" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[Ref_Trajet]"
+                      dataType="wstr"
+                      length="100"
+                      name="Ref_Trajet" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[Code_Ligne]"
+                      dataType="wstr"
+                      length="100"
+                      name="Code_Ligne" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_Releve]"
+                      dataType="wstr"
+                      length="100"
+                      name="Date_Releve" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[Arret]"
+                      dataType="wstr"
+                      length="100"
+                      name="Arret" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[Heure_Prevue]"
+                      dataType="wstr"
+                      length="100"
+                      name="Heure_Prevue" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[Heure_Reelle]"
+                      dataType="wstr"
+                      length="100"
+                      name="Heure_Reelle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[Retard_Minutes]"
+                      dataType="wstr"
+                      length="100"
+                      name="Retard_Minutes" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[source_systeme]"
+                      dataType="wstr"
+                      length="60"
+                      name="source_systeme" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[nom_fichier_source]"
+                      dataType="wstr"
+                      length="260"
+                      name="nom_fichier_source" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB].ExternalColumns[date_extraction]"
+                      dataType="dbTimeStamp2"
+                      name="date_extraction"
+                      scale="3" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Source du fichier plat;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source du fichier plat"
+              localeId="1036"
+              name="SRC - Fichier releves_ponctualite_externes_lot2"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Spécifie si les colonnes dont la longueur est zéro sont traitées comme des valeurs NULL."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom d'une colonne de sortie contenant le nom du fichier. Si aucun nom n'est spécifié, aucune colonne de sortie contenant le nom du fichier ne sera générée."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_CSV_Ponctualite]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_CSV_Ponctualite]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat]"
+                  name="Sortie de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].Columns[Ref_Releve]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].ExternalColumns[Ref_Releve]"
+                      length="100"
+                      lineageId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].Columns[Ref_Releve]"
+                      name="Ref_Releve"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].Columns[Ref_Trajet]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].ExternalColumns[Ref_Trajet]"
+                      length="100"
+                      lineageId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].Columns[Ref_Trajet]"
+                      name="Ref_Trajet"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].Columns[Code_Ligne]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].ExternalColumns[Code_Ligne]"
+                      length="100"
+                      lineageId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].Columns[Code_Ligne]"
+                      name="Code_Ligne"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].Columns[Date_Releve]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].ExternalColumns[Date_Releve]"
+                      length="100"
+                      lineageId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].Columns[Date_Releve]"
+                      name="Date_Releve"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].Columns[Arret]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].ExternalColumns[Arret]"
+                      length="100"
+                      lineageId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].Columns[Arret]"
+                      name="Arret"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].Columns[Heure_Prevue]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].ExternalColumns[Heure_Prevue]"
+                      length="100"
+                      lineageId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].Columns[Heure_Prevue]"
+                      name="Heure_Prevue"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].Columns[Heure_Reelle]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].ExternalColumns[Heure_Reelle]"
+                      length="100"
+                      lineageId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].Columns[Heure_Reelle]"
+                      name="Heure_Reelle"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].Columns[Retard_Minutes]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].ExternalColumns[Retard_Minutes]"
+                      length="100"
+                      lineageId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].Columns[Retard_Minutes]"
+                      name="Retard_Minutes"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].ExternalColumns[Ref_Releve]"
+                      dataType="wstr"
+                      length="100"
+                      name="Ref_Releve" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].ExternalColumns[Ref_Trajet]"
+                      dataType="wstr"
+                      length="100"
+                      name="Ref_Trajet" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].ExternalColumns[Code_Ligne]"
+                      dataType="wstr"
+                      length="100"
+                      name="Code_Ligne" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].ExternalColumns[Date_Releve]"
+                      dataType="wstr"
+                      length="100"
+                      name="Date_Releve" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].ExternalColumns[Arret]"
+                      dataType="wstr"
+                      length="100"
+                      name="Arret" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].ExternalColumns[Heure_Prevue]"
+                      dataType="wstr"
+                      length="100"
+                      name="Heure_Prevue" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].ExternalColumns[Heure_Reelle]"
+                      dataType="wstr"
+                      length="100"
+                      name="Heure_Reelle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat].ExternalColumns[Retard_Minutes]"
+                      dataType="wstr"
+                      length="100"
+                      name="Retard_Minutes" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie d'erreur de source de fichier plat]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Colonne de sortie d'erreur de source de fichier plat"
+                      lineageId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      name="Colonne de sortie d'erreur de source de fichier plat" />
+                    <outputColumn
+                      refId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Extraire CSV incrément.Paths[Sortie DER - Estampiller relevés 2]"
+              endId="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne.Inputs[Entrée de destination OLE DB]"
+              name="Sortie DER - Estampiller relevés 2"
+              startId="Package\DFT - Extraire CSV incrément\DER - Estampiller relevés.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\DFT - Extraire CSV incrément.Paths[Sortie SRC - Fichier releves_ponctualite_externes_lot2 1]"
+              endId="Package\DFT - Extraire CSV incrément\DER - Estampiller relevés.Inputs[Entrée de colonne dérivée]"
+              name="Sortie SRC - Fichier releves_ponctualite_externes_lot2 1"
+              startId="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2.Outputs[Sortie de source de fichier plat]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Charger Fait Ponctualité"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="MERGE du delta dans dw.FaitPonctualite et résultat par relevé"
+      DTS:DTSID="{1F674413-2D1F-45D3-A112-B9813DEA204C}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Charger Fait Ponctualité"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{2BD2A24B-6A7C-48BE-A306-1700447FDC0A}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_Inc_Charger_Fait ?;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::IdLot"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Clôturer lot"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Statut SUCCES, volumes et sommes de contrôle (etl.EtatLot)"
+      DTS:DTSID="{953D09B3-A11F-4C3B-B326-782BC2AEBC32}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Clôturer lot"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{2BD2A24B-6A7C-48BE-A306-1700447FDC0A}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_Cloturer_Lot 0, ?;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::IdLot"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Contrôler qualité delta"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Charge le seul delta en staging, applique les règles DQ et met en quarantaine les conflits de clé"
+      DTS:DTSID="{AF2B0C6F-4B9F-4250-AA12-8E737F0F429E}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Contrôler qualité delta"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{2BD2A24B-6A7C-48BE-A306-1700447FDC0A}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_Inc_Controler_Qualite ?;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::IdLot"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Détecter delta"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Compare l'empreinte SHA-256 de chaque relevé à la dernière version reçue : NOUVEAU, MODIFIE ou INCHANGE"
+      DTS:DTSID="{C7F3D6EF-BCA6-4EDD-A4D7-0271E5064DDE}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Détecter delta"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{2BD2A24B-6A7C-48BE-A306-1700447FDC0A}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_Inc_Detecter_Delta ?;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::IdLot"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Ouvrir lot"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Ouvre un lot dans etl.ExecutionLog"
+      DTS:DTSID="{CC5B17B7-1267-483F-B391-32870EC29942}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Ouvrir lot"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{2BD2A24B-6A7C-48BE-A306-1700447FDC0A}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_Initialiser_Lot 0, N'Pkg_04_Incremental : chargement INCREMENTAL des relevés de ponctualité';"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::IdLot" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Résoudre chemin CSV"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Paramètre CheminIncrement, ou dossier du projet enregistré par run_all_sql.bat"
+      DTS:DTSID="{51C17170-4120-487A-A8C8-B3D0CED7EFAE}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Résoudre chemin CSV"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{2BD2A24B-6A7C-48BE-A306-1700447FDC0A}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_Inc_Chemin_CSV ?;"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::CheminCSVResolu" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Package::CheminIncrement"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{4329A3F2-D99F-4652-9444-02EC940D2578}"
+      DTS:From="Package\SQL - Résoudre chemin CSV"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\SQL - Ouvrir lot" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{A0D25C58-F8C8-4449-8A1B-830C02AAA129}"
+      DTS:From="Package\SQL - Ouvrir lot"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
+      DTS:To="Package\DFT - Extraire CSV incrément" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{AE359331-694C-4CBA-8822-CFCFD029C3AE}"
+      DTS:From="Package\DFT - Extraire CSV incrément"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 3"
+      DTS:To="Package\SQL - Détecter delta" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{723BB192-D887-4A3E-93BC-3B6F0C2F1D20}"
+      DTS:From="Package\SQL - Détecter delta"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 4"
+      DTS:To="Package\SQL - Contrôler qualité delta" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{8B6EAE81-93C6-4280-B1D0-D39F15EFFCC8}"
+      DTS:From="Package\SQL - Contrôler qualité delta"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 5"
+      DTS:To="Package\SQL - Charger Fait Ponctualité" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 6]"
+      DTS:CreationName=""
+      DTS:DTSID="{10A3378B-5C3C-41C1-8884-27E7069C93E6}"
+      DTS:From="Package\SQL - Charger Fait Ponctualité"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 6"
+      DTS:To="Package\SQL - Clôturer lot" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{5D9F5D6B-CA4B-48FB-8431-6B0552BB29C3}"
+      DTS:EventID="638339568"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="Propriété de propagation de l'événement"
+          DTS:DTSID="{8CD92B88-923B-464C-9759-5D4122DB0B20}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL - Journaliser erreur"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Écrit l'erreur dans etl.ErreurLog et passe le lot au statut ECHEC"
+          DTS:DTSID="{026D2AD4-EBE2-4030-9460-5784A961338C}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL - Journaliser erreur"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{2BD2A24B-6A7C-48BE-A306-1700447FDC0A}"
+              SQLTask:SqlStatementSource="EXEC etl.usp_Journaliser_Erreur ?, ?, ?, ?;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::IdLot"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="System::SourceName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="System::ErrorCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package (coordonnées, largeur, hauteur).-->
+<Objects Version="8">
+  <Package design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout Capacity="14" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout Size="235,42.67" Id="Package\SQL - Résoudre chemin CSV" TopLeft="40,20" />
+        <NodeLayout Size="207,42.67" Id="Package\SQL - Ouvrir lot" TopLeft="40,100" />
+        <NodeLayout Size="263,42.67" Id="Package\DFT - Extraire CSV incrément" TopLeft="40,180" />
+        <NodeLayout Size="242,42.67" Id="Package\SQL - Détecter delta" TopLeft="40,260" />
+        <NodeLayout Size="270,42.67" Id="Package\SQL - Contrôler qualité delta" TopLeft="40,340" />
+        <NodeLayout Size="270,42.67" Id="Package\SQL - Charger Fait Ponctualité" TopLeft="40,420" />
+        <NodeLayout Size="186,42.67" Id="Package\SQL - Clôturer lot" TopLeft="40,500" />
+        <EdgeLayout Id="Package.PrecedenceConstraints[Contrainte 1]" TopLeft="157.5,62.67">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="-14,37.33" Start="0,0" End="-14,29.83">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,18.66" />
+                  <mssgle:LineSegment End="-14,18.66" />
+                  <mssgle:LineSegment End="-14,29.83" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Contrainte 2]" TopLeft="143.5,142.67">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="28,37.33" Start="0,0" End="28,29.83">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,18.66" />
+                  <mssgle:LineSegment End="28,18.66" />
+                  <mssgle:LineSegment End="28,29.83" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Contrainte 3]" TopLeft="171.5,222.67">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="-10.5,37.33" Start="0,0" End="-10.5,29.83">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,18.66" />
+                  <mssgle:LineSegment End="-10.5,18.66" />
+                  <mssgle:LineSegment End="-10.5,29.83" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Contrainte 4]" TopLeft="161,302.67">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="14,37.33" Start="0,0" End="14,29.83">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,18.66" />
+                  <mssgle:LineSegment End="14,18.66" />
+                  <mssgle:LineSegment End="14,29.83" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Contrainte 5]" TopLeft="175,382.67">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="0,37.33" Start="0,0" End="0,29.83">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,29.83" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout Id="Package.PrecedenceConstraints[Contrainte 6]" TopLeft="175,462.67">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="-42,37.33" Start="0,0" End="-42,29.83">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,18.66" />
+                  <mssgle:LineSegment End="-42,18.66" />
+                  <mssgle:LineSegment End="-42,29.83" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost design-time-name="Package\DFT - Extraire CSV incrément">
+    <LayoutInfo>
+      <GraphLayout Capacity="6" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout Size="354,42.67" Id="Package\DFT - Extraire CSV incrément\SRC - Fichier releves_ponctualite_externes_lot2" TopLeft="40,30" />
+        <NodeLayout Size="235,42.67" Id="Package\DFT - Extraire CSV incrément\DER - Estampiller relevés" TopLeft="40,130" />
+        <NodeLayout Size="256,42.67" Id="Package\DFT - Extraire CSV incrément\DST - ods PonctualiteExterne" TopLeft="40,230" />
+        <EdgeLayout Id="Package\DFT - Extraire CSV incrément.Paths[Sortie SRC - Fichier releves_ponctualite_externes_lot2 1]" TopLeft="217,72.67">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="-59.5,57.33" Start="0,0" End="-59.5,49.83">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,28.66" />
+                  <mssgle:LineSegment End="-59.5,28.66" />
+                  <mssgle:LineSegment End="-59.5,49.83" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout Id="Package\DFT - Extraire CSV incrément.Paths[Sortie DER - Estampiller relevés 2]" TopLeft="157.5,172.67">
+          <EdgeLayout.Curve>
+            <mssgle:Curve StartConnector="{assembly:Null}" EndConnector="10.5,57.33" Start="0,0" End="10.5,49.83">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection Capacity="5">
+                  <mssgle:LineSegment End="0,28.66" />
+                  <mssgle:LineSegment End="10.5,28.66" />
+                  <mssgle:LineSegment End="10.5,49.83" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <DtsEventHandler design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout Size="228,42.67" Id="Package.EventHandlers[OnError]\SQL - Journaliser erreur" TopLeft="40,40" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

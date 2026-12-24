@@ -1,0 +1,5 @@
+﻿ordre_affichage;code_tranche;libelle_tranche;periode;nb_releves;retard_moyen_min;retard_median_min;retard_p90_min;pct_retard_sup_5min;pct_retard_sup_10min;ecart_hr_hp_moyen_min
+2;TH02;Pointe matin (06:00-08:59);Pointe;16;9,56;11,00;17,00;68,75;50,00;10,00
+3;TH03;Matinée (09:00-11:59);Creuse;27;9,78;10,00;17,40;66,67;48,15;10,00
+4;TH04;Mi-journée (12:00-15:59);Creuse;29;9,52;8,00;18,20;68,97;41,38;10,00
+5;TH05;Pointe soir (16:00-18:59);Pointe;20;11,00;11,00;18,10;80,00;55,00;10,00

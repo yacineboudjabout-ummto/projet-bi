@@ -1,0 +1,6 @@
+﻿ordre;decision;nb_releves;part_pct;destination
+1;VALIDE;87;87,00;dw.FaitPonctualite (inchangé)
+2;CORRIGE;5;5,00;dw.FaitPonctualite (flag_donnee_corrigee = 1)
+3;QUARANTAINE;6;6,00;stg.RejetQuarantaine (à valider par le prestataire)
+4;REJETE;2;2,00;stg.RejetQuarantaine (exclu définitivement)
+5;TOTAL;100;100,00;stg.PonctualiteRaw (fichier source)

@@ -1,0 +1,3206 @@
+<!-- Projet BI 04, Groupe 4 : crée et traite le cube BI04_Urbain_Cube.
+     SSMS : se connecter au moteur Analysis Services, ouvrir ce fichier, puis F5.
+     Prérequis : sql/08_ssas_acces_lecture.sql exécuté sur le moteur SQL. -->
+<Batch Transaction="true" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <Alter AllowCreate="true" ObjectExpansion="ExpandFull">
+    <Object>
+      <DatabaseID>BI04_Urbain_Cube</DatabaseID>
+    </Object>
+    <ObjectDefinition>
+      <Database xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500">
+        <ID>BI04_Urbain_Cube</ID>
+        <Name>BI04_Urbain_Cube</Name>
+        <Description>Couche sémantique OLAP du projet BI 04 (Groupe 4, UMMTO), construite sur BI04_Urbain_DWH.</Description>
+        <Language>1036</Language>
+        <Collation>French_CI_AS</Collation>
+        <DataSourceImpersonationInfo>
+          <ImpersonationMode>ImpersonateServiceAccount</ImpersonationMode>
+        </DataSourceImpersonationInfo>
+        <Dimensions>
+          <Dimension>
+            <ID>Date</ID>
+            <Name>Date</Name>
+            <Description>Calendrier du semestre : dimension conforme</Description>
+            <Source xsi:type="DataSourceViewBinding">
+              <DataSourceViewID>BI04_Urbain_DWH</DataSourceViewID>
+            </Source>
+            <Type>Time</Type>
+            <ErrorConfiguration>
+              <KeyNotFound>ReportAndStop</KeyNotFound>
+              <KeyDuplicate>ReportAndStop</KeyDuplicate>
+              <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+            </ErrorConfiguration>
+            <Attributes>
+              <Attribute>
+                <ID>Jour</ID>
+                <Name>Jour</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>Integer</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimDate</TableID>
+                      <ColumnID>sk_date</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>80</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>lib_jour</ColumnID>
+                  </Source>
+                </NameColumn>
+                <Type>Date</Type>
+                <Usage>Key</Usage>
+                <AttributeRelationships>
+                  <AttributeRelationship>
+                    <AttributeID>Mois</AttributeID>
+                    <RelationshipType>Rigid</RelationshipType>
+                    <Name>Mois</Name>
+                  </AttributeRelationship>
+                  <AttributeRelationship>
+                    <AttributeID>Semaine</AttributeID>
+                    <RelationshipType>Rigid</RelationshipType>
+                    <Name>Semaine</Name>
+                  </AttributeRelationship>
+                  <AttributeRelationship>
+                    <AttributeID>Type_de_jour</AttributeID>
+                    <RelationshipType>Rigid</RelationshipType>
+                    <Name>Type de jour</Name>
+                  </AttributeRelationship>
+                  <AttributeRelationship>
+                    <AttributeID>Week-end</AttributeID>
+                    <RelationshipType>Rigid</RelationshipType>
+                    <Name>Week-end</Name>
+                  </AttributeRelationship>
+                  <AttributeRelationship>
+                    <AttributeID>Ferie</AttributeID>
+                    <RelationshipType>Rigid</RelationshipType>
+                    <Name>Ferie</Name>
+                  </AttributeRelationship>
+                  <AttributeRelationship>
+                    <AttributeID>Jour_de_semaine</AttributeID>
+                    <RelationshipType>Rigid</RelationshipType>
+                    <Name>Jour de semaine</Name>
+                  </AttributeRelationship>
+                </AttributeRelationships>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+              <Attribute>
+                <ID>Mois</ID>
+                <Name>Mois</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>SmallInt</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimDate</TableID>
+                      <ColumnID>annee</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                  <KeyColumn>
+                    <DataType>UnsignedTinyInt</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimDate</TableID>
+                      <ColumnID>num_mois</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>80</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>lib_mois</ColumnID>
+                  </Source>
+                </NameColumn>
+                <Type>Months</Type>
+                <AttributeRelationships>
+                  <AttributeRelationship>
+                    <AttributeID>Trimestre</AttributeID>
+                    <RelationshipType>Rigid</RelationshipType>
+                    <Name>Trimestre</Name>
+                  </AttributeRelationship>
+                </AttributeRelationships>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+              <Attribute>
+                <ID>Trimestre</ID>
+                <Name>Trimestre</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>SmallInt</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimDate</TableID>
+                      <ColumnID>annee</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                  <KeyColumn>
+                    <DataType>UnsignedTinyInt</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimDate</TableID>
+                      <ColumnID>trimestre</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>80</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>lib_trimestre</ColumnID>
+                  </Source>
+                </NameColumn>
+                <Type>Quarters</Type>
+                <AttributeRelationships>
+                  <AttributeRelationship>
+                    <AttributeID>Semestre</AttributeID>
+                    <RelationshipType>Rigid</RelationshipType>
+                    <Name>Semestre</Name>
+                  </AttributeRelationship>
+                </AttributeRelationships>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+              <Attribute>
+                <ID>Semestre</ID>
+                <Name>Semestre</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>SmallInt</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimDate</TableID>
+                      <ColumnID>annee</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                  <KeyColumn>
+                    <DataType>UnsignedTinyInt</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimDate</TableID>
+                      <ColumnID>semestre</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>80</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>lib_semestre</ColumnID>
+                  </Source>
+                </NameColumn>
+                <Type>HalfYears</Type>
+                <AttributeRelationships>
+                  <AttributeRelationship>
+                    <AttributeID>Annee</AttributeID>
+                    <RelationshipType>Rigid</RelationshipType>
+                    <Name>Annee</Name>
+                  </AttributeRelationship>
+                </AttributeRelationships>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+              <Attribute>
+                <ID>Semaine</ID>
+                <Name>Semaine</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>SmallInt</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimDate</TableID>
+                      <ColumnID>annee</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                  <KeyColumn>
+                    <DataType>UnsignedTinyInt</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimDate</TableID>
+                      <ColumnID>semaine_iso</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>80</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>lib_semaine</ColumnID>
+                  </Source>
+                </NameColumn>
+                <Type>Weeks</Type>
+                <AttributeRelationships>
+                  <AttributeRelationship>
+                    <AttributeID>Annee</AttributeID>
+                    <RelationshipType>Rigid</RelationshipType>
+                    <Name>Annee</Name>
+                  </AttributeRelationship>
+                </AttributeRelationships>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+              <Attribute>
+                <ID>Annee</ID>
+                <Name>Annee</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>SmallInt</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimDate</TableID>
+                      <ColumnID>annee</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>80</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>lib_annee</ColumnID>
+                  </Source>
+                </NameColumn>
+                <Type>Years</Type>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+              <Attribute>
+                <ID>Type_de_jour</ID>
+                <Name>Type de jour</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>WChar</DataType>
+                    <DataSize>12</DataSize>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimDate</TableID>
+                      <ColumnID>type_jour</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>12</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>type_jour</ColumnID>
+                  </Source>
+                </NameColumn>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+              <Attribute>
+                <ID>Week-end</ID>
+                <Name>Week-end</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>Boolean</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimDate</TableID>
+                      <ColumnID>est_weekend</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>80</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>lib_weekend</ColumnID>
+                  </Source>
+                </NameColumn>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+              <Attribute>
+                <ID>Ferie</ID>
+                <Name>Ferie</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>Boolean</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimDate</TableID>
+                      <ColumnID>est_ferie</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>80</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>lib_ferie</ColumnID>
+                  </Source>
+                </NameColumn>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+              <Attribute>
+                <ID>Jour_de_semaine</ID>
+                <Name>Jour de semaine</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>UnsignedTinyInt</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimDate</TableID>
+                      <ColumnID>jour_semaine_iso</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>10</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimDate</TableID>
+                    <ColumnID>nom_jour</ColumnID>
+                  </Source>
+                </NameColumn>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+            </Attributes>
+            <AttributeAllMemberName>Tous</AttributeAllMemberName>
+            <Hierarchies>
+              <Hierarchy>
+                <ID>Calendrier</ID>
+                <Name>Calendrier</Name>
+                <AllMemberName>Tous</AllMemberName>
+                <Levels>
+                  <Level>
+                    <ID>Année</ID>
+                    <Name>Année</Name>
+                    <SourceAttributeID>Annee</SourceAttributeID>
+                  </Level>
+                  <Level>
+                    <ID>Semestre</ID>
+                    <Name>Semestre</Name>
+                    <SourceAttributeID>Semestre</SourceAttributeID>
+                  </Level>
+                  <Level>
+                    <ID>Trimestre</ID>
+                    <Name>Trimestre</Name>
+                    <SourceAttributeID>Trimestre</SourceAttributeID>
+                  </Level>
+                  <Level>
+                    <ID>Mois</ID>
+                    <Name>Mois</Name>
+                    <SourceAttributeID>Mois</SourceAttributeID>
+                  </Level>
+                  <Level>
+                    <ID>Jour</ID>
+                    <Name>Jour</Name>
+                    <SourceAttributeID>Jour</SourceAttributeID>
+                  </Level>
+                </Levels>
+              </Hierarchy>
+              <Hierarchy>
+                <ID>Semaine_ISO</ID>
+                <Name>Semaine ISO</Name>
+                <AllMemberName>Tous</AllMemberName>
+                <Levels>
+                  <Level>
+                    <ID>Année</ID>
+                    <Name>Année</Name>
+                    <SourceAttributeID>Annee</SourceAttributeID>
+                  </Level>
+                  <Level>
+                    <ID>Semaine</ID>
+                    <Name>Semaine</Name>
+                    <SourceAttributeID>Semaine</SourceAttributeID>
+                  </Level>
+                  <Level>
+                    <ID>Jour</ID>
+                    <Name>Jour</Name>
+                    <SourceAttributeID>Jour</SourceAttributeID>
+                  </Level>
+                </Levels>
+              </Hierarchy>
+            </Hierarchies>
+          </Dimension>
+          <Dimension>
+            <ID>Ligne</ID>
+            <Name>Ligne</Name>
+            <Description>Lignes du réseau : dimension conforme</Description>
+            <Source xsi:type="DataSourceViewBinding">
+              <DataSourceViewID>BI04_Urbain_DWH</DataSourceViewID>
+            </Source>
+            <ErrorConfiguration>
+              <KeyNotFound>ReportAndStop</KeyNotFound>
+              <KeyDuplicate>ReportAndStop</KeyDuplicate>
+              <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+            </ErrorConfiguration>
+            <Attributes>
+              <Attribute>
+                <ID>Code_ligne</ID>
+                <Name>Code ligne</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>Integer</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimLigne</TableID>
+                      <ColumnID>sk_ligne</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>7</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimLigne</TableID>
+                    <ColumnID>bk_code_ligne</ColumnID>
+                  </Source>
+                </NameColumn>
+                <Usage>Key</Usage>
+                <AttributeRelationships>
+                  <AttributeRelationship>
+                    <AttributeID>Categorie</AttributeID>
+                    <Name>Categorie</Name>
+                  </AttributeRelationship>
+                  <AttributeRelationship>
+                    <AttributeID>Nom_de_ligne</AttributeID>
+                    <Name>Nom de ligne</Name>
+                  </AttributeRelationship>
+                </AttributeRelationships>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+              <Attribute>
+                <ID>Categorie</ID>
+                <Name>Categorie</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>WChar</DataType>
+                    <DataSize>30</DataSize>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimLigne</TableID>
+                      <ColumnID>categorie_ligne</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimLigne</TableID>
+                    <ColumnID>categorie_ligne</ColumnID>
+                  </Source>
+                </NameColumn>
+                <AttributeRelationships>
+                  <AttributeRelationship>
+                    <AttributeID>Nom_du_reseau</AttributeID>
+                    <Name>Nom du reseau</Name>
+                  </AttributeRelationship>
+                </AttributeRelationships>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+              <Attribute>
+                <ID>Nom_du_reseau</ID>
+                <Name>Nom du reseau</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>WChar</DataType>
+                    <DataSize>30</DataSize>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimLigne</TableID>
+                      <ColumnID>reseau</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimLigne</TableID>
+                    <ColumnID>reseau</ColumnID>
+                  </Source>
+                </NameColumn>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+              <Attribute>
+                <ID>Nom_de_ligne</ID>
+                <Name>Nom de ligne</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>WChar</DataType>
+                    <DataSize>80</DataSize>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimLigne</TableID>
+                      <ColumnID>nom_ligne</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>80</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimLigne</TableID>
+                    <ColumnID>nom_ligne</ColumnID>
+                  </Source>
+                </NameColumn>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+            </Attributes>
+            <AttributeAllMemberName>Tous</AttributeAllMemberName>
+            <Hierarchies>
+              <Hierarchy>
+                <ID>Réseau</ID>
+                <Name>Réseau</Name>
+                <AllMemberName>Tous</AllMemberName>
+                <Levels>
+                  <Level>
+                    <ID>Réseau</ID>
+                    <Name>Réseau</Name>
+                    <SourceAttributeID>Nom_du_reseau</SourceAttributeID>
+                  </Level>
+                  <Level>
+                    <ID>Catégorie</ID>
+                    <Name>Catégorie</Name>
+                    <SourceAttributeID>Categorie</SourceAttributeID>
+                  </Level>
+                  <Level>
+                    <ID>Ligne</ID>
+                    <Name>Ligne</Name>
+                    <SourceAttributeID>Code_ligne</SourceAttributeID>
+                  </Level>
+                </Levels>
+              </Hierarchy>
+            </Hierarchies>
+          </Dimension>
+          <Dimension>
+            <ID>Trajet</ID>
+            <Name>Trajet</Name>
+            <Description>Trajets récurrents : dimension conforme</Description>
+            <Source xsi:type="DataSourceViewBinding">
+              <DataSourceViewID>BI04_Urbain_DWH</DataSourceViewID>
+            </Source>
+            <ErrorConfiguration>
+              <KeyNotFound>ReportAndStop</KeyNotFound>
+              <KeyDuplicate>ReportAndStop</KeyDuplicate>
+              <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+            </ErrorConfiguration>
+            <Attributes>
+              <Attribute>
+                <ID>Code_trajet</ID>
+                <Name>Code trajet</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>Integer</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimTrajet</TableID>
+                      <ColumnID>sk_trajet</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>7</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimTrajet</TableID>
+                    <ColumnID>bk_code_trajet</ColumnID>
+                  </Source>
+                </NameColumn>
+                <Usage>Key</Usage>
+                <AttributeRelationships>
+                  <AttributeRelationship>
+                    <AttributeID>Ligne_du_trajet</AttributeID>
+                    <Name>Ligne du trajet</Name>
+                  </AttributeRelationship>
+                  <AttributeRelationship>
+                    <AttributeID>Rang_de_service</AttributeID>
+                    <Name>Rang de service</Name>
+                  </AttributeRelationship>
+                </AttributeRelationships>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+              <Attribute>
+                <ID>Ligne_du_trajet</ID>
+                <Name>Ligne du trajet</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>WChar</DataType>
+                    <DataSize>7</DataSize>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimTrajet</TableID>
+                      <ColumnID>code_ligne</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>7</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimTrajet</TableID>
+                    <ColumnID>code_ligne</ColumnID>
+                  </Source>
+                </NameColumn>
+                <AttributeRelationships>
+                  <AttributeRelationship>
+                    <AttributeID>Categorie_du_trajet</AttributeID>
+                    <Name>Categorie du trajet</Name>
+                  </AttributeRelationship>
+                </AttributeRelationships>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+              <Attribute>
+                <ID>Categorie_du_trajet</ID>
+                <Name>Categorie du trajet</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>WChar</DataType>
+                    <DataSize>30</DataSize>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimTrajet</TableID>
+                      <ColumnID>categorie_ligne</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimTrajet</TableID>
+                    <ColumnID>categorie_ligne</ColumnID>
+                  </Source>
+                </NameColumn>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+              <Attribute>
+                <ID>Rang_de_service</ID>
+                <Name>Rang de service</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>UnsignedTinyInt</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimTrajet</TableID>
+                      <ColumnID>rang_service</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimTrajet</TableID>
+                    <ColumnID>rang_service</ColumnID>
+                  </Source>
+                </NameColumn>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+            </Attributes>
+            <AttributeAllMemberName>Tous</AttributeAllMemberName>
+            <Hierarchies>
+              <Hierarchy>
+                <ID>Service</ID>
+                <Name>Service</Name>
+                <AllMemberName>Tous</AllMemberName>
+                <Levels>
+                  <Level>
+                    <ID>Catégorie</ID>
+                    <Name>Catégorie</Name>
+                    <SourceAttributeID>Categorie_du_trajet</SourceAttributeID>
+                  </Level>
+                  <Level>
+                    <ID>Ligne</ID>
+                    <Name>Ligne</Name>
+                    <SourceAttributeID>Ligne_du_trajet</SourceAttributeID>
+                  </Level>
+                  <Level>
+                    <ID>Trajet</ID>
+                    <Name>Trajet</Name>
+                    <SourceAttributeID>Code_trajet</SourceAttributeID>
+                  </Level>
+                </Levels>
+              </Hierarchy>
+            </Hierarchies>
+          </Dimension>
+          <Dimension>
+            <ID>Tranche horaire</ID>
+            <Name>Tranche horaire</Name>
+            <Description>Tranches horaires : dimension conforme</Description>
+            <Source xsi:type="DataSourceViewBinding">
+              <DataSourceViewID>BI04_Urbain_DWH</DataSourceViewID>
+            </Source>
+            <ErrorConfiguration>
+              <KeyNotFound>ReportAndStop</KeyNotFound>
+              <KeyDuplicate>ReportAndStop</KeyDuplicate>
+              <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+            </ErrorConfiguration>
+            <Attributes>
+              <Attribute>
+                <ID>Tranche</ID>
+                <Name>Tranche</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>Integer</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimTrancheHoraire</TableID>
+                      <ColumnID>sk_tranche</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>40</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimTrancheHoraire</TableID>
+                    <ColumnID>libelle_tranche</ColumnID>
+                  </Source>
+                </NameColumn>
+                <Usage>Key</Usage>
+                <AttributeRelationships>
+                  <AttributeRelationship>
+                    <AttributeID>Periode_de_la_demi-journee</AttributeID>
+                    <Name>Periode de la demi-journee</Name>
+                  </AttributeRelationship>
+                  <AttributeRelationship>
+                    <AttributeID>Type_de_periode</AttributeID>
+                    <Name>Type de periode</Name>
+                  </AttributeRelationship>
+                </AttributeRelationships>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+              <Attribute>
+                <ID>Periode_de_la_demi-journee</ID>
+                <Name>Periode de la demi-journee</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>WChar</DataType>
+                    <DataSize>12</DataSize>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimTrancheHoraire</TableID>
+                      <ColumnID>demi_journee</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                  <KeyColumn>
+                    <DataType>WChar</DataType>
+                    <DataSize>10</DataSize>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimTrancheHoraire</TableID>
+                      <ColumnID>periode</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>10</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimTrancheHoraire</TableID>
+                    <ColumnID>periode</ColumnID>
+                  </Source>
+                </NameColumn>
+                <AttributeRelationships>
+                  <AttributeRelationship>
+                    <AttributeID>Demi-journee</AttributeID>
+                    <Name>Demi-journee</Name>
+                  </AttributeRelationship>
+                </AttributeRelationships>
+                <OrderBy>Key</OrderBy>
+                <AttributeHierarchyVisible>false</AttributeHierarchyVisible>
+              </Attribute>
+              <Attribute>
+                <ID>Demi-journee</ID>
+                <Name>Demi-journee</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>WChar</DataType>
+                    <DataSize>12</DataSize>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimTrancheHoraire</TableID>
+                      <ColumnID>demi_journee</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>12</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimTrancheHoraire</TableID>
+                    <ColumnID>demi_journee</ColumnID>
+                  </Source>
+                </NameColumn>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+              <Attribute>
+                <ID>Type_de_periode</ID>
+                <Name>Type de periode</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>WChar</DataType>
+                    <DataSize>10</DataSize>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimTrancheHoraire</TableID>
+                      <ColumnID>periode</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>10</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimTrancheHoraire</TableID>
+                    <ColumnID>periode</ColumnID>
+                  </Source>
+                </NameColumn>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+            </Attributes>
+            <AttributeAllMemberName>Tous</AttributeAllMemberName>
+            <Hierarchies>
+              <Hierarchy>
+                <ID>Période</ID>
+                <Name>Période</Name>
+                <AllMemberName>Tous</AllMemberName>
+                <Levels>
+                  <Level>
+                    <ID>Demi-journée</ID>
+                    <Name>Demi-journée</Name>
+                    <SourceAttributeID>Demi-journee</SourceAttributeID>
+                  </Level>
+                  <Level>
+                    <ID>Période</ID>
+                    <Name>Période</Name>
+                    <SourceAttributeID>Periode_de_la_demi-journee</SourceAttributeID>
+                  </Level>
+                  <Level>
+                    <ID>Tranche</ID>
+                    <Name>Tranche</Name>
+                    <SourceAttributeID>Tranche</SourceAttributeID>
+                  </Level>
+                </Levels>
+              </Hierarchy>
+            </Hierarchies>
+          </Dimension>
+          <Dimension>
+            <ID>Vehicule</ID>
+            <Name>Vehicule</Name>
+            <Description>Parc de véhicules : dimension propre à la fréquentation</Description>
+            <Source xsi:type="DataSourceViewBinding">
+              <DataSourceViewID>BI04_Urbain_DWH</DataSourceViewID>
+            </Source>
+            <ErrorConfiguration>
+              <KeyNotFound>ReportAndStop</KeyNotFound>
+              <KeyDuplicate>ReportAndStop</KeyDuplicate>
+              <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+            </ErrorConfiguration>
+            <Attributes>
+              <Attribute>
+                <ID>Code_vehicule</ID>
+                <Name>Code vehicule</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>Integer</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimVehicule</TableID>
+                      <ColumnID>sk_vehicule</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>7</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimVehicule</TableID>
+                    <ColumnID>bk_code_vehicule</ColumnID>
+                  </Source>
+                </NameColumn>
+                <Usage>Key</Usage>
+                <AttributeRelationships>
+                  <AttributeRelationship>
+                    <AttributeID>Type_dans_le_parc</AttributeID>
+                    <Name>Type dans le parc</Name>
+                  </AttributeRelationship>
+                  <AttributeRelationship>
+                    <AttributeID>Type_de_vehicule</AttributeID>
+                    <Name>Type de vehicule</Name>
+                  </AttributeRelationship>
+                  <AttributeRelationship>
+                    <AttributeID>Classe_age</AttributeID>
+                    <Name>Classe age</Name>
+                  </AttributeRelationship>
+                  <AttributeRelationship>
+                    <AttributeID>Energie</AttributeID>
+                    <Name>Energie</Name>
+                  </AttributeRelationship>
+                </AttributeRelationships>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+              <Attribute>
+                <ID>Type_dans_le_parc</ID>
+                <Name>Type dans le parc</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>WChar</DataType>
+                    <DataSize>20</DataSize>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimVehicule</TableID>
+                      <ColumnID>statut_parc</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                  <KeyColumn>
+                    <DataType>WChar</DataType>
+                    <DataSize>5</DataSize>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimVehicule</TableID>
+                      <ColumnID>code_type</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>40</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimVehicule</TableID>
+                    <ColumnID>libelle_type</ColumnID>
+                  </Source>
+                </NameColumn>
+                <AttributeRelationships>
+                  <AttributeRelationship>
+                    <AttributeID>Statut_du_parc</AttributeID>
+                    <Name>Statut du parc</Name>
+                  </AttributeRelationship>
+                </AttributeRelationships>
+                <OrderBy>Key</OrderBy>
+                <AttributeHierarchyVisible>false</AttributeHierarchyVisible>
+              </Attribute>
+              <Attribute>
+                <ID>Statut_du_parc</ID>
+                <Name>Statut du parc</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>WChar</DataType>
+                    <DataSize>20</DataSize>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimVehicule</TableID>
+                      <ColumnID>statut_parc</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>20</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimVehicule</TableID>
+                    <ColumnID>statut_parc</ColumnID>
+                  </Source>
+                </NameColumn>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+              <Attribute>
+                <ID>Type_de_vehicule</ID>
+                <Name>Type de vehicule</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>WChar</DataType>
+                    <DataSize>5</DataSize>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimVehicule</TableID>
+                      <ColumnID>code_type</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>40</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimVehicule</TableID>
+                    <ColumnID>libelle_type</ColumnID>
+                  </Source>
+                </NameColumn>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+              <Attribute>
+                <ID>Classe_age</ID>
+                <Name>Classe age</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>WChar</DataType>
+                    <DataSize>20</DataSize>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimVehicule</TableID>
+                      <ColumnID>classe_age</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>20</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimVehicule</TableID>
+                    <ColumnID>classe_age</ColumnID>
+                  </Source>
+                </NameColumn>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+              <Attribute>
+                <ID>Energie</ID>
+                <Name>Energie</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>WChar</DataType>
+                    <DataSize>20</DataSize>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimVehicule</TableID>
+                      <ColumnID>energie</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>20</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimVehicule</TableID>
+                    <ColumnID>energie</ColumnID>
+                  </Source>
+                </NameColumn>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+            </Attributes>
+            <AttributeAllMemberName>Tous</AttributeAllMemberName>
+            <Hierarchies>
+              <Hierarchy>
+                <ID>Parc</ID>
+                <Name>Parc</Name>
+                <AllMemberName>Tous</AllMemberName>
+                <Levels>
+                  <Level>
+                    <ID>Parc</ID>
+                    <Name>Parc</Name>
+                    <SourceAttributeID>Statut_du_parc</SourceAttributeID>
+                  </Level>
+                  <Level>
+                    <ID>Type de véhicule</ID>
+                    <Name>Type de véhicule</Name>
+                    <SourceAttributeID>Type_dans_le_parc</SourceAttributeID>
+                  </Level>
+                  <Level>
+                    <ID>Véhicule</ID>
+                    <Name>Véhicule</Name>
+                    <SourceAttributeID>Code_vehicule</SourceAttributeID>
+                  </Level>
+                </Levels>
+              </Hierarchy>
+            </Hierarchies>
+          </Dimension>
+          <Dimension>
+            <ID>Arret</ID>
+            <Name>Arret</Name>
+            <Description>Arrêts : dimension propre à la ponctualité</Description>
+            <Source xsi:type="DataSourceViewBinding">
+              <DataSourceViewID>BI04_Urbain_DWH</DataSourceViewID>
+            </Source>
+            <ErrorConfiguration>
+              <KeyNotFound>ReportAndStop</KeyNotFound>
+              <KeyDuplicate>ReportAndStop</KeyDuplicate>
+              <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+            </ErrorConfiguration>
+            <Attributes>
+              <Attribute>
+                <ID>Code_arret</ID>
+                <Name>Code arret</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>Integer</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimArret</TableID>
+                      <ColumnID>sk_arret</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>60</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimArret</TableID>
+                    <ColumnID>nom_arret</ColumnID>
+                  </Source>
+                </NameColumn>
+                <Usage>Key</Usage>
+                <AttributeRelationships>
+                  <AttributeRelationship>
+                    <AttributeID>Zone_tarifaire</AttributeID>
+                    <Name>Zone tarifaire</Name>
+                  </AttributeRelationship>
+                  <AttributeRelationship>
+                    <AttributeID>Type_arret</AttributeID>
+                    <Name>Type arret</Name>
+                  </AttributeRelationship>
+                  <AttributeRelationship>
+                    <AttributeID>Point_de_controle</AttributeID>
+                    <Name>Point de controle</Name>
+                  </AttributeRelationship>
+                </AttributeRelationships>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+              <Attribute>
+                <ID>Zone_tarifaire</ID>
+                <Name>Zone tarifaire</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>WChar</DataType>
+                    <DataSize>30</DataSize>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimArret</TableID>
+                      <ColumnID>zone_tarifaire</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimArret</TableID>
+                    <ColumnID>zone_tarifaire</ColumnID>
+                  </Source>
+                </NameColumn>
+                <AttributeRelationships>
+                  <AttributeRelationship>
+                    <AttributeID>Reseau_arret</AttributeID>
+                    <Name>Reseau arret</Name>
+                  </AttributeRelationship>
+                </AttributeRelationships>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+              <Attribute>
+                <ID>Reseau_arret</ID>
+                <Name>Reseau arret</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>WChar</DataType>
+                    <DataSize>30</DataSize>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimArret</TableID>
+                      <ColumnID>reseau</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimArret</TableID>
+                    <ColumnID>reseau</ColumnID>
+                  </Source>
+                </NameColumn>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+              <Attribute>
+                <ID>Type_arret</ID>
+                <Name>Type arret</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>WChar</DataType>
+                    <DataSize>30</DataSize>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimArret</TableID>
+                      <ColumnID>type_arret</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimArret</TableID>
+                    <ColumnID>type_arret</ColumnID>
+                  </Source>
+                </NameColumn>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+              <Attribute>
+                <ID>Point_de_controle</ID>
+                <Name>Point de controle</Name>
+                <KeyColumns>
+                  <KeyColumn>
+                    <DataType>Boolean</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>dw_DimArret</TableID>
+                      <ColumnID>est_point_controle</ColumnID>
+                    </Source>
+                  </KeyColumn>
+                </KeyColumns>
+                <NameColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>80</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dw_DimArret</TableID>
+                    <ColumnID>lib_controle</ColumnID>
+                  </Source>
+                </NameColumn>
+                <OrderBy>Key</OrderBy>
+              </Attribute>
+            </Attributes>
+            <AttributeAllMemberName>Tous</AttributeAllMemberName>
+            <Hierarchies>
+              <Hierarchy>
+                <ID>Zone</ID>
+                <Name>Zone</Name>
+                <AllMemberName>Tous</AllMemberName>
+                <Levels>
+                  <Level>
+                    <ID>Réseau</ID>
+                    <Name>Réseau</Name>
+                    <SourceAttributeID>Reseau_arret</SourceAttributeID>
+                  </Level>
+                  <Level>
+                    <ID>Zone tarifaire</ID>
+                    <Name>Zone tarifaire</Name>
+                    <SourceAttributeID>Zone_tarifaire</SourceAttributeID>
+                  </Level>
+                  <Level>
+                    <ID>Arrêt</ID>
+                    <Name>Arrêt</Name>
+                    <SourceAttributeID>Code_arret</SourceAttributeID>
+                  </Level>
+                </Levels>
+              </Hierarchy>
+            </Hierarchies>
+          </Dimension>
+        </Dimensions>
+        <Cubes>
+          <Cube>
+            <ID>BI04_Transport_Urbain</ID>
+            <Name>BI04_Transport_Urbain</Name>
+            <Description>Fréquentation et ponctualité du réseau urbain, janvier à juin 2026</Description>
+            <Language>1036</Language>
+            <Collation>French_CI_AS</Collation>
+            <Dimensions>
+              <Dimension>
+                <ID>Date</ID>
+                <Name>Date</Name>
+                <DimensionID>Date</DimensionID>
+                <Attributes>
+                  <Attribute>
+                    <AttributeID>Jour</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Mois</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Trimestre</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Semestre</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Semaine</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Annee</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Type_de_jour</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Week-end</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Ferie</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Jour_de_semaine</AttributeID>
+                  </Attribute>
+                </Attributes>
+                <Hierarchies>
+                  <Hierarchy>
+                    <HierarchyID>Calendrier</HierarchyID>
+                  </Hierarchy>
+                  <Hierarchy>
+                    <HierarchyID>Semaine_ISO</HierarchyID>
+                  </Hierarchy>
+                </Hierarchies>
+              </Dimension>
+              <Dimension>
+                <ID>Ligne</ID>
+                <Name>Ligne</Name>
+                <DimensionID>Ligne</DimensionID>
+                <Attributes>
+                  <Attribute>
+                    <AttributeID>Code_ligne</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Categorie</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Nom_du_reseau</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Nom_de_ligne</AttributeID>
+                  </Attribute>
+                </Attributes>
+                <Hierarchies>
+                  <Hierarchy>
+                    <HierarchyID>Réseau</HierarchyID>
+                  </Hierarchy>
+                </Hierarchies>
+              </Dimension>
+              <Dimension>
+                <ID>Trajet</ID>
+                <Name>Trajet</Name>
+                <DimensionID>Trajet</DimensionID>
+                <Attributes>
+                  <Attribute>
+                    <AttributeID>Code_trajet</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Ligne_du_trajet</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Categorie_du_trajet</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Rang_de_service</AttributeID>
+                  </Attribute>
+                </Attributes>
+                <Hierarchies>
+                  <Hierarchy>
+                    <HierarchyID>Service</HierarchyID>
+                  </Hierarchy>
+                </Hierarchies>
+              </Dimension>
+              <Dimension>
+                <ID>Tranche horaire</ID>
+                <Name>Tranche horaire</Name>
+                <DimensionID>Tranche horaire</DimensionID>
+                <Attributes>
+                  <Attribute>
+                    <AttributeID>Tranche</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Periode_de_la_demi-journee</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Demi-journee</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Type_de_periode</AttributeID>
+                  </Attribute>
+                </Attributes>
+                <Hierarchies>
+                  <Hierarchy>
+                    <HierarchyID>Période</HierarchyID>
+                  </Hierarchy>
+                </Hierarchies>
+              </Dimension>
+              <Dimension>
+                <ID>Vehicule</ID>
+                <Name>Vehicule</Name>
+                <DimensionID>Vehicule</DimensionID>
+                <Attributes>
+                  <Attribute>
+                    <AttributeID>Code_vehicule</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Type_dans_le_parc</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Statut_du_parc</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Type_de_vehicule</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Classe_age</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Energie</AttributeID>
+                  </Attribute>
+                </Attributes>
+                <Hierarchies>
+                  <Hierarchy>
+                    <HierarchyID>Parc</HierarchyID>
+                  </Hierarchy>
+                </Hierarchies>
+              </Dimension>
+              <Dimension>
+                <ID>Arret</ID>
+                <Name>Arret</Name>
+                <DimensionID>Arret</DimensionID>
+                <Attributes>
+                  <Attribute>
+                    <AttributeID>Code_arret</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Zone_tarifaire</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Reseau_arret</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Type_arret</AttributeID>
+                  </Attribute>
+                  <Attribute>
+                    <AttributeID>Point_de_controle</AttributeID>
+                  </Attribute>
+                </Attributes>
+                <Hierarchies>
+                  <Hierarchy>
+                    <HierarchyID>Zone</HierarchyID>
+                  </Hierarchy>
+                </Hierarchies>
+              </Dimension>
+            </Dimensions>
+            <CubePermissions>
+              <CubePermission>
+                <ID>Lecture</ID>
+                <Name>Lecture</Name>
+                <RoleID>Lecture</RoleID>
+                <Read>Allowed</Read>
+                <ReadSourceData>None</ReadSourceData>
+              </CubePermission>
+            </CubePermissions>
+            <MeasureGroups>
+              <MeasureGroup>
+                <ID>Fait_Frequentation</ID>
+                <Name>Fait Frequentation</Name>
+                <Description>Grain : 1 trajet x 1 date (10 860 lignes)</Description>
+                <Measures>
+                  <Measure>
+                    <ID>nb_passagers</ID>
+                    <Name>nb_passagers</Name>
+                    <Description>Voyageurs transportés</Description>
+                    <DataType>BigInt</DataType>
+                    <Source>
+                      <DataType>BigInt</DataType>
+                      <Source xsi:type="ColumnBinding">
+                        <TableID>dw_FaitFrequentation</TableID>
+                        <ColumnID>nb_passagers</ColumnID>
+                      </Source>
+                    </Source>
+                    <FormatString>#,##0</FormatString>
+                  </Measure>
+                  <Measure>
+                    <ID>capacite_realisee</ID>
+                    <Name>capacite_realisee</Name>
+                    <Description>Places offertes sur les courses réalisées</Description>
+                    <DataType>BigInt</DataType>
+                    <Source>
+                      <DataType>BigInt</DataType>
+                      <Source xsi:type="ColumnBinding">
+                        <TableID>dw_FaitFrequentation</TableID>
+                        <ColumnID>capacite_realisee</ColumnID>
+                      </Source>
+                    </Source>
+                    <FormatString>#,##0</FormatString>
+                  </Measure>
+                  <Measure>
+                    <ID>capacite_vehicule</ID>
+                    <Name>capacite_vehicule</Name>
+                    <Description>Capacité du véhicule affecté</Description>
+                    <DataType>BigInt</DataType>
+                    <Source>
+                      <DataType>BigInt</DataType>
+                      <Source xsi:type="ColumnBinding">
+                        <TableID>dw_FaitFrequentation</TableID>
+                        <ColumnID>capacite_vehicule</ColumnID>
+                      </Source>
+                    </Source>
+                    <FormatString>#,##0</FormatString>
+                  </Measure>
+                  <Measure>
+                    <ID>nb_trajets_planifies</ID>
+                    <Name>nb_trajets_planifies</Name>
+                    <Description>Courses planifiées</Description>
+                    <DataType>BigInt</DataType>
+                    <Source>
+                      <DataType>BigInt</DataType>
+                      <Source xsi:type="ColumnBinding">
+                        <TableID>dw_FaitFrequentation</TableID>
+                        <ColumnID>nb_trajets_planifies</ColumnID>
+                      </Source>
+                    </Source>
+                    <FormatString>#,##0</FormatString>
+                  </Measure>
+                  <Measure>
+                    <ID>nb_trajets_realises</ID>
+                    <Name>nb_trajets_realises</Name>
+                    <Description>Courses réalisées</Description>
+                    <DataType>BigInt</DataType>
+                    <Source>
+                      <DataType>BigInt</DataType>
+                      <Source xsi:type="ColumnBinding">
+                        <TableID>dw_FaitFrequentation</TableID>
+                        <ColumnID>nb_trajets_realises</ColumnID>
+                      </Source>
+                    </Source>
+                    <FormatString>#,##0</FormatString>
+                  </Measure>
+                  <Measure>
+                    <ID>nb_trajets_annules</ID>
+                    <Name>nb_trajets_annules</Name>
+                    <Description>Courses annulées</Description>
+                    <DataType>BigInt</DataType>
+                    <Source>
+                      <DataType>BigInt</DataType>
+                      <Source xsi:type="ColumnBinding">
+                        <TableID>dw_FaitFrequentation</TableID>
+                        <ColumnID>nb_trajets_annules</ColumnID>
+                      </Source>
+                    </Source>
+                    <FormatString>#,##0</FormatString>
+                  </Measure>
+                  <Measure>
+                    <ID>flag_surcharge_85</ID>
+                    <Name>flag_surcharge_85</Name>
+                    <Description>Courses chargées à 85 % ou plus</Description>
+                    <DataType>BigInt</DataType>
+                    <Source>
+                      <DataType>BigInt</DataType>
+                      <Source xsi:type="ColumnBinding">
+                        <TableID>dw_FaitFrequentation</TableID>
+                        <ColumnID>flag_surcharge_85_n</ColumnID>
+                      </Source>
+                    </Source>
+                    <FormatString>#,##0</FormatString>
+                  </Measure>
+                  <Measure>
+                    <ID>flag_surcharge_100</ID>
+                    <Name>flag_surcharge_100</Name>
+                    <Description>Courses chargées à 100 % ou plus</Description>
+                    <DataType>BigInt</DataType>
+                    <Source>
+                      <DataType>BigInt</DataType>
+                      <Source xsi:type="ColumnBinding">
+                        <TableID>dw_FaitFrequentation</TableID>
+                        <ColumnID>flag_surcharge_100_n</ColumnID>
+                      </Source>
+                    </Source>
+                    <FormatString>#,##0</FormatString>
+                  </Measure>
+                </Measures>
+                <StorageMode>Molap</StorageMode>
+                <IgnoreUnrelatedDimensions>false</IgnoreUnrelatedDimensions>
+                <ProcessingMode>Regular</ProcessingMode>
+                <Dimensions>
+                  <Dimension xsi:type="RegularMeasureGroupDimension">
+                    <CubeDimensionID>Date</CubeDimensionID>
+                    <Attributes>
+                      <Attribute>
+                        <AttributeID>Jour</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>Integer</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_FaitFrequentation</TableID>
+                              <ColumnID>sk_date</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                        <Type>Granularity</Type>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Mois</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>SmallInt</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>annee</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                          <KeyColumn>
+                            <DataType>UnsignedTinyInt</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>num_mois</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Trimestre</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>SmallInt</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>annee</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                          <KeyColumn>
+                            <DataType>UnsignedTinyInt</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>trimestre</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Semestre</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>SmallInt</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>annee</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                          <KeyColumn>
+                            <DataType>UnsignedTinyInt</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>semestre</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Semaine</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>SmallInt</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>annee</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                          <KeyColumn>
+                            <DataType>UnsignedTinyInt</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>semaine_iso</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Annee</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>SmallInt</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>annee</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Type_de_jour</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>12</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>type_jour</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Week-end</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>Boolean</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>est_weekend</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Ferie</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>Boolean</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>est_ferie</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Jour_de_semaine</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>UnsignedTinyInt</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>jour_semaine_iso</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                    </Attributes>
+                  </Dimension>
+                  <Dimension xsi:type="RegularMeasureGroupDimension">
+                    <CubeDimensionID>Ligne</CubeDimensionID>
+                    <Attributes>
+                      <Attribute>
+                        <AttributeID>Code_ligne</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>Integer</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_FaitFrequentation</TableID>
+                              <ColumnID>sk_ligne</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                        <Type>Granularity</Type>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Categorie</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>30</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimLigne</TableID>
+                              <ColumnID>categorie_ligne</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Nom_du_reseau</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>30</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimLigne</TableID>
+                              <ColumnID>reseau</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Nom_de_ligne</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>80</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimLigne</TableID>
+                              <ColumnID>nom_ligne</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                    </Attributes>
+                  </Dimension>
+                  <Dimension xsi:type="RegularMeasureGroupDimension">
+                    <CubeDimensionID>Trajet</CubeDimensionID>
+                    <Attributes>
+                      <Attribute>
+                        <AttributeID>Code_trajet</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>Integer</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_FaitFrequentation</TableID>
+                              <ColumnID>sk_trajet</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                        <Type>Granularity</Type>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Ligne_du_trajet</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>7</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimTrajet</TableID>
+                              <ColumnID>code_ligne</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Categorie_du_trajet</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>30</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimTrajet</TableID>
+                              <ColumnID>categorie_ligne</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Rang_de_service</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>UnsignedTinyInt</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimTrajet</TableID>
+                              <ColumnID>rang_service</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                    </Attributes>
+                  </Dimension>
+                  <Dimension xsi:type="RegularMeasureGroupDimension">
+                    <CubeDimensionID>Tranche horaire</CubeDimensionID>
+                    <Attributes>
+                      <Attribute>
+                        <AttributeID>Tranche</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>Integer</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_FaitFrequentation</TableID>
+                              <ColumnID>sk_tranche</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                        <Type>Granularity</Type>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Periode_de_la_demi-journee</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>12</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimTrancheHoraire</TableID>
+                              <ColumnID>demi_journee</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>10</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimTrancheHoraire</TableID>
+                              <ColumnID>periode</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Demi-journee</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>12</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimTrancheHoraire</TableID>
+                              <ColumnID>demi_journee</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Type_de_periode</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>10</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimTrancheHoraire</TableID>
+                              <ColumnID>periode</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                    </Attributes>
+                  </Dimension>
+                  <Dimension xsi:type="RegularMeasureGroupDimension">
+                    <CubeDimensionID>Vehicule</CubeDimensionID>
+                    <Attributes>
+                      <Attribute>
+                        <AttributeID>Code_vehicule</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>Integer</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_FaitFrequentation</TableID>
+                              <ColumnID>sk_vehicule</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                        <Type>Granularity</Type>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Type_dans_le_parc</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>20</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimVehicule</TableID>
+                              <ColumnID>statut_parc</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>5</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimVehicule</TableID>
+                              <ColumnID>code_type</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Statut_du_parc</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>20</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimVehicule</TableID>
+                              <ColumnID>statut_parc</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Type_de_vehicule</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>5</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimVehicule</TableID>
+                              <ColumnID>code_type</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Classe_age</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>20</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimVehicule</TableID>
+                              <ColumnID>classe_age</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Energie</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>20</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimVehicule</TableID>
+                              <ColumnID>energie</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                    </Attributes>
+                  </Dimension>
+                </Dimensions>
+                <Partitions>
+                  <Partition>
+                    <ID>Fait_Frequentation</ID>
+                    <Name>Fait Frequentation</Name>
+                    <Source xsi:type="DsvTableBinding">
+                      <DataSourceViewID>BI04_Urbain_DWH</DataSourceViewID>
+                      <TableID>dw_FaitFrequentation</TableID>
+                    </Source>
+                    <StorageMode>Molap</StorageMode>
+                    <ProcessingMode>Regular</ProcessingMode>
+                  </Partition>
+                </Partitions>
+              </MeasureGroup>
+              <MeasureGroup>
+                <ID>Fait_Ponctualite</ID>
+                <Name>Fait Ponctualite</Name>
+                <Description>Grain : 1 relevé valide ou corrigé (92 lignes)</Description>
+                <Measures>
+                  <Measure>
+                    <ID>nb_releves</ID>
+                    <Name>nb_releves</Name>
+                    <Description>Relevés</Description>
+                    <DataType>BigInt</DataType>
+                    <Source>
+                      <DataType>BigInt</DataType>
+                      <Source xsi:type="ColumnBinding">
+                        <TableID>dw_FaitPonctualite</TableID>
+                        <ColumnID>nb_releves</ColumnID>
+                      </Source>
+                    </Source>
+                    <FormatString>#,##0</FormatString>
+                  </Measure>
+                  <Measure>
+                    <ID>retard_declare_min</ID>
+                    <Name>retard_declare_min</Name>
+                    <Description>Somme des retards déclarés (min)</Description>
+                    <DataType>BigInt</DataType>
+                    <Source>
+                      <DataType>BigInt</DataType>
+                      <Source xsi:type="ColumnBinding">
+                        <TableID>dw_FaitPonctualite</TableID>
+                        <ColumnID>retard_declare_min</ColumnID>
+                      </Source>
+                    </Source>
+                    <FormatString>#,##0</FormatString>
+                  </Measure>
+                  <Measure>
+                    <ID>ecart_horaire_calcule_min</ID>
+                    <Name>ecart_horaire_calcule_min</Name>
+                    <Description>Somme des écarts heure réelle - heure prévue (min)</Description>
+                    <DataType>BigInt</DataType>
+                    <Source>
+                      <DataType>BigInt</DataType>
+                      <Source xsi:type="ColumnBinding">
+                        <TableID>dw_FaitPonctualite</TableID>
+                        <ColumnID>ecart_horaire_calcule_min</ColumnID>
+                      </Source>
+                    </Source>
+                    <FormatString>#,##0</FormatString>
+                  </Measure>
+                  <Measure>
+                    <ID>flag_ponctuel_5</ID>
+                    <Name>flag_ponctuel_5</Name>
+                    <Description>Relevés à 5 min au plus</Description>
+                    <DataType>BigInt</DataType>
+                    <Source>
+                      <DataType>BigInt</DataType>
+                      <Source xsi:type="ColumnBinding">
+                        <TableID>dw_FaitPonctualite</TableID>
+                        <ColumnID>flag_ponctuel_5_n</ColumnID>
+                      </Source>
+                    </Source>
+                    <FormatString>#,##0</FormatString>
+                  </Measure>
+                  <Measure>
+                    <ID>flag_ponctuel_10</ID>
+                    <Name>flag_ponctuel_10</Name>
+                    <Description>Relevés à 10 min au plus</Description>
+                    <DataType>BigInt</DataType>
+                    <Source>
+                      <DataType>BigInt</DataType>
+                      <Source xsi:type="ColumnBinding">
+                        <TableID>dw_FaitPonctualite</TableID>
+                        <ColumnID>flag_ponctuel_10_n</ColumnID>
+                      </Source>
+                    </Source>
+                    <FormatString>#,##0</FormatString>
+                  </Measure>
+                  <Measure>
+                    <ID>flag_ponctuel_15</ID>
+                    <Name>flag_ponctuel_15</Name>
+                    <Description>Relevés à 15 min au plus</Description>
+                    <DataType>BigInt</DataType>
+                    <Source>
+                      <DataType>BigInt</DataType>
+                      <Source xsi:type="ColumnBinding">
+                        <TableID>dw_FaitPonctualite</TableID>
+                        <ColumnID>flag_ponctuel_15_n</ColumnID>
+                      </Source>
+                    </Source>
+                    <FormatString>#,##0</FormatString>
+                  </Measure>
+                  <Measure>
+                    <ID>flag_incoherence_retard_horaire</ID>
+                    <Name>flag_incoherence_retard_horaire</Name>
+                    <Description>Relevés dont le retard contredit les horaires</Description>
+                    <DataType>BigInt</DataType>
+                    <Source>
+                      <DataType>BigInt</DataType>
+                      <Source xsi:type="ColumnBinding">
+                        <TableID>dw_FaitPonctualite</TableID>
+                        <ColumnID>flag_incoherence_n</ColumnID>
+                      </Source>
+                    </Source>
+                    <FormatString>#,##0</FormatString>
+                  </Measure>
+                  <Measure>
+                    <ID>flag_donnee_corrigee</ID>
+                    <Name>flag_donnee_corrigee</Name>
+                    <Description>Relevés corrigés par l'ETL</Description>
+                    <DataType>BigInt</DataType>
+                    <Source>
+                      <DataType>BigInt</DataType>
+                      <Source xsi:type="ColumnBinding">
+                        <TableID>dw_FaitPonctualite</TableID>
+                        <ColumnID>flag_corrigee_n</ColumnID>
+                      </Source>
+                    </Source>
+                    <FormatString>#,##0</FormatString>
+                  </Measure>
+                </Measures>
+                <StorageMode>Molap</StorageMode>
+                <IgnoreUnrelatedDimensions>false</IgnoreUnrelatedDimensions>
+                <ProcessingMode>Regular</ProcessingMode>
+                <Dimensions>
+                  <Dimension xsi:type="RegularMeasureGroupDimension">
+                    <CubeDimensionID>Date</CubeDimensionID>
+                    <Attributes>
+                      <Attribute>
+                        <AttributeID>Jour</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>Integer</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_FaitPonctualite</TableID>
+                              <ColumnID>sk_date</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                        <Type>Granularity</Type>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Mois</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>SmallInt</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>annee</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                          <KeyColumn>
+                            <DataType>UnsignedTinyInt</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>num_mois</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Trimestre</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>SmallInt</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>annee</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                          <KeyColumn>
+                            <DataType>UnsignedTinyInt</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>trimestre</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Semestre</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>SmallInt</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>annee</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                          <KeyColumn>
+                            <DataType>UnsignedTinyInt</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>semestre</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Semaine</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>SmallInt</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>annee</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                          <KeyColumn>
+                            <DataType>UnsignedTinyInt</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>semaine_iso</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Annee</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>SmallInt</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>annee</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Type_de_jour</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>12</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>type_jour</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Week-end</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>Boolean</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>est_weekend</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Ferie</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>Boolean</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>est_ferie</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Jour_de_semaine</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>UnsignedTinyInt</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimDate</TableID>
+                              <ColumnID>jour_semaine_iso</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                    </Attributes>
+                  </Dimension>
+                  <Dimension xsi:type="RegularMeasureGroupDimension">
+                    <CubeDimensionID>Ligne</CubeDimensionID>
+                    <Attributes>
+                      <Attribute>
+                        <AttributeID>Code_ligne</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>Integer</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_FaitPonctualite</TableID>
+                              <ColumnID>sk_ligne</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                        <Type>Granularity</Type>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Categorie</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>30</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimLigne</TableID>
+                              <ColumnID>categorie_ligne</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Nom_du_reseau</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>30</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimLigne</TableID>
+                              <ColumnID>reseau</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Nom_de_ligne</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>80</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimLigne</TableID>
+                              <ColumnID>nom_ligne</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                    </Attributes>
+                  </Dimension>
+                  <Dimension xsi:type="RegularMeasureGroupDimension">
+                    <CubeDimensionID>Trajet</CubeDimensionID>
+                    <Attributes>
+                      <Attribute>
+                        <AttributeID>Code_trajet</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>Integer</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_FaitPonctualite</TableID>
+                              <ColumnID>sk_trajet</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                        <Type>Granularity</Type>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Ligne_du_trajet</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>7</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimTrajet</TableID>
+                              <ColumnID>code_ligne</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Categorie_du_trajet</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>30</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimTrajet</TableID>
+                              <ColumnID>categorie_ligne</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Rang_de_service</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>UnsignedTinyInt</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimTrajet</TableID>
+                              <ColumnID>rang_service</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                    </Attributes>
+                  </Dimension>
+                  <Dimension xsi:type="RegularMeasureGroupDimension">
+                    <CubeDimensionID>Tranche horaire</CubeDimensionID>
+                    <Attributes>
+                      <Attribute>
+                        <AttributeID>Tranche</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>Integer</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_FaitPonctualite</TableID>
+                              <ColumnID>sk_tranche</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                        <Type>Granularity</Type>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Periode_de_la_demi-journee</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>12</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimTrancheHoraire</TableID>
+                              <ColumnID>demi_journee</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>10</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimTrancheHoraire</TableID>
+                              <ColumnID>periode</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Demi-journee</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>12</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimTrancheHoraire</TableID>
+                              <ColumnID>demi_journee</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Type_de_periode</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>10</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimTrancheHoraire</TableID>
+                              <ColumnID>periode</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                    </Attributes>
+                  </Dimension>
+                  <Dimension xsi:type="RegularMeasureGroupDimension">
+                    <CubeDimensionID>Arret</CubeDimensionID>
+                    <Attributes>
+                      <Attribute>
+                        <AttributeID>Code_arret</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>Integer</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_FaitPonctualite</TableID>
+                              <ColumnID>sk_arret</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                        <Type>Granularity</Type>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Zone_tarifaire</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>30</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimArret</TableID>
+                              <ColumnID>zone_tarifaire</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Reseau_arret</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>30</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimArret</TableID>
+                              <ColumnID>reseau</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Type_arret</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>WChar</DataType>
+                            <DataSize>30</DataSize>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimArret</TableID>
+                              <ColumnID>type_arret</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                      <Attribute>
+                        <AttributeID>Point_de_controle</AttributeID>
+                        <KeyColumns>
+                          <KeyColumn>
+                            <DataType>Boolean</DataType>
+                            <Source xsi:type="ColumnBinding">
+                              <TableID>dw_DimArret</TableID>
+                              <ColumnID>est_point_controle</ColumnID>
+                            </Source>
+                          </KeyColumn>
+                        </KeyColumns>
+                      </Attribute>
+                    </Attributes>
+                  </Dimension>
+                </Dimensions>
+                <Partitions>
+                  <Partition>
+                    <ID>Fait_Ponctualite</ID>
+                    <Name>Fait Ponctualite</Name>
+                    <Source xsi:type="DsvTableBinding">
+                      <DataSourceViewID>BI04_Urbain_DWH</DataSourceViewID>
+                      <TableID>dw_FaitPonctualite</TableID>
+                    </Source>
+                    <StorageMode>Molap</StorageMode>
+                    <ProcessingMode>Regular</ProcessingMode>
+                  </Partition>
+                </Partitions>
+              </MeasureGroup>
+            </MeasureGroups>
+            <Source>
+              <DataSourceViewID>BI04_Urbain_DWH</DataSourceViewID>
+            </Source>
+            <MdxScripts>
+              <MdxScript>
+                <ID>MdxScript</ID>
+                <Name>MdxScript</Name>
+                <Commands>
+                  <Command>
+                    <Text>/* Projet BI 04, Groupe 4 : mesures calculées. Un taux est toujours un rapport de sommes, jamais une somme de taux. */
+CALCULATE;
+
+/* ---------------------------------------------------------------- KPI 1 : occupation */
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Occupation %] AS
+    IIF([Measures].[capacite_realisee] = 0, NULL, 100 * [Measures].[nb_passagers] / [Measures].[capacite_realisee]),
+    FORMAT_STRING = "0.00", NON_EMPTY_BEHAVIOR = { [nb_passagers] }, DISPLAY_FOLDER = 'KPI 1 Occupation', ASSOCIATED_MEASURE_GROUP = 'Fait Frequentation', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Part Courses Surcharge 85 %] AS
+    IIF([Measures].[nb_trajets_realises] = 0, NULL, 100 * [Measures].[flag_surcharge_85] / [Measures].[nb_trajets_realises]),
+    FORMAT_STRING = "0.00", DISPLAY_FOLDER = 'KPI 1 Occupation', ASSOCIATED_MEASURE_GROUP = 'Fait Frequentation', VISIBLE = 1;
+
+/* ---------------------------------------------------------------- KPI 2 : ponctualité */
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Ponctualite 5 min %] AS
+    IIF([Measures].[nb_releves] = 0, NULL, 100 * [Measures].[flag_ponctuel_5] / [Measures].[nb_releves]),
+    FORMAT_STRING = "0.00", DISPLAY_FOLDER = 'KPI 2 Ponctualite', ASSOCIATED_MEASURE_GROUP = 'Fait Ponctualite', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Ponctualite 10 min %] AS
+    IIF([Measures].[nb_releves] = 0, NULL, 100 * [Measures].[flag_ponctuel_10] / [Measures].[nb_releves]),
+    FORMAT_STRING = "0.00", DISPLAY_FOLDER = 'KPI 2 Ponctualite', ASSOCIATED_MEASURE_GROUP = 'Fait Ponctualite', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Ponctualite 15 min %] AS
+    IIF([Measures].[nb_releves] = 0, NULL, 100 * [Measures].[flag_ponctuel_15] / [Measures].[nb_releves]),
+    FORMAT_STRING = "0.00", DISPLAY_FOLDER = 'KPI 2 Ponctualite', ASSOCIATED_MEASURE_GROUP = 'Fait Ponctualite', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Part Retards Plus 5 min %] AS
+    IIF([Measures].[nb_releves] = 0, NULL, 100 - [Measures].[Taux Ponctualite 5 min %]),
+    FORMAT_STRING = "0.00", DISPLAY_FOLDER = 'KPI 2 Ponctualite', ASSOCIATED_MEASURE_GROUP = 'Fait Ponctualite', VISIBLE = 1;
+
+/* ---------------------------------------------------------------- KPI 3 : retard moyen */
+CREATE MEMBER CURRENTCUBE.[Measures].[Retard Moyen Declare min] AS
+    IIF([Measures].[nb_releves] = 0, NULL, [Measures].[retard_declare_min] / [Measures].[nb_releves]),
+    FORMAT_STRING = "0.00", DISPLAY_FOLDER = 'KPI 3 Retard', ASSOCIATED_MEASURE_GROUP = 'Fait Ponctualite', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Ecart Horaire Moyen HR-HP min] AS
+    IIF([Measures].[nb_releves] = 0, NULL, [Measures].[ecart_horaire_calcule_min] / [Measures].[nb_releves]),
+    FORMAT_STRING = "0.00", DISPLAY_FOLDER = 'KPI 3 Retard', ASSOCIATED_MEASURE_GROUP = 'Fait Ponctualite', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Incoherence HR-HP %] AS
+    IIF([Measures].[nb_releves] = 0, NULL, 100 * [Measures].[flag_incoherence_retard_horaire] / [Measures].[nb_releves]),
+    FORMAT_STRING = "0.00", DISPLAY_FOLDER = 'KPI 3 Retard', ASSOCIATED_MEASURE_GROUP = 'Fait Ponctualite', VISIBLE = 1;
+
+/* ---------------------------------------------------------------- KPI 4 : indice de priorité
+   Chaque critère est ramené entre 0 et 1 sur les 12 lignes (minimum et maximum du réseau), puis pondéré 30 / 20 / 30 / 20.
+   Au-dessus du niveau ligne (catégorie, réseau, total), la mesure renvoie l'indice le plus élevé des lignes concernées. */
+CREATE SET CURRENTCUBE.[Lignes du reseau] AS
+    EXCEPT([Ligne].[Code ligne].[Code ligne].MEMBERS, { [Ligne].[Code ligne].&amp;[-1] });
+CREATE MEMBER CURRENTCUBE.[Measures].[_n charge] AS
+    IIF(MAX([Lignes du reseau], [Measures].[Taux Occupation %]) = MIN([Lignes du reseau], [Measures].[Taux Occupation %]), 0,
+        ([Measures].[Taux Occupation %] - MIN([Lignes du reseau], [Measures].[Taux Occupation %]))
+        / (MAX([Lignes du reseau], [Measures].[Taux Occupation %]) - MIN([Lignes du reseau], [Measures].[Taux Occupation %]))), VISIBLE = 0;
+CREATE MEMBER CURRENTCUBE.[Measures].[_n surcharge] AS
+    IIF(MAX([Lignes du reseau], [Measures].[Part Courses Surcharge 85 %]) = MIN([Lignes du reseau], [Measures].[Part Courses Surcharge 85 %]), 0,
+        ([Measures].[Part Courses Surcharge 85 %] - MIN([Lignes du reseau], [Measures].[Part Courses Surcharge 85 %]))
+        / (MAX([Lignes du reseau], [Measures].[Part Courses Surcharge 85 %]) - MIN([Lignes du reseau], [Measures].[Part Courses Surcharge 85 %]))), VISIBLE = 0;
+CREATE MEMBER CURRENTCUBE.[Measures].[_n retards] AS
+    IIF(MAX([Lignes du reseau], [Measures].[Part Retards Plus 5 min %]) = MIN([Lignes du reseau], [Measures].[Part Retards Plus 5 min %]), 0,
+        ([Measures].[Part Retards Plus 5 min %] - MIN([Lignes du reseau], [Measures].[Part Retards Plus 5 min %]))
+        / (MAX([Lignes du reseau], [Measures].[Part Retards Plus 5 min %]) - MIN([Lignes du reseau], [Measures].[Part Retards Plus 5 min %]))), VISIBLE = 0;
+CREATE MEMBER CURRENTCUBE.[Measures].[_n retard moyen] AS
+    IIF(MAX([Lignes du reseau], [Measures].[Retard Moyen Declare min]) = MIN([Lignes du reseau], [Measures].[Retard Moyen Declare min]), 0,
+        ([Measures].[Retard Moyen Declare min] - MIN([Lignes du reseau], [Measures].[Retard Moyen Declare min]))
+        / (MAX([Lignes du reseau], [Measures].[Retard Moyen Declare min]) - MIN([Lignes du reseau], [Measures].[Retard Moyen Declare min]))), VISIBLE = 0;
+CREATE MEMBER CURRENTCUBE.[Measures].[_indice ligne] AS
+    100 * (0.30 * [Measures].[_n charge] + 0.20 * [Measures].[_n surcharge] + 0.30 * [Measures].[_n retards] + 0.20 * [Measures].[_n retard moyen]), VISIBLE = 0;
+CREATE MEMBER CURRENTCUBE.[Measures].[Indice Priorite Ajustement] AS
+    MAX(EXISTING [Lignes du reseau], [Measures].[_indice ligne]),
+    FORMAT_STRING = "0.00", DISPLAY_FOLDER = 'KPI 4 Priorite', VISIBLE = 1;
+
+/* ---------------------------------------------------------------- Q4 : lien occupation / retard, au grain de la course */
+CREATE MEMBER CURRENTCUBE.[Measures].[Correlation Occupation Retard] AS
+    CORRELATION(NONEMPTY(EXISTING [Trajet].[Code trajet].[Code trajet].MEMBERS * [Date].[Jour].[Jour].MEMBERS, [Measures].[nb_releves]),
+                [Measures].[Taux Occupation %], [Measures].[Retard Moyen Declare min]),
+    FORMAT_STRING = "0.0000", DISPLAY_FOLDER = 'Q4 Correlation', VISIBLE = 1;
+</Text>
+                  </Command>
+                </Commands>
+              </MdxScript>
+            </MdxScripts>
+            <Kpis>
+              <Kpi>
+                <ID>KPI_1_Occupation</ID>
+                <Name>KPI 1 Occupation</Name>
+                <Description>Cible : de 60 à 85 %</Description>
+                <AssociatedMeasureGroupID>Fait_Frequentation</AssociatedMeasureGroupID>
+                <Value>[Measures].[Taux Occupation %]</Value>
+                <Goal>60</Goal>
+                <Status>CASE WHEN [Measures].[Taux Occupation %] &gt;= 60 AND [Measures].[Taux Occupation %] &lt;= 85 THEN 1 ELSE -1 END</Status>
+                <StatusGraphic>Traffic Light</StatusGraphic>
+              </Kpi>
+              <Kpi>
+                <ID>KPI_2_Ponctualite</ID>
+                <Name>KPI 2 Ponctualite</Name>
+                <Description>Cible : 80 % ou plus</Description>
+                <AssociatedMeasureGroupID>Fait_Ponctualite</AssociatedMeasureGroupID>
+                <Value>[Measures].[Taux Ponctualite 5 min %]</Value>
+                <Goal>80</Goal>
+                <Status>CASE WHEN [Measures].[Taux Ponctualite 5 min %] &gt;= 80 THEN 1 ELSE -1 END</Status>
+                <StatusGraphic>Traffic Light</StatusGraphic>
+              </Kpi>
+              <Kpi>
+                <ID>KPI_3_Retard_moyen</ID>
+                <Name>KPI 3 Retard moyen</Name>
+                <Description>Cible : 5 min au plus</Description>
+                <AssociatedMeasureGroupID>Fait_Ponctualite</AssociatedMeasureGroupID>
+                <Value>[Measures].[Retard Moyen Declare min]</Value>
+                <Goal>5</Goal>
+                <Status>CASE WHEN [Measures].[Retard Moyen Declare min] &lt;= 5 THEN 1 ELSE -1 END</Status>
+                <StatusGraphic>Traffic Light</StatusGraphic>
+              </Kpi>
+              <Kpi>
+                <ID>KPI_4_Priorite</ID>
+                <Name>KPI 4 Priorite</Name>
+                <Description>Cible : moins de 40 pour chaque ligne</Description>
+                <AssociatedMeasureGroupID>Fait_Ponctualite</AssociatedMeasureGroupID>
+                <Value>[Measures].[Indice Priorite Ajustement]</Value>
+                <Goal>40</Goal>
+                <Status>CASE WHEN [Measures].[Indice Priorite Ajustement] &lt; 40 THEN 1 WHEN [Measures].[Indice Priorite Ajustement] &lt; 60 THEN 0 ELSE -1 END</Status>
+                <StatusGraphic>Traffic Light</StatusGraphic>
+              </Kpi>
+            </Kpis>
+          </Cube>
+        </Cubes>
+        <DataSources>
+          <DataSource xsi:type="RelationalDataSource">
+            <ID>BI04_Urbain_DWH</ID>
+            <Name>BI04_Urbain_DWH</Name>
+            <Description>Entrepôt BI04_Urbain_DWH (authentification Windows du compte de service Analysis Services)</Description>
+            <ConnectionString>Provider=MSOLEDBSQL19.1;Data Source=localhost;Initial Catalog=BI04_Urbain_DWH;Integrated Security=SSPI;Trust Server Certificate=True;</ConnectionString>
+            <ImpersonationInfo>
+              <ImpersonationMode>ImpersonateServiceAccount</ImpersonationMode>
+            </ImpersonationInfo>
+            <Timeout>PT0S</Timeout>
+          </DataSource>
+        </DataSources>
+        <DataSourceViews>
+          <DataSourceView>
+            <ID>BI04_Urbain_DWH</ID>
+            <Name>BI04_Urbain_DWH</Name>
+            <DataSourceID>BI04_Urbain_DWH</DataSourceID>
+            <Schema>
+              <xs:schema id="BI04_Urbain_DWH" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+                <xs:element name="BI04_Urbain_DWH" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+                  <xs:complexType>
+                    <xs:choice minOccurs="0" maxOccurs="unbounded">
+                      <xs:element name="dw_DimDate" msprop:DbTableName="DimDate" msprop:FriendlyName="DimDate" msprop:TableType="Table" msprop:DbSchemaName="dw">
+                        <xs:complexType>
+                          <xs:sequence>
+                            <xs:element name="sk_date" msprop:FriendlyName="sk_date" msprop:DbColumnName="sk_date" type="xs:int" />
+                            <xs:element name="date_complete" msprop:FriendlyName="date_complete" msprop:DbColumnName="date_complete" type="xs:dateTime" />
+                            <xs:element name="jour_du_mois" msprop:FriendlyName="jour_du_mois" msprop:DbColumnName="jour_du_mois" type="xs:unsignedByte" />
+                            <xs:element name="jour_semaine_iso" msprop:FriendlyName="jour_semaine_iso" msprop:DbColumnName="jour_semaine_iso" type="xs:unsignedByte" />
+                            <xs:element name="nom_jour" msprop:FriendlyName="nom_jour" msprop:DbColumnName="nom_jour">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="10" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="semaine_iso" msprop:FriendlyName="semaine_iso" msprop:DbColumnName="semaine_iso" type="xs:unsignedByte" />
+                            <xs:element name="num_mois" msprop:FriendlyName="num_mois" msprop:DbColumnName="num_mois" type="xs:unsignedByte" />
+                            <xs:element name="nom_mois" msprop:FriendlyName="nom_mois" msprop:DbColumnName="nom_mois">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="10" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="annee_mois" msprop:FriendlyName="annee_mois" msprop:DbColumnName="annee_mois">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="7" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="trimestre" msprop:FriendlyName="trimestre" msprop:DbColumnName="trimestre" type="xs:unsignedByte" />
+                            <xs:element name="semestre" msprop:FriendlyName="semestre" msprop:DbColumnName="semestre" type="xs:unsignedByte" />
+                            <xs:element name="annee" msprop:FriendlyName="annee" msprop:DbColumnName="annee" type="xs:short" />
+                            <xs:element name="est_weekend" msprop:FriendlyName="est_weekend" msprop:DbColumnName="est_weekend" type="xs:boolean" />
+                            <xs:element name="est_ferie" msprop:FriendlyName="est_ferie" msprop:DbColumnName="est_ferie" type="xs:boolean" />
+                            <xs:element name="libelle_ferie" msprop:FriendlyName="libelle_ferie" msprop:DbColumnName="libelle_ferie" minOccurs="0">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="40" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="type_jour" msprop:FriendlyName="type_jour" msprop:DbColumnName="type_jour">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="12" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="lib_jour" msprop:FriendlyName="lib_jour" msprop:IsLogical="True" msprop:DbColumnName="lib_jour" msprop:ComputedColumnExpression="CASE WHEN sk_date = -1 THEN N'Inconnu' ELSE CONVERT(NVARCHAR(10), date_complete, 103) END" minOccurs="0">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="80" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="lib_mois" msprop:FriendlyName="lib_mois" msprop:IsLogical="True" msprop:DbColumnName="lib_mois" msprop:ComputedColumnExpression="CASE WHEN sk_date = -1 THEN N'Inconnu' ELSE nom_mois + N' ' + CAST(annee AS NVARCHAR(4)) END" minOccurs="0">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="80" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="lib_trimestre" msprop:FriendlyName="lib_trimestre" msprop:IsLogical="True" msprop:DbColumnName="lib_trimestre" msprop:ComputedColumnExpression="CASE WHEN sk_date = -1 THEN N'Inconnu' ELSE N'T' + CAST(trimestre AS NVARCHAR(1)) + N' ' + CAST(annee AS NVARCHAR(4)) END" minOccurs="0">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="80" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="lib_semestre" msprop:FriendlyName="lib_semestre" msprop:IsLogical="True" msprop:DbColumnName="lib_semestre" msprop:ComputedColumnExpression="CASE WHEN sk_date = -1 THEN N'Inconnu' ELSE N'S' + CAST(semestre AS NVARCHAR(1)) + N' ' + CAST(annee AS NVARCHAR(4)) END" minOccurs="0">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="80" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="lib_annee" msprop:FriendlyName="lib_annee" msprop:IsLogical="True" msprop:DbColumnName="lib_annee" msprop:ComputedColumnExpression="CASE WHEN sk_date = -1 THEN N'Inconnu' ELSE CAST(annee AS NVARCHAR(4)) END" minOccurs="0">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="80" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="lib_semaine" msprop:FriendlyName="lib_semaine" msprop:IsLogical="True" msprop:DbColumnName="lib_semaine" msprop:ComputedColumnExpression="CASE WHEN sk_date = -1 THEN N'Inconnu' ELSE N'Semaine ' + RIGHT(N'0' + CAST(semaine_iso AS NVARCHAR(2)), 2) END" minOccurs="0">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="80" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="lib_weekend" msprop:FriendlyName="lib_weekend" msprop:IsLogical="True" msprop:DbColumnName="lib_weekend" msprop:ComputedColumnExpression="CASE WHEN est_weekend = 1 THEN N'Week-end' ELSE N'Hors week-end' END" minOccurs="0">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="80" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="lib_ferie" msprop:FriendlyName="lib_ferie" msprop:IsLogical="True" msprop:DbColumnName="lib_ferie" msprop:ComputedColumnExpression="CASE WHEN est_ferie = 1 THEN N'Férié' ELSE N'Non férié' END" minOccurs="0">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="80" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                          </xs:sequence>
+                        </xs:complexType>
+                      </xs:element>
+                      <xs:element name="dw_DimLigne" msprop:DbTableName="DimLigne" msprop:FriendlyName="DimLigne" msprop:TableType="Table" msprop:DbSchemaName="dw">
+                        <xs:complexType>
+                          <xs:sequence>
+                            <xs:element name="sk_ligne" msprop:FriendlyName="sk_ligne" msprop:DbColumnName="sk_ligne" type="xs:int" />
+                            <xs:element name="bk_code_ligne" msprop:FriendlyName="bk_code_ligne" msprop:DbColumnName="bk_code_ligne">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="7" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="nom_ligne" msprop:FriendlyName="nom_ligne" msprop:DbColumnName="nom_ligne">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="80" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="categorie_ligne" msprop:FriendlyName="categorie_ligne" msprop:DbColumnName="categorie_ligne">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="30" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="reseau" msprop:FriendlyName="reseau" msprop:DbColumnName="reseau">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="30" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="longueur_km" msprop:FriendlyName="longueur_km" msprop:DbColumnName="longueur_km" type="xs:decimal" minOccurs="0" />
+                            <xs:element name="arret_controle" msprop:FriendlyName="arret_controle" msprop:DbColumnName="arret_controle" minOccurs="0">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="60" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="heure_controle" msdata:DataType="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" msprop:FriendlyName="heure_controle" msprop:DbColumnName="heure_controle" type="xs:anyType" minOccurs="0" />
+                            <xs:element name="nb_services_planifies" msprop:FriendlyName="nb_services_planifies" msprop:DbColumnName="nb_services_planifies" type="xs:unsignedByte" minOccurs="0" />
+                            <xs:element name="date_maj_etl" msprop:FriendlyName="date_maj_etl" msprop:DbColumnName="date_maj_etl" type="xs:dateTime" />
+                          </xs:sequence>
+                        </xs:complexType>
+                      </xs:element>
+                      <xs:element name="dw_DimTrajet" msprop:DbTableName="DimTrajet" msprop:FriendlyName="DimTrajet" msprop:TableType="Table" msprop:DbSchemaName="dw">
+                        <xs:complexType>
+                          <xs:sequence>
+                            <xs:element name="sk_trajet" msprop:FriendlyName="sk_trajet" msprop:DbColumnName="sk_trajet" type="xs:int" />
+                            <xs:element name="bk_code_trajet" msprop:FriendlyName="bk_code_trajet" msprop:DbColumnName="bk_code_trajet">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="7" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="code_ligne" msprop:FriendlyName="code_ligne" msprop:DbColumnName="code_ligne">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="7" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="nom_ligne" msprop:FriendlyName="nom_ligne" msprop:DbColumnName="nom_ligne">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="80" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="categorie_ligne" msprop:FriendlyName="categorie_ligne" msprop:DbColumnName="categorie_ligne">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="30" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="reseau" msprop:FriendlyName="reseau" msprop:DbColumnName="reseau">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="30" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="rang_service" msprop:FriendlyName="rang_service" msprop:DbColumnName="rang_service" type="xs:unsignedByte" minOccurs="0" />
+                            <xs:element name="heure_depart" msdata:DataType="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" msprop:FriendlyName="heure_depart" msprop:DbColumnName="heure_depart" type="xs:anyType" minOccurs="0" />
+                            <xs:element name="heure_passage_controle" msdata:DataType="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" msprop:FriendlyName="heure_passage_controle" msprop:DbColumnName="heure_passage_controle" type="xs:anyType" minOccurs="0" />
+                            <xs:element name="arret_controle" msprop:FriendlyName="arret_controle" msprop:DbColumnName="arret_controle" minOccurs="0">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="60" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="code_vehicule_titulaire" msprop:FriendlyName="code_vehicule_titulaire" msprop:DbColumnName="code_vehicule_titulaire" minOccurs="0">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="7" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="date_maj_etl" msprop:FriendlyName="date_maj_etl" msprop:DbColumnName="date_maj_etl" type="xs:dateTime" />
+                          </xs:sequence>
+                        </xs:complexType>
+                      </xs:element>
+                      <xs:element name="dw_DimTrancheHoraire" msprop:DbTableName="DimTrancheHoraire" msprop:FriendlyName="DimTrancheHoraire" msprop:TableType="Table" msprop:DbSchemaName="dw">
+                        <xs:complexType>
+                          <xs:sequence>
+                            <xs:element name="sk_tranche" msprop:FriendlyName="sk_tranche" msprop:DbColumnName="sk_tranche" type="xs:int" />
+                            <xs:element name="code_tranche" msprop:FriendlyName="code_tranche" msprop:DbColumnName="code_tranche">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="4" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="libelle_tranche" msprop:FriendlyName="libelle_tranche" msprop:DbColumnName="libelle_tranche">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="40" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="heure_debut" msdata:DataType="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" msprop:FriendlyName="heure_debut" msprop:DbColumnName="heure_debut" type="xs:anyType" />
+                            <xs:element name="heure_fin" msdata:DataType="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" msprop:FriendlyName="heure_fin" msprop:DbColumnName="heure_fin" type="xs:anyType" />
+                            <xs:element name="periode" msprop:FriendlyName="periode" msprop:DbColumnName="periode">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="10" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="demi_journee" msprop:FriendlyName="demi_journee" msprop:DbColumnName="demi_journee">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="12" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="ordre_affichage" msprop:FriendlyName="ordre_affichage" msprop:DbColumnName="ordre_affichage" type="xs:unsignedByte" />
+                          </xs:sequence>
+                        </xs:complexType>
+                      </xs:element>
+                      <xs:element name="dw_DimVehicule" msprop:DbTableName="DimVehicule" msprop:FriendlyName="DimVehicule" msprop:TableType="Table" msprop:DbSchemaName="dw">
+                        <xs:complexType>
+                          <xs:sequence>
+                            <xs:element name="sk_vehicule" msprop:FriendlyName="sk_vehicule" msprop:DbColumnName="sk_vehicule" type="xs:int" />
+                            <xs:element name="bk_code_vehicule" msprop:FriendlyName="bk_code_vehicule" msprop:DbColumnName="bk_code_vehicule">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="7" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="code_type" msprop:FriendlyName="code_type" msprop:DbColumnName="code_type">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="5" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="libelle_type" msprop:FriendlyName="libelle_type" msprop:DbColumnName="libelle_type">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="40" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="capacite_totale" msprop:FriendlyName="capacite_totale" msprop:DbColumnName="capacite_totale" type="xs:short" />
+                            <xs:element name="places_assises" msprop:FriendlyName="places_assises" msprop:DbColumnName="places_assises" type="xs:short" />
+                            <xs:element name="energie" msprop:FriendlyName="energie" msprop:DbColumnName="energie">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="20" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="annee_mise_service" msprop:FriendlyName="annee_mise_service" msprop:DbColumnName="annee_mise_service" type="xs:short" minOccurs="0" />
+                            <xs:element name="classe_age" msprop:FriendlyName="classe_age" msprop:DbColumnName="classe_age">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="20" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="statut_parc" msprop:FriendlyName="statut_parc" msprop:DbColumnName="statut_parc">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="20" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="date_maj_etl" msprop:FriendlyName="date_maj_etl" msprop:DbColumnName="date_maj_etl" type="xs:dateTime" />
+                          </xs:sequence>
+                        </xs:complexType>
+                      </xs:element>
+                      <xs:element name="dw_DimArret" msprop:DbTableName="DimArret" msprop:FriendlyName="DimArret" msprop:TableType="Table" msprop:DbSchemaName="dw">
+                        <xs:complexType>
+                          <xs:sequence>
+                            <xs:element name="sk_arret" msprop:FriendlyName="sk_arret" msprop:DbColumnName="sk_arret" type="xs:int" />
+                            <xs:element name="bk_code_arret" msprop:FriendlyName="bk_code_arret" msprop:DbColumnName="bk_code_arret">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="7" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="nom_arret" msprop:FriendlyName="nom_arret" msprop:DbColumnName="nom_arret">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="60" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="zone_tarifaire" msprop:FriendlyName="zone_tarifaire" msprop:DbColumnName="zone_tarifaire">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="30" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="type_arret" msprop:FriendlyName="type_arret" msprop:DbColumnName="type_arret">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="30" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="reseau" msprop:FriendlyName="reseau" msprop:DbColumnName="reseau">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="30" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="est_point_controle" msprop:FriendlyName="est_point_controle" msprop:DbColumnName="est_point_controle" type="xs:boolean" />
+                            <xs:element name="date_maj_etl" msprop:FriendlyName="date_maj_etl" msprop:DbColumnName="date_maj_etl" type="xs:dateTime" />
+                            <xs:element name="lib_controle" msprop:FriendlyName="lib_controle" msprop:IsLogical="True" msprop:DbColumnName="lib_controle" msprop:ComputedColumnExpression="CASE WHEN est_point_controle = 1 THEN N'Point de contrôle' ELSE N'Arrêt simple' END" minOccurs="0">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="80" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                          </xs:sequence>
+                        </xs:complexType>
+                      </xs:element>
+                      <xs:element name="dw_FaitFrequentation" msprop:DbTableName="FaitFrequentation" msprop:FriendlyName="FaitFrequentation" msprop:TableType="Table" msprop:DbSchemaName="dw">
+                        <xs:complexType>
+                          <xs:sequence>
+                            <xs:element name="id_fait_frequentation" msprop:FriendlyName="id_fait_frequentation" msprop:DbColumnName="id_fait_frequentation" type="xs:long" />
+                            <xs:element name="sk_date" msprop:FriendlyName="sk_date" msprop:DbColumnName="sk_date" type="xs:int" />
+                            <xs:element name="sk_ligne" msprop:FriendlyName="sk_ligne" msprop:DbColumnName="sk_ligne" type="xs:int" />
+                            <xs:element name="sk_trajet" msprop:FriendlyName="sk_trajet" msprop:DbColumnName="sk_trajet" type="xs:int" />
+                            <xs:element name="sk_vehicule" msprop:FriendlyName="sk_vehicule" msprop:DbColumnName="sk_vehicule" type="xs:int" />
+                            <xs:element name="sk_tranche" msprop:FriendlyName="sk_tranche" msprop:DbColumnName="sk_tranche" type="xs:int" />
+                            <xs:element name="bk_id_frequentation" msprop:FriendlyName="bk_id_frequentation" msprop:DbColumnName="bk_id_frequentation" type="xs:int" />
+                            <xs:element name="nb_passagers" msprop:FriendlyName="nb_passagers" msprop:DbColumnName="nb_passagers" type="xs:int" />
+                            <xs:element name="capacite_vehicule" msprop:FriendlyName="capacite_vehicule" msprop:DbColumnName="capacite_vehicule" type="xs:int" />
+                            <xs:element name="capacite_realisee" msprop:FriendlyName="capacite_realisee" msprop:DbColumnName="capacite_realisee" type="xs:int" />
+                            <xs:element name="nb_trajets_planifies" msprop:FriendlyName="nb_trajets_planifies" msprop:DbColumnName="nb_trajets_planifies" type="xs:unsignedByte" />
+                            <xs:element name="nb_trajets_realises" msprop:FriendlyName="nb_trajets_realises" msprop:DbColumnName="nb_trajets_realises" type="xs:unsignedByte" />
+                            <xs:element name="nb_trajets_annules" msprop:FriendlyName="nb_trajets_annules" msprop:DbColumnName="nb_trajets_annules" type="xs:unsignedByte" />
+                            <xs:element name="flag_surcharge_85" msprop:FriendlyName="flag_surcharge_85" msprop:DbColumnName="flag_surcharge_85" type="xs:boolean" />
+                            <xs:element name="flag_surcharge_100" msprop:FriendlyName="flag_surcharge_100" msprop:DbColumnName="flag_surcharge_100" type="xs:boolean" />
+                            <xs:element name="id_lot_etl" msprop:FriendlyName="id_lot_etl" msprop:DbColumnName="id_lot_etl" type="xs:int" />
+                            <xs:element name="flag_surcharge_85_n" msprop:FriendlyName="flag_surcharge_85_n" msprop:IsLogical="True" msprop:DbColumnName="flag_surcharge_85_n" msprop:ComputedColumnExpression="CAST(flag_surcharge_85 AS INT)" type="xs:int" minOccurs="0" />
+                            <xs:element name="flag_surcharge_100_n" msprop:FriendlyName="flag_surcharge_100_n" msprop:IsLogical="True" msprop:DbColumnName="flag_surcharge_100_n" msprop:ComputedColumnExpression="CAST(flag_surcharge_100 AS INT)" type="xs:int" minOccurs="0" />
+                          </xs:sequence>
+                        </xs:complexType>
+                      </xs:element>
+                      <xs:element name="dw_FaitPonctualite" msprop:DbTableName="FaitPonctualite" msprop:FriendlyName="FaitPonctualite" msprop:TableType="Table" msprop:DbSchemaName="dw">
+                        <xs:complexType>
+                          <xs:sequence>
+                            <xs:element name="id_fait_ponctualite" msprop:FriendlyName="id_fait_ponctualite" msprop:DbColumnName="id_fait_ponctualite" type="xs:long" />
+                            <xs:element name="bk_ref_releve" msprop:FriendlyName="bk_ref_releve" msprop:DbColumnName="bk_ref_releve">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:maxLength value="10" />
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="sk_date" msprop:FriendlyName="sk_date" msprop:DbColumnName="sk_date" type="xs:int" />
+                            <xs:element name="sk_ligne" msprop:FriendlyName="sk_ligne" msprop:DbColumnName="sk_ligne" type="xs:int" />
+                            <xs:element name="sk_trajet" msprop:FriendlyName="sk_trajet" msprop:DbColumnName="sk_trajet" type="xs:int" />
+                            <xs:element name="sk_arret" msprop:FriendlyName="sk_arret" msprop:DbColumnName="sk_arret" type="xs:int" />
+                            <xs:element name="sk_tranche" msprop:FriendlyName="sk_tranche" msprop:DbColumnName="sk_tranche" type="xs:int" />
+                            <xs:element name="num_ligne_csv" msprop:FriendlyName="num_ligne_csv" msprop:DbColumnName="num_ligne_csv" type="xs:short" />
+                            <xs:element name="heure_prevue" msdata:DataType="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" msprop:FriendlyName="heure_prevue" msprop:DbColumnName="heure_prevue" type="xs:anyType" />
+                            <xs:element name="heure_reelle" msdata:DataType="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" msprop:FriendlyName="heure_reelle" msprop:DbColumnName="heure_reelle" type="xs:anyType" />
+                            <xs:element name="nb_releves" msprop:FriendlyName="nb_releves" msprop:DbColumnName="nb_releves" type="xs:unsignedByte" />
+                            <xs:element name="retard_declare_min" msprop:FriendlyName="retard_declare_min" msprop:DbColumnName="retard_declare_min" type="xs:short" />
+                            <xs:element name="ecart_horaire_calcule_min" msprop:FriendlyName="ecart_horaire_calcule_min" msprop:DbColumnName="ecart_horaire_calcule_min" type="xs:short" />
+                            <xs:element name="flag_ponctuel_5min" msprop:FriendlyName="flag_ponctuel_5min" msprop:DbColumnName="flag_ponctuel_5min" type="xs:boolean" />
+                            <xs:element name="flag_ponctuel_10min" msprop:FriendlyName="flag_ponctuel_10min" msprop:DbColumnName="flag_ponctuel_10min" type="xs:boolean" />
+                            <xs:element name="flag_ponctuel_15min" msprop:FriendlyName="flag_ponctuel_15min" msprop:DbColumnName="flag_ponctuel_15min" type="xs:boolean" />
+                            <xs:element name="flag_incoherence_retard_horaire" msprop:FriendlyName="flag_incoherence_retard_horaire" msprop:DbColumnName="flag_incoherence_retard_horaire" type="xs:boolean" />
+                            <xs:element name="flag_donnee_corrigee" msprop:FriendlyName="flag_donnee_corrigee" msprop:DbColumnName="flag_donnee_corrigee" type="xs:boolean" />
+                            <xs:element name="id_lot_etl" msprop:FriendlyName="id_lot_etl" msprop:DbColumnName="id_lot_etl" type="xs:int" />
+                            <xs:element name="flag_ponctuel_5_n" msprop:FriendlyName="flag_ponctuel_5_n" msprop:IsLogical="True" msprop:DbColumnName="flag_ponctuel_5_n" msprop:ComputedColumnExpression="CAST(flag_ponctuel_5min AS INT)" type="xs:int" minOccurs="0" />
+                            <xs:element name="flag_ponctuel_10_n" msprop:FriendlyName="flag_ponctuel_10_n" msprop:IsLogical="True" msprop:DbColumnName="flag_ponctuel_10_n" msprop:ComputedColumnExpression="CAST(flag_ponctuel_10min AS INT)" type="xs:int" minOccurs="0" />
+                            <xs:element name="flag_ponctuel_15_n" msprop:FriendlyName="flag_ponctuel_15_n" msprop:IsLogical="True" msprop:DbColumnName="flag_ponctuel_15_n" msprop:ComputedColumnExpression="CAST(flag_ponctuel_15min AS INT)" type="xs:int" minOccurs="0" />
+                            <xs:element name="flag_incoherence_n" msprop:FriendlyName="flag_incoherence_n" msprop:IsLogical="True" msprop:DbColumnName="flag_incoherence_n" msprop:ComputedColumnExpression="CAST(flag_incoherence_retard_horaire AS INT)" type="xs:int" minOccurs="0" />
+                            <xs:element name="flag_corrigee_n" msprop:FriendlyName="flag_corrigee_n" msprop:IsLogical="True" msprop:DbColumnName="flag_corrigee_n" msprop:ComputedColumnExpression="CAST(flag_donnee_corrigee AS INT)" type="xs:int" minOccurs="0" />
+                          </xs:sequence>
+                        </xs:complexType>
+                      </xs:element>
+                    </xs:choice>
+                  </xs:complexType>
+                  <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+                    <xs:selector xpath=".//dw_DimDate" />
+                    <xs:field xpath="sk_date" />
+                  </xs:unique>
+                  <xs:unique name="dw_DimLigne_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                    <xs:selector xpath=".//dw_DimLigne" />
+                    <xs:field xpath="sk_ligne" />
+                  </xs:unique>
+                  <xs:unique name="dw_DimTrajet_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                    <xs:selector xpath=".//dw_DimTrajet" />
+                    <xs:field xpath="sk_trajet" />
+                  </xs:unique>
+                  <xs:unique name="dw_DimTrancheHoraire_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                    <xs:selector xpath=".//dw_DimTrancheHoraire" />
+                    <xs:field xpath="sk_tranche" />
+                  </xs:unique>
+                  <xs:unique name="dw_DimVehicule_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                    <xs:selector xpath=".//dw_DimVehicule" />
+                    <xs:field xpath="sk_vehicule" />
+                  </xs:unique>
+                  <xs:unique name="dw_DimArret_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                    <xs:selector xpath=".//dw_DimArret" />
+                    <xs:field xpath="sk_arret" />
+                  </xs:unique>
+                  <xs:unique name="dw_FaitFrequentation_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                    <xs:selector xpath=".//dw_FaitFrequentation" />
+                    <xs:field xpath="id_fait_frequentation" />
+                  </xs:unique>
+                  <xs:unique name="dw_FaitPonctualite_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                    <xs:selector xpath=".//dw_FaitPonctualite" />
+                    <xs:field xpath="id_fait_ponctualite" />
+                  </xs:unique>
+                  <xs:keyref name="FK_FaitPonctualite_DimArret" refer="dw_DimArret_Constraint1">
+                    <xs:selector xpath=".//dw_FaitPonctualite" />
+                    <xs:field xpath="sk_arret" />
+                  </xs:keyref>
+                  <xs:keyref name="FK_FaitPonctualite_DimTrancheHoraire" refer="dw_DimTrancheHoraire_Constraint1">
+                    <xs:selector xpath=".//dw_FaitPonctualite" />
+                    <xs:field xpath="sk_tranche" />
+                  </xs:keyref>
+                  <xs:keyref name="FK_FaitPonctualite_DimTrajet" refer="dw_DimTrajet_Constraint1">
+                    <xs:selector xpath=".//dw_FaitPonctualite" />
+                    <xs:field xpath="sk_trajet" />
+                  </xs:keyref>
+                  <xs:keyref name="FK_FaitPonctualite_DimLigne" refer="dw_DimLigne_Constraint1">
+                    <xs:selector xpath=".//dw_FaitPonctualite" />
+                    <xs:field xpath="sk_ligne" />
+                  </xs:keyref>
+                  <xs:keyref name="FK_FaitPonctualite_DimDate" refer="Constraint1">
+                    <xs:selector xpath=".//dw_FaitPonctualite" />
+                    <xs:field xpath="sk_date" />
+                  </xs:keyref>
+                  <xs:keyref name="FK_FaitFrequentation_DimVehicule" refer="dw_DimVehicule_Constraint1">
+                    <xs:selector xpath=".//dw_FaitFrequentation" />
+                    <xs:field xpath="sk_vehicule" />
+                  </xs:keyref>
+                  <xs:keyref name="FK_FaitFrequentation_DimTrancheHoraire" refer="dw_DimTrancheHoraire_Constraint1">
+                    <xs:selector xpath=".//dw_FaitFrequentation" />
+                    <xs:field xpath="sk_tranche" />
+                  </xs:keyref>
+                  <xs:keyref name="FK_FaitFrequentation_DimTrajet" refer="dw_DimTrajet_Constraint1">
+                    <xs:selector xpath=".//dw_FaitFrequentation" />
+                    <xs:field xpath="sk_trajet" />
+                  </xs:keyref>
+                  <xs:keyref name="FK_FaitFrequentation_DimLigne" refer="dw_DimLigne_Constraint1">
+                    <xs:selector xpath=".//dw_FaitFrequentation" />
+                    <xs:field xpath="sk_ligne" />
+                  </xs:keyref>
+                  <xs:keyref name="FK_FaitFrequentation_DimDate" refer="Constraint1">
+                    <xs:selector xpath=".//dw_FaitFrequentation" />
+                    <xs:field xpath="sk_date" />
+                  </xs:keyref>
+                </xs:element>
+              </xs:schema>
+              <BI04_Urbain_DWH xmlns="" />
+            </Schema>
+          </DataSourceView>
+        </DataSourceViews>
+        <Roles>
+          <Role>
+            <ID>Lecture</ID>
+            <Name>Lecture</Name>
+            <Description>Lecture du cube : ajouter ici les comptes ou groupes Windows autorisés</Description>
+          </Role>
+        </Roles>
+        <DatabasePermissions>
+          <DatabasePermission>
+            <ID>Lecture</ID>
+            <Name>Lecture</Name>
+            <RoleID>Lecture</RoleID>
+            <ReadDefinition>Allowed</ReadDefinition>
+          </DatabasePermission>
+        </DatabasePermissions>
+      </Database>
+    </ObjectDefinition>
+  </Alter>
+  <Process>
+    <Object>
+      <DatabaseID>BI04_Urbain_Cube</DatabaseID>
+    </Object>
+    <Type>ProcessFull</Type>
+  </Process>
+</Batch>

@@ -1,0 +1,48 @@
+﻿id_controle;domaine;controle;attendu;obtenu;resultat
+1;A. Bilan;Relevés valides inchangés;87;87;OK
+2;A. Bilan;Relevés corrigés;5;5;OK
+3;A. Bilan;Relevés chargés dans dw.FaitPonctualite;92;92;OK
+4;A. Bilan;Relevés en quarantaine;6;6;OK
+5;A. Bilan;Relevés rejetés;2;2;OK
+6;A. Bilan;Balance 87 + 5 + 6 + 2 = 100;100;100;OK
+7;A. Bilan;Lignes CSV concernées par une anomalie (12 anomalies);13;13;OK
+8;A. Bilan;Relevés corrigés marqués flag_donnee_corrigee dans le fait;5;5;OK
+9;B. Retard vs HR-HP;Fichier brut : relevés concordants;5;5;OK
+10;B. Retard vs HR-HP;Fichier brut : relevés non comparables (PON-054, PON-070);2;2;OK
+11;B. Retard vs HR-HP;Écart HR-HP constant (min = max = 10) sur les horaires valides;10-10;10-10;OK
+12;B. Retard vs HR-HP;Relevés chargés concordants;4;4;OK
+13;B. Retard vs HR-HP;Relevés chargés divergents (flag_incoherence_retard_horaire = 1);88;88;OK
+14;B. Retard vs HR-HP;Retard déclaré conservé (plage 0 à 20, jamais remplacé par 10);0-20;0-20;OK
+15;C. Intégrité;Colonnes retard / heure réelle présentes dans oltp.*;0;0;OK
+16;C. Intégrité;Couples (trajet, date) chargés présents et REALISE dans oltp.Frequentation;92/92;92/92;OK
+17;C. Intégrité;Couples interprétables du CSV présents et jamais ANNULE dans l'OLTP;98/98;98/98;OK
+18;C. Intégrité;Convention TRJ-n -> LIG-((n-1) mod 12 + 1) respectée dans oltp.Trajet;60/60;60/60;OK
+19;C. Intégrité;Volume oltp.Frequentation (60 trajets x 181 jours);10860;10860;OK
+20;C. Intégrité;Jours dans dw.DimDate (hors membre -1);181;181;OK
+21;C. Intégrité;Tables de faits dans le schéma dw;2;2;OK
+22;C. Intégrité;Modules SQL contenant une jointure directe vers un fait (JOIN dw.Fait...);0;0;OK
+23;C. Intégrité;Doublons sur le grain (sk_trajet, sk_date) de FaitFrequentation;0;0;OK
+24;C. Intégrité;Doublons sur bk_ref_releve de FaitPonctualite;0;0;OK
+25;C. Intégrité;Lignes de faits rattachées à un membre inconnu (hors véhicule de course annulée);0;0;OK
+26;C. Intégrité;Passagers OLTP = passagers FaitFrequentation;OK;OK;OK
+27;C. Intégrité;Courses annulées (OLTP = fait);OK;OK;OK
+28;C. Intégrité;Ligne du fait ponctualité = ligne du trajet (DimTrajet);0;0;OK
+29;C. Intégrité;Parité KPI1 : vue bi = recalcul direct;OK;OK;OK
+30;C. Intégrité;Parité KPI2 : vue bi = recalcul direct;OK;OK;OK
+31;D. Reproductibilité;Lots complets réussis (au moins deux exécutions);2;2;OK
+32;D. Reproductibilité;Objets identiques entre les deux derniers lots (8 objets);8;8;OK
+33;D. Reproductibilité;Insertions dans les dimensions et les faits au second lot;0;0;OK
+34;D. Reproductibilité;Mises à jour des dimensions et des faits au second lot;0;0;OK
+35;D. Reproductibilité;Étapes journalisées au dernier lot (8 vers ODS, 8 vers STG, DQ, 4 dimensions, 2 faits);23;23;OK
+36;D. Reproductibilité;Compteurs DQ identiques entre les deux lots (87/5/6/2);OK;OK;OK
+37;D. Reproductibilité;Anomalies journalisées au second lot;13;13;OK
+38;E. Quatre bases;Bases présentes : OLTP, ODS, STG, DWH;4;4;OK
+39;E. Quatre bases;Tables de staging ou de journal présentes dans la base ODS;0;0;OK
+40;E. Quatre bases;OLTP = ODS : tables identiques (volumes et valeurs, lot courant);7;7;OK
+41;E. Quatre bases;Relevés bruts dans ods.PonctualiteExterne (lot courant);100;100;OK
+42;E. Quatre bases;ODS historisé : chaque lot complet conserve 11 189 lignes OLTP et 100 relevés;0;0;OK
+43;E. Quatre bases;Lots conservés dans l'ODS = lots réussis dans etl.ExecutionLog;OK;OK;OK
+44;E. Quatre bases;ODS = STG : 7 tables identiques (lot courant);7;7;OK
+45;E. Quatre bases;ODS = STG : relevés bruts différents;0;0;OK
+46;E. Quatre bases;Modules qui écrivent dans l'entrepôt en lisant directement OLTP ou ODS;0;0;OK
+47;E. Quatre bases;Vues et procédures de l'entrepôt qui lisent OLTP ou ODS;0;0;OK

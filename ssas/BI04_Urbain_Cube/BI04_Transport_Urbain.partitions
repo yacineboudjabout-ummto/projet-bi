@@ -1,0 +1,38 @@
+<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>BI04_Transport_Urbain</ID>
+  <Name>BI04_Transport_Urbain</Name>
+  <MeasureGroups>
+    <MeasureGroup>
+      <ID>Fait_Frequentation</ID>
+      <Name>Fait Frequentation</Name>
+      <Partitions>
+        <Partition>
+          <ID>Fait_Frequentation</ID>
+          <Name>Fait Frequentation</Name>
+          <Source xsi:type="DsvTableBinding">
+            <DataSourceViewID>BI04_Urbain_DWH</DataSourceViewID>
+            <TableID>dw_FaitFrequentation</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Fait_Ponctualite</ID>
+      <Name>Fait Ponctualite</Name>
+      <Partitions>
+        <Partition>
+          <ID>Fait_Ponctualite</ID>
+          <Name>Fait Ponctualite</Name>
+          <Source xsi:type="DsvTableBinding">
+            <DataSourceViewID>BI04_Urbain_DWH</DataSourceViewID>
+            <TableID>dw_FaitPonctualite</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+  </MeasureGroups>
+</Cube>

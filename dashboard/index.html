@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableau de bord BI 04, réseau de transport urbain</title>
+<meta name="description" content="Fréquentation, ponctualité et priorités du réseau de transport urbain, janvier à juin 2026. Projet BI 04, Groupe 4, UMMTO.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B365D'/%3E%3Cpath d='M16 5v22' stroke='%2367C7D4' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<div class="app" id="app">
+
+  <aside class="ligne" aria-label="Navigation">
+    <div class="ligne-tete">
+      <strong>Réseau urbain</strong>
+      <span>Projet BI 04 · Groupe 4</span>
+    </div>
+    <nav>
+      <a class="arret" href="#ensemble" title="Vue d'ensemble"><i></i><span>Vue d'ensemble</span></a>
+      <a class="arret" href="#frequentation" title="Fréquentation"><i></i><span>Fréquentation</span></a>
+      <a class="arret" href="#ponctualite" title="Ponctualité et corrélation"><i></i><span>Ponctualité et corrélation</span></a>
+      <a class="arret" href="#priorites" title="Priorités et recommandations"><i></i><span>Priorités et recommandations</span></a>
+      <a class="arret" href="#qualite" title="Qualité et pipeline ETL"><i></i><span>Qualité et pipeline ETL</span></a>
+    </nav>
+    <div class="ligne-pied">
+      <button type="button" id="btn-theme" class="btn-lateral" aria-pressed="false">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span>Mode sombre</span>
+      </button>
+      <button type="button" id="btn-replier" class="btn-lateral" aria-expanded="true" title="Replier le menu">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Replier le menu</span>
+      </button>
+    </div>
+  </aside>
+
+  <main id="contenu" tabindex="-1">
+
+    <!-- =============================================== Vue d'ensemble -->
+    <section class="vue" id="v-ensemble" aria-labelledby="t-ensemble">
+      <header class="entete">
+        <h1 id="t-ensemble">Les bus sont bien remplis, mais rarement à l'heure</h1>
+        <p id="sous-ensemble"></p>
+      </header>
+      <div class="kpis" id="kpis"></div>
+      <div class="grille g-2-1">
+        <article class="carte" id="c-mois-mini"></article>
+        <article class="carte">
+          <div class="carte-tete"><h2>Lignes prioritaires</h2><a class="lien" href="#priorites">Voir les 12 lignes</a></div>
+          <ol class="prioritaires" id="prioritaires"></ol>
+        </article>
+      </div>
+      <article class="carte synthese">
+        <h2>À retenir</h2>
+        <ul id="synthese"></ul>
+      </article>
+    </section>
+
+    <!-- =============================================== Fréquentation -->
+    <section class="vue" id="v-frequentation" aria-labelledby="t-frequentation" hidden>
+      <header class="entete">
+        <h1 id="t-frequentation">Fréquentation et charge des lignes</h1>
+        <p>Questions 1 et 2 : évolution mensuelle des voyageurs et taux d'occupation par ligne.</p>
+      </header>
+      <div class="filtres">
+        <div class="segment" id="f-jour" role="group" aria-label="Type de journée">
+          <button type="button" data-v="tous">Toutes les journées</button>
+          <button type="button" data-v="Ouvrable">Jours ouvrables</button>
+          <button type="button" data-v="Week-end">Week-end</button>
+        </div>
+        <label>Catégorie <select id="f-cat"></select></label>
+        <label>Ligne <select id="f-ligne"></select></label>
+        <button type="button" class="btn" id="f-raz">Effacer les filtres</button>
+      </div>
+      <p class="resume" id="freq-resume" aria-live="polite"></p>
+      <div class="grille g-1-1">
+        <article class="carte" id="c-mois"></article>
+        <article class="carte" id="c-juin"></article>
+      </div>
+      <article class="carte" id="c-charge"></article>
+    </section>
+
+    <!-- =============================================== Ponctualité -->
+    <section class="vue" id="v-ponctualite" aria-labelledby="t-ponctualite" hidden>
+      <header class="entete">
+        <h1 id="t-ponctualite">Ponctualité et lien avec la charge</h1>
+        <p>Questions 3 et 4 : retards par tranche horaire et par ligne, puis relation avec l'occupation.</p>
+      </header>
+      <div class="filtres">
+        <span class="etiquette" id="lab-mesure">Mesure du retard</span>
+        <div class="segment" id="f-mesure" role="group" aria-labelledby="lab-mesure">
+          <button type="button" data-v="declare">Retard déclaré</button>
+          <button type="button" data-v="hrhp">Écart horaire HR−HP</button>
+        </div>
+      </div>
+      <div class="alerte" id="mesure-note" aria-live="polite"></div>
+      <div class="grille g-1-1">
+        <article class="carte" id="c-tranche-min"></article>
+        <article class="carte" id="c-tranche-pct"></article>
+      </div>
+      <div class="grille g-2-1 g-inverse">
+        <article class="carte" id="c-retard-ligne"></article>
+        <article class="carte" id="c-nuage"></article>
+      </div>
+    </section>
+
+    <!-- =============================================== Priorités -->
+    <section class="vue" id="v-priorites" aria-labelledby="t-priorites" hidden>
+      <header class="entete">
+        <h1 id="t-priorites">Quelles lignes ajuster en premier ?</h1>
+        <p>Question 5 : indice de priorité de 0 à 100, calculé en direct à partir de quatre critères.</p>
+      </header>
+      <div class="vue">
+        <article class="carte simulateur">
+          <div class="carte-tete"><h2>Pondération des critères</h2><button type="button" class="btn" id="sim-raz">Réinitialiser</button></div>
+          <div id="curseurs"></div>
+          <p class="note" id="sim-note" aria-live="polite"></p>
+        </article>
+        <article class="carte">
+          <div class="carte-tete">
+            <h2>Classement des 12 lignes</h2>
+            <div class="outils">
+              <div class="segment petit" id="f-statut" role="group" aria-label="Statut">
+                <button type="button" data-v="tous">Tous</button>
+                <button type="button" data-v="Prioritaire">Prioritaires</button>
+                <button type="button" data-v="À surveiller">À surveiller</button>
+                <button type="button" data-v="Satisfaisant">Satisfaisants</button>
+              </div>
+              <input type="search" id="q-ligne" placeholder="Chercher une ligne" aria-label="Chercher une ligne">
+            </div>
+          </div>
+          <div class="defile"><table id="t-prio" class="tableau"></table></div>
+        </article>
+      </div>
+      <h2 class="titre-bloc">Recommandations</h2>
+      <div class="recos" id="recos"></div>
+    </section>
+
+    <!-- =============================================== Qualité -->
+    <section class="vue" id="v-qualite" aria-labelledby="t-qualite" hidden>
+      <header class="entete">
+        <h1 id="t-qualite">Du fichier brut à l'entrepôt</h1>
+        <p>Quatre bases enchaînées par SSIS, 15 règles de qualité et un bilan exact des 100 relevés.</p>
+      </header>
+      <article class="carte">
+        <div class="carte-tete"><h2>Parcours des données</h2><span class="note" id="lot-info"></span></div>
+        <div class="defile"><div class="parcours" id="parcours"></div></div>
+      </article>
+      <div class="grille g-1-1">
+        <article class="carte">
+          <h2>Bilan des 100 relevés</h2>
+          <div id="balance"></div>
+        </article>
+        <article class="carte">
+          <h2>Le fichier se contredit sur 88 relevés</h2>
+          <div id="incoherence"></div>
+        </article>
+      </div>
+      <article class="carte">
+        <div class="carte-tete">
+          <h2>Anomalies détectées</h2>
+          <div class="outils">
+            <div class="segment petit" id="f-decision" role="group" aria-label="Décision">
+              <button type="button" data-v="tous">Toutes</button>
+              <button type="button" data-v="REJETE">Rejetées</button>
+              <button type="button" data-v="QUARANTAINE">Quarantaine</button>
+              <button type="button" data-v="CORRIGE">Corrigées</button>
+            </div>
+            <input type="search" id="q-ano" placeholder="Relevé, règle, valeur…" aria-label="Chercher une anomalie">
+          </div>
+        </div>
+        <p class="note" id="ano-compte" aria-live="polite"></p>
+        <div class="defile"><table id="t-ano" class="tableau"></table></div>
+      </article>
+      <article class="carte">
+        <div class="carte-tete"><h2 id="ctl-titre">Contrôles automatiques</h2></div>
+        <div id="controles"></div>
+      </article>
+    </section>
+
+    <footer class="pied">
+      <span>UMMTO, FGEI, Département d'Informatique</span>
+      <span>Ait Chaouche Lyes, Boudjabout Yacine, Harrouche Samy, Irnatene Nabil</span>
+      <span>Équipe enseignante : S. Lazib, R. Lachi</span>
+      <span>4ème année ingénieur en informatique, spécialité intelligence artificielle, 2026/2027</span>
+    </footer>
+  </main>
+</div>
+<noscript><p class="noscript">Ce tableau de bord a besoin de JavaScript. Les mêmes données sont dans le dossier dashboard/exports.</p></noscript>
+<script src="assets/echarts.min.js"></script>
+<script src="data/dashboard_data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
